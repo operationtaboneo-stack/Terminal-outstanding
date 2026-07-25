@@ -1,0 +1,4181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060f1e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* === DARK MARITIME === */
+    --bg:          #070E1B;
+    --bg-card:     #0C1828;
+    --bg-raised:   #101E30;
+    --bg-hover:    #152438;
+
+    --sidebar-bg:   #050C18;
+    --sidebar-line: #192640;
+
+    --text:        #DDD9D0;
+    --text-soft:   #9AA4AE;
+    --text-muted:  #5C6B7A;
+
+    --teal-deep: #0D6070;
+    --teal:      #1AA8C0;
+    --teal-mist: #2A6878;
+    --teal-tint: #0A2830;
+
+    --copper:      #D89360;
+    --copper-soft: #E8AD80;
+    --copper-tint: #1E1208;
+
+    --sage:      #7A9870;
+    --sage-tint: #122015;
+
+    --rust:      #C44A38;
+    --rust-tint: #250E0A;
+
+    --mustard:      #D4A040;
+    --mustard-tint: #201808;
+
+    --slate:      #8A9AAA;
+    --slate-soft: #506070;
+
+    --line:      #182C40;
+    --line-soft: #101E30;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.5);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.3);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.55), 0 4px 8px rgba(0,0,0,0.3);
+    --shadow-xl: 0 20px 48px rgba(0,0,0,0.65), 0 8px 16px rgba(0,0,0,0.4);
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body:    'Inter', -apple-system, sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(26,168,192,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 85% 65%, rgba(216,147,96,0.04) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  ::selection { background: var(--teal); color: var(--bg); }
+
+  /* ============================================================
+     LOGIN SCREEN
+  ============================================================ */
+  .login-screen {
+    min-height: 100vh;
+    display: flex;
+    background: var(--sidebar-bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 20%, rgba(26,168,192,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 70% 80%, rgba(216,147,96,0.10) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .login-left {
+    flex: 1;
+    padding: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .login-brand-mark {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--copper-soft);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(216,147,96,0.1);
+  }
+
+  .login-brand-mark::before {
+    content: '';
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--copper-soft);
+  }
+
+  .login-hero { max-width: 480px; }
+
+  .login-hero-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--copper-soft);
+    margin-bottom: 24px;
+  }
+
+  .login-hero-title {
+    font-family: var(--font-display);
+    font-size: 60px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .login-hero-title em { font-style: italic; color: var(--copper-soft); font-weight: 400; }
+
+  .login-hero-desc {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(221,217,208,0.65);
+    max-width: 420px;
+  }
+
+  .login-meta {
+    display: flex;
+    gap: 32px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(221,217,208,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .login-meta strong { color: var(--text); font-weight: 500; }
+
+  .login-right {
+    width: 480px;
+    background: var(--bg-card);
+    border-left: 1px solid var(--line);
+    padding: 64px 56px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .login-form-wrap { width: 100%; }
+
+  .login-form-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .login-form-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-variation-settings: "opsz" 144;
+  }
+
+  .login-form-sub { font-size: 14px; color: var(--text-soft); margin-bottom: 36px; }
+
+  .field { margin-bottom: 18px; }
+
+  .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+  }
+
+  .field-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-raised);
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(26,168,192,0.15);
+    background: var(--bg-hover);
+  }
+
+  .field-input::placeholder { color: var(--slate-soft); }
+
+  .btn-submit {
+    width: 100%;
+    padding: 13px 20px;
+    background: var(--teal);
+    color: var(--bg);
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-submit:hover { background: var(--teal-deep); color: var(--text); }
+  .btn-submit:disabled { background: var(--slate-soft); cursor: not-allowed; color: var(--bg); }
+
+  .login-toggle {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--teal);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--teal-mist);
+    text-underline-offset: 3px;
+  }
+
+  .login-toggle:hover { color: var(--copper-soft); }
+
+  .alert {
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+    border-left: 3px solid;
+  }
+
+  .alert-error  { background: var(--rust-tint); color: var(--rust); border-left-color: var(--rust); }
+  .alert-success { background: var(--sage-tint); color: var(--sage); border-left-color: var(--sage); }
+
+  .login-info {
+    margin-top: 20px;
+    padding: 12px 14px;
+    background: var(--bg-raised);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.65;
+    border-left: 3px solid var(--copper-soft);
+  }
+
+  /* ============================================================
+     APP LAYOUT
+  ============================================================ */
+  .app-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+    transition: grid-template-columns 0.25s ease;
+  }
+
+  .app-layout.sb-collapsed { grid-template-columns: 64px 1fr; }
+
+  /* ============================================================
+     SIDEBAR
+  ============================================================ */
+  .sidebar {
+    background: var(--sidebar-bg);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--sidebar-line);
+    overflow: hidden;
+    width: 240px;
+    transition: width 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .sidebar.collapsed { width: 64px; }
+
+  /* Header row: brand + toggle button */
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 14px 14px 16px;
+    border-bottom: 1px solid var(--sidebar-line);
+    margin-bottom: 14px;
+    flex-shrink: 0;
+    min-height: 62px;
+  }
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .sidebar-brand-text {
+    white-space: nowrap;
+    transition: opacity 0.2s ease, max-width 0.25s ease;
+    max-width: 160px;
+    overflow: hidden;
+  }
+
+  .sidebar.collapsed .sidebar-brand-text { opacity: 0; max-width: 0; }
+
+  .sidebar-mark {
+    width: 28px; height: 28px;
+    border: 1.5px solid var(--copper-soft);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sidebar-mark::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--copper-soft);
+  }
+
+  .sidebar-toggle-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--sidebar-line);
+    background: transparent;
+    color: rgba(221,217,208,0.35);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  .sidebar-toggle-btn:hover { background: var(--bg-raised); color: var(--text); }
+
+  .sidebar-toggle-btn svg {
+    width: 14px; height: 14px;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .sidebar.collapsed .sidebar-toggle-btn svg { transform: rotate(180deg); }
+
+  .sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 8px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar { width: 3px; }
+  .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+  .sidebar-scroll::-webkit-scrollbar-thumb { background: var(--sidebar-line); border-radius: 2px; }
+
+  .sidebar-section { margin-bottom: 18px; }
+
+  .sidebar-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(221,217,208,0.25);
+    padding: 0 8px;
+    margin-bottom: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, max-height 0.25s ease;
+    max-height: 20px;
+  }
+
+  .sidebar.collapsed .sidebar-label { opacity: 0; max-height: 0; margin-bottom: 0; }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: rgba(221,217,208,0.55);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+    overflow: hidden;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .sidebar-item:hover { background: var(--bg-raised); color: var(--text); }
+  .sidebar-item.active { background: var(--teal-deep); color: var(--text); }
+
+  .sidebar-item-icon {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .sidebar-item:hover .sidebar-item-icon,
+  .sidebar-item.active .sidebar-item-icon { opacity: 1; }
+
+  .sidebar-item-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, max-width 0.25s ease;
+    max-width: 160px;
+  }
+
+  .sidebar.collapsed .sidebar-item-text { opacity: 0; max-width: 0; }
+
+  .sidebar-item-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(221,217,208,0.4);
+    background: rgba(255,255,255,0.06);
+    padding: 2px 7px;
+    border-radius: 10px;
+    min-width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease, max-width 0.25s ease;
+    max-width: 60px;
+    overflow: hidden;
+  }
+
+  .sidebar-item.active .sidebar-item-count { background: rgba(255,255,255,0.15); color: var(--text); }
+  .sidebar.collapsed .sidebar-item-count { opacity: 0; max-width: 0; padding: 0; }
+
+  .sidebar-spacer { flex: 1; min-height: 12px; }
+
+  .sidebar-user {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-line);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.15s;
+    margin: 0 8px 8px 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .sidebar-user:hover { background: var(--bg-raised); }
+
+  .sidebar-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--copper);
+    color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .sidebar-user-info {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    transition: opacity 0.2s ease, max-width 0.25s ease;
+    max-width: 160px;
+  }
+
+  .sidebar.collapsed .sidebar-user-info { opacity: 0; max-width: 0; }
+
+  .sidebar-user-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar-user-role {
+    font-size: 10px;
+    color: rgba(221,217,208,0.35);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* MOBILE HEADER */
+  .mobile-header {
+    display: none;
+    background: var(--sidebar-bg);
+    color: var(--text);
+    padding: 14px 20px;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--sidebar-line);
+  }
+
+  .menu-btn {
+    background: none;
+    border: 1px solid var(--sidebar-line);
+    color: var(--text);
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0;
+  }
+
+  .menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--text); }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,12,24,0.7);
+    z-index: 99;
+  }
+
+  /* ============================================================
+     SATELLITE ANIMATION
+  ============================================================ */
+  .satellite-scene {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .planet {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, #1C3A58, #050C18);
+    border: 1.5px solid rgba(26,168,192,0.55);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 18px rgba(26,168,192,0.22), inset 0 0 10px rgba(26,168,192,0.08);
+    overflow: hidden;
+  }
+
+  .planet::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 9px, rgba(26,168,192,0.07) 9px, rgba(26,168,192,0.07) 10px),
+      repeating-linear-gradient(90deg, transparent, transparent 9px, rgba(26,168,192,0.07) 9px, rgba(26,168,192,0.07) 10px);
+  }
+
+  .orbit-ring {
+    width: 68px; height: 68px;
+    border: 1px dashed rgba(26,168,192,0.18);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit-arm {
+    width: 68px; height: 68px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: sat-orbit 6s linear infinite;
+  }
+
+  @keyframes sat-orbit {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to   { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  .sat-satellite {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .sat-body {
+    width: 7px; height: 5px;
+    background: var(--copper-soft);
+    border-radius: 1px;
+    box-shadow: 0 0 5px rgba(232,173,128,0.55);
+  }
+
+  .sat-panel {
+    width: 6px; height: 3px;
+    background: rgba(26,168,192,0.85);
+    border-radius: 1px;
+  }
+
+  /* ============================================================
+     MAIN CONTENT
+  ============================================================ */
+  .main {
+    padding: 32px 40px 80px 40px;
+    max-width: 1280px;
+    width: 100%;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    box-shadow: 0 4px 16px rgba(5,10,20,0.5);
+  }
+
+  .page-header-left { display: flex; align-items: center; gap: 20px; }
+
+  .page-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--text);
+    font-variation-settings: "opsz" 144;
+  }
+
+  .page-title em { font-style: italic; color: var(--copper); font-weight: 400; }
+
+  .page-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  .btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+
+  .btn-primary { background: var(--teal); color: var(--bg); border-color: var(--teal); font-weight: 600; }
+  .btn-primary:hover { background: var(--teal-deep); border-color: var(--teal-deep); color: var(--text); }
+
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn-ghost:hover { background: var(--bg-raised); border-color: var(--teal-mist); }
+
+  .btn-icon { width: 16px; height: 16px; display: inline-block; }
+
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .stat-card { background: var(--bg-card); padding: 20px 22px; transition: background 0.15s; position: relative; }
+  .stat-card:hover { background: var(--bg-raised); }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--text);
+    font-variation-settings: "opsz" 144;
+  }
+
+  .stat-card.accent-teal    .stat-value { color: var(--teal); }
+  .stat-card.accent-mustard .stat-value { color: var(--mustard); }
+  .stat-card.accent-rust    .stat-value { color: var(--rust); }
+  .stat-card.accent-sage    .stat-value { color: var(--sage); }
+
+  .stat-meta { font-size: 11px; color: var(--slate); margin-top: 6px; font-family: var(--font-mono); }
+
+  .stat-icon {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    opacity: 0.35;
+    transition: opacity 0.2s, filter 0.2s;
+  }
+  .stat-icon svg { width: 30px; height: 30px; display: block; }
+
+  .stat-card.accent-teal    .stat-icon { color: var(--teal);    filter: drop-shadow(0 0 6px var(--teal)); }
+  .stat-card.accent-mustard .stat-icon { color: var(--mustard); filter: drop-shadow(0 0 6px var(--mustard)); }
+  .stat-card.accent-rust    .stat-icon { color: var(--rust);    filter: drop-shadow(0 0 6px var(--rust)); }
+  .stat-card.accent-sage    .stat-icon { color: var(--sage);    filter: drop-shadow(0 0 6px var(--sage)); }
+
+  .stat-card:hover .stat-icon { opacity: 0.65; }
+  .stat-card.accent-teal:hover    .stat-icon { filter: drop-shadow(0 0 12px var(--teal)); }
+  .stat-card.accent-mustard:hover .stat-icon { filter: drop-shadow(0 0 12px var(--mustard)); }
+  .stat-card.accent-rust:hover    .stat-icon { filter: drop-shadow(0 0 12px var(--rust)); }
+  .stat-card.accent-sage:hover    .stat-icon { filter: drop-shadow(0 0 12px var(--sage)); }
+
+  /* CHARTS */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+
+  .chart-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 16px;
+  }
+
+  .chart-inner { display: flex; align-items: center; gap: 20px; }
+
+  .chart-svg-wrap { flex-shrink: 0; }
+  .chart-svg { width: 100px; height: 100px; display: block; }
+
+  .chart-center-num {
+    font-family: var(--font-display);
+    font-size: 20px;
+    fill: var(--text);
+    text-anchor: middle;
+    dominant-baseline: middle;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .chart-center-sub {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    fill: var(--text-muted);
+    text-anchor: middle;
+    letter-spacing: 0.08em;
+  }
+
+  .chart-legend { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+  .chart-legend-item { display: flex; align-items: center; gap: 8px; }
+
+  .chart-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .chart-legend-label {
+    flex: 1;
+    font-size: 11px;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chart-legend-count { font-size: 12px; font-weight: 600; color: var(--text); font-family: var(--font-mono); }
+
+  /* TOOLBAR */
+  .toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+
+  .search-wrap { flex: 1; min-width: 240px; position: relative; }
+
+  .search-input {
+    width: 100%;
+    padding: 10px 16px 10px 38px;
+    font-size: 13px;
+    font-family: var(--font-body);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-card);
+    color: var(--text);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(26,168,192,0.12);
+    background: var(--bg-raised);
+  }
+
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  /* ITEMS */
+  .items-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .item {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .item:hover {
+    border-color: var(--teal-mist);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+    background: var(--bg-raised);
+  }
+
+  .item-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; }
+  .item.overdue .item-accent { background: var(--rust); }
+  .item.urgent  .item-accent { background: var(--copper); }
+
+  .item-row1 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .item-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    line-height: 1.3;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .item-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Category badges */
+  .cat-mtc      { background: var(--teal-tint);    color: var(--teal);        border-color: rgba(26,168,192,0.15); }
+  .cat-docking  { background: var(--copper-tint);  color: var(--copper);      border-color: rgba(216,147,96,0.15); }
+  .cat-perbaikan{ background: var(--sage-tint);    color: var(--sage);        border-color: rgba(122,152,112,0.15); }
+  .cat-insiden  { background: var(--rust-tint);    color: var(--rust);        border-color: rgba(196,74,56,0.15); }
+  .cat-isu      { background: var(--mustard-tint); color: var(--mustard);     border-color: rgba(212,160,64,0.15); }
+  .cat-bunker   { background: var(--copper-tint);  color: var(--copper-soft); border-color: rgba(216,147,96,0.15); }
+  .cat-lainnya  { background: var(--bg-raised);    color: var(--slate); }
+
+  /* Status badges */
+  .stat-open-b    { background: var(--teal-tint);    color: var(--teal); }
+  .stat-progress-b{ background: var(--mustard-tint); color: var(--mustard); }
+  .stat-pending-b { background: var(--sage-tint);    color: var(--sage); }
+  .stat-closed-b  { background: var(--bg-raised);    color: var(--slate); }
+
+  /* Priority */
+  .prio-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 4px;
+    line-height: 1;
+  }
+
+  .prio-low    { color: var(--slate); }
+  .prio-normal { color: var(--teal); }
+  .prio-high   { color: var(--mustard); }
+  .prio-urgent { background: var(--rust); color: var(--bg); padding: 3px 9px; }
+
+  .item-description {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding-left: 10px;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+  }
+
+  .item-row2 {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-bottom: 10px;
+  }
+
+  .item-meta-block { display: flex; align-items: center; gap: 5px; }
+
+  .item-meta-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .item-meta-value { color: var(--text); font-weight: 500; font-size: 12px; }
+
+  .item-row3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* MODAL */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,10,20,0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    z-index: 200;
+    overflow-y: auto;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--bg-card);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 640px;
+    margin: auto 0;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    animation: slideUp 0.25s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(8px); opacity: 0; }
+    to   { transform: translateY(0);   opacity: 1; }
+  }
+
+  .modal-header {
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: var(--bg-raised);
+  }
+
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    font-variation-settings: "opsz" 144;
+  }
+
+  .modal-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 5px;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--slate);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    transition: all 0.15s;
+  }
+
+  .close-btn:hover { background: var(--bg-hover); color: var(--text); }
+
+  .modal-body { padding: 22px 28px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .field-input,
+  .field-select,
+  .field-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-raised);
+    color: var(--text);
+  }
+
+  .field-select { cursor: pointer; }
+  .field-select option { background: var(--bg-raised); color: var(--text); }
+
+  .field-select:focus,
+  .field-textarea:focus,
+  .field-input:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(26,168,192,0.12);
+    background: var(--bg-hover);
+  }
+
+  .field-textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
+
+  .log-history {
+    max-height: 200px;
+    overflow-y: auto;
+    background: var(--sidebar-bg);
+    color: rgba(221,217,208,0.8);
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    border: 1px solid var(--sidebar-line);
+  }
+
+  .log-history::-webkit-scrollbar { width: 4px; }
+  .log-history::-webkit-scrollbar-track { background: var(--sidebar-bg); }
+  .log-history::-webkit-scrollbar-thumb { background: var(--slate-soft); border-radius: 2px; }
+
+  .modal-footer {
+    padding: 14px 28px 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-raised);
+  }
+
+  .btn-danger { background: transparent; color: var(--rust); border-color: rgba(196,74,56,0.3); }
+  .btn-danger:hover { background: var(--rust-tint); border-color: var(--rust); }
+
+  /* USER MGMT */
+  .user-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .user-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+
+  .user-row:hover { background: var(--bg-hover); border-color: var(--teal-mist); }
+
+  .user-row-info { flex: 1; min-width: 0; }
+
+  .user-row-email {
+    font-weight: 500;
+    color: var(--text);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .user-row-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  .user-row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .btn-tiny {
+    padding: 5px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--bg-card);
+    color: var(--text);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+
+  .btn-tiny:hover { background: var(--bg-hover); border-color: var(--teal-mist); }
+  .btn-tiny.danger { color: var(--rust); border-color: rgba(196,74,56,0.3); }
+  .btn-tiny.danger:hover { background: var(--rust-tint); border-color: var(--rust); }
+
+  .admin-pill {
+    background: var(--copper-tint);
+    color: var(--copper);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .operation-pill {
+    background: var(--teal-tint);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  /* LOADING & EMPTY */
+  .loading {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-soft);
+  }
+
+  /* Maritime radar: decorative motion, with one readable status message. */
+  .spinner {
+    position: relative;
+    width: 76px; height: 76px;
+    margin: 0 auto 20px;
+    border: 1px solid var(--teal-deep);
+    border-radius: 50%;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      linear-gradient(transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)),
+      linear-gradient(90deg, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)),
+      repeating-radial-gradient(circle at center, transparent 0 11px, var(--line) 12px 13px, transparent 14px 24px),
+      var(--bg-card);
+    box-shadow: 0 0 28px rgba(26,168,192,.09);
+  }
+
+  .spinner::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    background: conic-gradient(from 0deg, transparent 0deg 265deg, rgba(26,168,192,.04) 285deg, rgba(26,168,192,.38) 359deg, transparent 360deg);
+    animation: fleet-radar-sweep 2.8s linear infinite;
+  }
+
+  .spinner::after {
+    content: '';
+    position: absolute;
+    width: 5px; height: 5px;
+    top: 22px; right: 21px;
+    border-radius: 50%;
+    background: var(--copper-soft);
+    box-shadow: 0 0 10px rgba(216,147,96,.55), -24px 25px 0 -1px var(--teal);
+    animation: fleet-radar-beacon 2.8s ease-in-out infinite;
+  }
+
+  .loading-title { color: var(--text); font-size: 13px; font-weight: 500; }
+  .loading-caption { margin-top: 6px; font-size: 11px; color: var(--text-soft); }
+  .loading-track {
+    position: relative;
+    width: 144px; height: 2px;
+    margin: 18px auto 0;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  .loading-track::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    animation: fleet-loading-pass 1.8s ease-in-out infinite;
+  }
+
+  .chart-skeleton { display: grid; gap: 9px; padding: 4px 0; }
+  .chart-skeleton span {
+    position: relative;
+    display: block;
+    height: 7px;
+    width: 86%;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--line);
+  }
+  .chart-skeleton span:nth-child(2) { width: 66%; }
+  .chart-skeleton span:nth-child(3) { width: 76%; }
+  .chart-skeleton span::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(26,168,192,.18), transparent);
+    animation: fleet-loading-pass 2.2s ease-in-out infinite;
+  }
+  .chart-skeleton span:nth-child(2)::after { animation-delay: .12s; }
+  .chart-skeleton span:nth-child(3)::after { animation-delay: .24s; }
+
+  @keyframes fleet-radar-sweep { to { transform: rotate(360deg); } }
+  @keyframes fleet-radar-beacon { 0%,100% { opacity: .35; } 45%,65% { opacity: 1; } }
+  @keyframes fleet-loading-pass { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner::before, .spinner::after, .loading-track::after,
+    .chart-skeleton span::after { animation: none; }
+  }
+
+  .empty {
+    text-align: center;
+    padding: 70px 20px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px dashed var(--line);
+  }
+
+  .empty-icon {
+    width: 52px; height: 52px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    color: var(--slate-soft);
+  }
+
+  .empty-title { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .empty-desc { font-size: 13px; color: var(--text-soft); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    background: var(--bg-card);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    z-index: 300;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.error   { background: var(--rust); border-color: var(--rust); color: white; }
+  .toast.success { background: var(--sage); border-color: var(--sage); color: white; }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-right: 2px;
+    white-space: nowrap;
+  }
+
+  .filter-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+
+  .chip {
+    padding: 4px 11px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+
+  .chip:hover { background: var(--bg-raised); color: var(--text); border-color: var(--teal-mist); }
+  .chip.active { background: var(--teal-deep); border-color: var(--teal); color: var(--text); }
+
+  .chip-urgent.active  { background: var(--rust-tint);    border-color: var(--rust);    color: var(--rust); }
+  .chip-high.active    { background: var(--mustard-tint); border-color: var(--mustard); color: var(--mustard); }
+  .chip-normal.active  { background: var(--teal-tint);    border-color: var(--teal);    color: var(--teal); }
+
+  .chip-overdue        { border-color: rgba(196,74,56,0.35); color: var(--rust); }
+  .chip-overdue:hover  { background: var(--rust-tint); }
+  .chip-overdue.active { background: var(--rust-tint); border-color: var(--rust); color: var(--rust); }
+
+  .chip-reset          { border-color: rgba(196,74,56,0.25); color: var(--rust); }
+  .chip-reset:hover    { background: var(--rust-tint); }
+
+  /* OVERDUE PULSE ANIMATION */
+  @keyframes overdue-pulse {
+    0%, 100% {
+      border-color: var(--line);
+      box-shadow: none;
+    }
+    50% {
+      border-color: rgba(196, 74, 56, 0.55);
+      box-shadow: 0 0 0 2px rgba(196, 74, 56, 0.12);
+    }
+  }
+
+  .item.overdue {
+    animation: overdue-pulse 2.2s ease-in-out infinite;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .stats-grid  { grid-template-columns: repeat(2, 1fr); }
+    .charts-grid { grid-template-columns: 1fr 1fr; }
+    .main { padding: 24px; }
+    .page-title { font-size: 30px; }
+  }
+
+  @media (max-width: 700px) {
+    .charts-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .login-screen { flex-direction: column; }
+    .login-left   { padding: 32px; }
+    .login-right  { width: 100%; padding: 32px; border-left: none; border-top: 1px solid var(--line); }
+    .login-hero-title { font-size: 38px; }
+
+    .app-layout { grid-template-columns: 1fr !important; transition: none; }
+    .sidebar {
+      position: fixed;
+      left: -260px;
+      top: 0;
+      width: 240px !important;
+      z-index: 100;
+      transition: left 0.25s ease;
+    }
+    .sidebar.open { left: 0; }
+    .sidebar-overlay.show { display: block; }
+    .mobile-header { display: flex; }
+    .main { padding: 16px; }
+    .page-title { font-size: 26px; }
+    .satellite-scene { width: 60px; height: 60px; }
+    .lighthouse-scene { width: 60px; height: 60px; }
+    .sidebar-toggle-btn { display: none; }
+    .page-header { top: 65px; }
+    /* Force show all sidebar content on mobile regardless of collapsed state */
+    .sidebar .sidebar-item-text,
+    .sidebar .sidebar-brand-text,
+    .sidebar .sidebar-user-info { opacity: 1 !important; max-width: 160px !important; }
+    .sidebar .sidebar-label { opacity: 1 !important; max-height: 20px !important; margin-bottom: 5px !important; }
+    .sidebar .sidebar-item-count { opacity: 1 !important; max-width: 60px !important; padding: 2px 7px !important; }
+  }
+
+  @media (max-width: 480px) {
+    .login-left   { padding: 24px; }
+    .login-right  { padding: 32px 24px; }
+    .login-hero-title { font-size: 30px; }
+    .login-form-title { font-size: 28px; }
+    .stats-grid  { grid-template-columns: 1fr; }
+    .main { padding: 12px; }
+    .page-title  { font-size: 22px; }
+    .item { padding: 12px 14px; }
+    .item-title  { font-size: 14px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--teal-mist); }
+
+  /* EXPANDABLE ITEM */
+  .item.item-is-expanded { border-color: var(--teal-mist); }
+  .item.item-is-expanded:hover { transform: none; box-shadow: none; }
+  .item.item-is-expanded.overdue { animation: none; border-color: rgba(196,74,56,0.5); }
+
+  .item-desc-full {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-soft);
+    padding: 10px 14px;
+    background: var(--sidebar-bg);
+    border: 1px solid var(--sidebar-line);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .item-update-log {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--sidebar-line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.75;
+    color: rgba(221,217,208,0.75);
+    white-space: pre-wrap;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    word-break: break-word;
+  }
+
+  .item-update-log::-webkit-scrollbar { width: 3px; }
+  .item-update-log::-webkit-scrollbar-thumb { background: var(--slate-soft); border-radius: 2px; }
+
+  .item-expanded {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    animation: fadeIn 0.18s ease;
+  }
+
+  .item-action-bar {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .item-expand-hint {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--teal-mist);
+    letter-spacing: 0.05em;
+    transition: color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .item:hover .item-expand-hint,
+  .item.item-is-expanded .item-expand-hint { color: var(--teal); }
+
+  /* CHART TOOLTIP */
+  .chart-tooltip {
+    position: fixed;
+    display: none;
+    background: var(--bg-raised);
+    border: 1px solid var(--teal-mist);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: var(--font-body);
+    color: var(--text);
+    box-shadow: var(--shadow-md);
+    pointer-events: none;
+    z-index: 400;
+    white-space: nowrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* CHART LEGEND TOGGLE */
+  .chart-legend-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    margin: 8px auto 0;
+    transition: all 0.15s;
+  }
+
+  .chart-legend-toggle:hover { background: var(--bg-raised); color: var(--text); border-color: var(--line); }
+  .chart-legend-toggle svg { transition: transform 0.2s ease; flex-shrink: 0; }
+  .chart-legend-toggle.open svg { transform: rotate(180deg); }
+
+  .chart-legend-collapsible {
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    animation: fadeIn 0.15s ease;
+  }
+
+  /* ============================================================
+     PLANNING CALENDAR
+  ============================================================ */
+  .cal-nav-btn {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--bg-card);
+    color: var(--text);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .cal-nav-btn:hover { background: var(--bg-raised); border-color: var(--teal-mist); }
+
+  .cal-month-label {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144;
+    color: var(--text);
+    min-width: 220px;
+    text-align: center;
+  }
+
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-dow-row { margin-bottom: 4px; }
+
+  .cal-dow {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 6px 4px;
+  }
+
+  .cal-day {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    min-height: 90px;
+    padding: 7px 8px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .cal-day:hover { border-color: var(--teal-mist); background: var(--bg-raised); }
+  .cal-day.other-month { opacity: 0.3; cursor: default; }
+  .cal-day.other-month:hover { border-color: var(--line); background: var(--bg-card); }
+  .cal-day.today { border-color: var(--teal); background: rgba(26,168,192,0.04); }
+
+  .cal-day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .cal-day-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+  .cal-day.today .cal-day-num { color: var(--teal); }
+
+  .cal-add-btn {
+    width: 16px; height: 16px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; line-height: 1;
+    transition: all 0.15s;
+    padding: 0; flex-shrink: 0;
+    opacity: 0;
+  }
+  .cal-day:hover .cal-add-btn { opacity: 1; }
+  .cal-add-btn:hover { background: var(--teal); border-color: var(--teal); color: var(--bg); }
+
+  .cal-events { display: flex; flex-direction: column; gap: 2px; }
+
+  .cal-event {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 1px solid transparent;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.12s, filter 0.12s;
+  }
+  .cal-event.planned { background: var(--teal-tint); color: var(--teal); border-color: rgba(26,168,192,0.18); }
+  .cal-event.done    { background: var(--sage-tint);  color: var(--sage);  border-color: rgba(122,152,112,0.15); text-decoration: line-through; opacity: 0.65; }
+  .cal-event:hover   { opacity: 1; filter: brightness(1.15); }
+  .cal-event { cursor: grab; }
+  .cal-event:active { cursor: grabbing; }
+  .cal-event.dragging { opacity: 0.35; pointer-events: none; }
+  .cal-day.drag-over {
+    border-color: var(--teal) !important;
+    background: rgba(26,168,192,0.08) !important;
+    box-shadow: 0 0 0 2px rgba(26,168,192,0.2);
+  }
+
+  .cal-event-check {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .cal-event-check:hover { transform: scale(1.3); opacity: 0.8; }
+  .cal-event-check.checked::after {
+    content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+  }
+
+  /* Plan list below calendar */
+  .plan-section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 28px 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .plan-section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  .plan-date-group { margin-bottom: 18px; }
+
+  .plan-date-header {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-soft);
+    padding: 5px 10px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .plan-date-header.today-hdr { color: var(--teal); border-color: rgba(26,168,192,0.3); background: var(--teal-tint); }
+  .plan-date-header.past-hdr  { color: var(--rust); border-color: rgba(196,74,56,0.2); background: var(--rust-tint); }
+
+  .plan-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-bottom: 4px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .plan-row:hover { border-color: var(--teal-mist); background: var(--bg-raised); }
+  .plan-row.done  { opacity: 0.55; }
+
+  .plan-row-check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 1px;
+  }
+  .plan-row-check:hover { background: var(--teal-tint); transform: scale(1.1); }
+  .plan-row-check.done-check { background: var(--sage); border-color: var(--sage); }
+
+  .plan-row-body { flex: 1; min-width: 0; cursor: pointer; }
+  .plan-row-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .plan-row.done .plan-row-title { text-decoration: line-through; color: var(--text-muted); }
+  .plan-row-meta  { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .cal-more {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    padding: 1px 6px;
+    cursor: default;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 768px) {
+    .cal-grid { gap: 2px; }
+    .cal-day  { min-height: 58px; padding: 5px 5px; }
+    .cal-month-label { font-size: 18px; min-width: 150px; }
+    .cal-event { font-size: 9px; }
+  }
+
+  /* ============================================================
+     LIGHTHOUSE ANIMATION (Planning page)
+  ============================================================ */
+  .lighthouse-scene {
+    width: 80px; height: 80px;
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .lh-beam-arm {
+    position: absolute;
+    top: 28px; left: 50%;
+    animation: lh-rotate 5s linear infinite;
+  }
+
+  @keyframes lh-rotate {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to   { transform: translateX(-50%) rotate(360deg); }
+  }
+
+  .lh-beam {
+    position: absolute;
+    top: 0; left: 0;
+    width: 52px; height: 22px;
+    margin-top: -11px;
+    transform-origin: 0 50%;
+    background: linear-gradient(to right, rgba(26,168,192,0.5), rgba(26,168,192,0));
+    clip-path: polygon(0 50%, 100% 0%, 100% 100%);
+  }
+
+  .lh-beam-b { transform: rotate(180deg); }
+
+  .lh-head {
+    width: 14px; height: 9px;
+    background: var(--teal-tint);
+    border: 1px solid var(--teal);
+    border-radius: 2px 2px 1px 1px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  .lh-glow {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 5px 2px rgba(26,168,192,0.65);
+    animation: lh-pulse 2s ease-in-out infinite;
+    position: absolute;
+  }
+
+  @keyframes lh-pulse {
+    0%, 100% { box-shadow: 0 0 5px 2px rgba(26,168,192,0.55); }
+    50%       { box-shadow: 0 0 12px 5px rgba(26,168,192,0.9); }
+  }
+
+  .lh-body {
+    width: 10px; height: 28px;
+    background: linear-gradient(to bottom, #1A3550, #0C1828);
+    border-left: 1px solid rgba(26,168,192,0.22);
+    border-right: 1px solid rgba(26,168,192,0.22);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .lh-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent, transparent 5px,
+      rgba(216,147,96,0.13) 5px, rgba(216,147,96,0.13) 7px
+    );
+  }
+
+  .lh-base {
+    width: 20px; height: 4px;
+    background: #182C40;
+    border: 1px solid rgba(26,168,192,0.28);
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+
+  .lh-sea {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  .lh-wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%; height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(26,168,192,0.07) 0px, rgba(26,168,192,0.07) 6px,
+      rgba(26,168,192,0.17) 6px, rgba(26,168,192,0.17) 8px
+    );
+    animation: lh-sea-scroll 4s linear infinite;
+  }
+
+  @keyframes lh-sea-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 768px) {
+    .lighthouse-scene { width: 60px; height: 60px; }
+  }
+
+  /* Fleet operations visual system */
+  :root {
+    --bg:#060f1e; --bg-card:#0c1a2d; --bg-raised:#112238; --bg-hover:#162a41;
+    --sidebar-bg:#060e1b; --sidebar-line:#17283d;
+    --text:#edf3fc; --text-soft:#a7b6cb; --text-muted:#71859f;
+    --teal:#00b9df; --teal-deep:#00667d; --teal-mist:#18536b; --teal-tint:#062633;
+    --copper:#ff922b; --copper-soft:#ffb56d; --copper-tint:#281e12;
+    --mustard:#ffb51c; --mustard-tint:#282011;
+    --rust:#ff483f; --rust-tint:#301923; --sage:#36c77c; --sage-tint:#0c291f;
+    --slate:#a2b3cc; --line:#172b43; --line-soft:#102137;
+  }
+  body {background-image:radial-gradient(ellipse at 46% 0,rgba(21,63,107,.12),transparent 65%);}
+  .app-layout {grid-template-columns:232px minmax(0,1fr);}
+  .sidebar {width:232px;background:linear-gradient(160deg,#040b15,#081526);}
+  .sidebar-header {padding:22px 19px;border:0;min-height:78px;margin-bottom:0;}
+  .sidebar-brand {font-family:var(--font-body);font-size:16px;gap:9px;}
+  .sidebar-mark {width:27px;height:27px;border-color:var(--copper-soft);background:transparent;}
+  .sidebar-scroll {padding:0 19px;}
+  .sidebar-label {font-size:9px;letter-spacing:.16em;margin:15px 0 10px;}
+  .sidebar-item {min-height:36px;padding:9px 8px;font-size:12px;border:1px solid transparent;margin-bottom:4px;border-radius:6px;gap:11px;}
+  .sidebar-item.active {background:linear-gradient(100deg,#062d3c,#03232e);border-color:#0b3b4b;}
+  .sidebar-item[data-filter="all"].active {background:rgba(0,185,223,.04);}
+  .sidebar-item-count {background:#122034;color:#bdcce0;font-size:10px;border-radius:12px;min-width:21px;text-align:center;}
+  .sidebar-item-icon {width:16px;height:16px;}
+  .sidebar-item[data-view="outstanding"] .sidebar-item-icon {color:var(--mustard);}
+  .sidebar-user {margin:12px 18px 20px;padding:14px 0;background:transparent;}
+  .sidebar-avatar,.header-avatar {background:linear-gradient(135deg,#ffcd94,#ffa45c);color:#3c2919;}
+  .sidebar-footer {padding:18px 20px;color:var(--text-muted);font-size:10px;line-height:1.9;}
+  .sidebar.collapsed .sidebar-footer {display:none;}
+  .main {max-width:1800px;padding:20px 30px 40px;min-width:0;}
+  .page-header {position:relative;top:auto;background:transparent;box-shadow:none;padding-bottom:24px;margin-bottom:22px;flex-wrap:nowrap;min-height:94px;}
+  .page-header-left {gap:14px;min-width:0;}
+  .page-title {font-family:var(--font-body);font-size:22px;font-weight:600;line-height:1.4;}
+  .page-subtitle {font-size:12px;color:var(--text-soft);margin-top:6px;}
+  .page-eyebrow {font-size:9px;color:var(--teal);letter-spacing:.18em;margin-bottom:9px;}
+  .header-tools {display:flex;gap:18px;align-items:center;}
+  .header-date {padding:10px 12px;border:1px solid var(--line);border-radius:7px;font-size:11px;white-space:nowrap;color:var(--text-soft);}
+  .header-profile {display:flex;align-items:center;gap:9px;font-size:11px;}
+  .header-profile small {display:block;color:var(--text-soft);font-size:10px;margin-top:2px;}
+  .header-avatar {width:29px;height:29px;display:grid;place-items:center;border-radius:50%;font-weight:600;}
+  .dashboard-grid {display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:28px;align-items:start;}
+  .dashboard-primary {min-width:0;}
+  .stats-grid {gap:16px;background:none;border:0;border-radius:0;overflow:visible;margin-bottom:20px;}
+  .stat-card {--accent:var(--teal);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:10px;padding:17px 12px 15px 77px;min-height:99px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 7%,#0c1a2d),#0b1727);}
+  .stat-card.accent-mustard {--accent:var(--mustard);}
+  .stat-card.accent-rust {--accent:var(--rust);}
+  .stat-card.accent-sage {--accent:var(--sage);}
+  .stat-card.accent-teal {box-shadow:inset 0 2px 9px #0e6fa729;}
+  .stat-icon {left:11px;right:auto;top:16px;width:53px;height:64px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 17%,transparent);border-radius:8px;background:#06111b66;opacity:1;filter:none!important;color:var(--accent)!important;}
+  .stat-icon svg {width:28px;height:28px;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 45%,transparent));}
+  .stat-label {font-size:9px;color:var(--accent);margin-bottom:5px;letter-spacing:.1em;white-space:nowrap;}
+  .stat-value {font-size:29px;}
+  .stat-meta {font-family:var(--font-body);font-size:10px;white-space:nowrap;margin-top:4px;}
+  .charts-grid {gap:15px;margin-bottom:22px;}
+  .chart-card,.rail-card {background:linear-gradient(125deg,#102037,#0b1829);border:1px solid var(--line);border-radius:10px;box-shadow:inset 0 1px 0 #ffffff04;}
+  .chart-card {padding:19px 17px 12px;min-width:0;}
+  .chart-title {font-size:10px;color:#b7cee9;letter-spacing:.12em;margin-bottom:20px;}
+  .chart-body {display:flex;align-items:center;gap:12px;min-height:143px;}
+  .chart-ring {width:47%;max-width:148px;flex-shrink:0;overflow:visible;}
+  .chart-legend {min-width:0;gap:10px;}
+  .chart-legend-item {gap:6px;}
+  .chart-legend-label {font-family:var(--font-body);font-size:10px;}
+  .chart-legend-dot {width:7px;height:7px;border-radius:3px;}
+  .chart-legend-count {font-family:var(--font-body);font-size:10px;font-weight:400;color:var(--text-soft);white-space:nowrap;}
+  .chart-detail {display:block;width:100%;text-align:right;border:0;border-top:1px solid var(--line);background:none;color:#3ba8e7;font-family:var(--font-body);font-size:10px;margin-top:16px;padding:13px 0 2px;cursor:pointer;}
+  .toolbar {margin-bottom:9px;}
+  .search-wrap {max-width:none;}
+  .search-input {background:#071423;font-size:11px;padding-top:11px;padding-bottom:11px;border-radius:7px;}
+  .filter-bar {background:#091626;border:1px solid var(--line-soft);border-radius:7px;padding:8px 10px;gap:8px;margin-bottom:14px;}
+  .filter-label {font-size:8px;}
+  .chip {font-size:9px;border-radius:12px;padding:5px 8px;}
+  .chip.active {background:#00556a;color:#d7f8ff;border-color:#056b7f;}
+  .item {padding:13px 18px;background:linear-gradient(110deg,#0d1d31,#0a1728);border-color:var(--line-soft);}
+  .item-title {font-size:14px;}
+  .item-row1 {margin-bottom:10px;align-items:center;}
+  .item-description {font-size:10px;border:0;padding-left:0;margin-bottom:10px;}
+  .item-row2 {font-size:10px;margin-bottom:0;gap:16px;}
+  .item-meta-label {font-size:8px;letter-spacing:.12em;}
+  .item-row3 {font-size:8px;border:0;padding-top:8px;color:var(--text-muted);}
+  .badge,.prio-tag {font-size:9px;padding:4px 8px;border:1px solid #ffffff08;}
+  .prio-high {background:var(--mustard-tint);}
+  .dashboard-rail {display:flex;flex-direction:column;gap:15px;min-width:0;}
+  .rail-actions {display:grid;gap:12px;margin-bottom:5px;}
+  .rail-actions .btn {justify-content:center;width:100%;font-size:11px;min-height:38px;}
+  .rail-actions .btn-primary {min-height:42px;}
+  .btn-primary {background:linear-gradient(110deg,#0879d0,#008c9e);border-color:#008ca6;color:white;font-weight:500;}
+  .btn-primary:hover {background:linear-gradient(110deg,#1395ed,#00a6b6);color:white;}
+  .rail-actions .btn-ghost {background:#102138;}
+  .rail-card {padding:16px;}
+  .rail-heading {font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:#b7cee9;text-transform:uppercase;margin-bottom:14px;}
+  .rail-count {font-family:var(--font-display);font-size:34px;color:var(--rust);line-height:1.1;}
+  .rail-caption {font-size:10px;color:var(--text-muted);line-height:1.7;margin:8px 0 16px;}
+  .overdue-meter {height:5px;background:#1b2a3c;border-radius:5px;overflow:hidden;margin:16px 0 20px;}
+  .overdue-meter span {display:block;height:100%;background:linear-gradient(90deg,#ff922b,#ff483f);border-radius:5px;}
+  .rail-vessel {display:flex;align-items:center;gap:8px;font-size:10px;margin:13px 0;}
+  .rail-vessel::before {content:'';width:7px;height:7px;border:3px solid var(--rust);border-radius:50%;flex-shrink:0;}
+  .rail-vessel:nth-child(even)::before {border-color:var(--copper);}
+  .rail-vessel span {flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .rail-vessel small {font-size:9px;color:var(--text-muted);}
+  .rail-button {width:100%;justify-content:center;font-size:10px;background:#122239;padding:10px;}
+  .activity-entry {position:relative;padding:0 0 19px 23px;font-size:10px;line-height:1.7;color:var(--text-soft);}
+  .activity-entry::before {content:'';position:absolute;left:0;top:6px;width:6px;height:6px;border:2px solid var(--teal);border-radius:50%;}
+  .activity-entry time {display:block;font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-top:5px;}
+  .pagination {display:flex;align-items:center;justify-content:center;gap:8px;padding:20px 0;color:var(--text-muted);font-size:11px;flex-wrap:wrap;}
+  .pagination button {border:1px solid var(--line);border-radius:6px;background:#0c1c30;color:var(--text);padding:7px 11px;cursor:pointer;}
+  .pagination button:disabled {opacity:.35;cursor:default;}
+  .pagination span {margin-right:14px;}
+  button:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--teal);outline-offset:3px;}
+  @media(min-width:1450px) {.main{padding:20px 38px 40px 30px}.chart-body{min-height:151px}.chart-card{padding:20px 18px 14px}.chart-ring{width:48%}.item{min-height:100px}}
+  @media(max-width:1250px) {.dashboard-grid{grid-template-columns:minmax(0,1fr) 220px;gap:18px}.stats-grid{gap:10px}.stat-card{padding-left:60px}.stat-icon{width:40px}.chart-body{flex-direction:column;gap:15px}.chart-ring{width:125px}.chart-legend{width:100%}.main{padding:20px}.header-tools{gap:10px}}
+  @media(max-width:1000px) {.dashboard-grid{grid-template-columns:minmax(0,1fr)}.dashboard-rail{display:grid;grid-template-columns:1fr 1fr}.rail-actions{grid-column:1/-1;grid-template-columns:1fr 1fr}.chart-body{flex-direction:row}.chart-ring{width:46%}.header-profile{display:none}.charts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chart-body{flex-direction:column}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:768px) {.app-layout{grid-template-columns:1fr}.sidebar{width:232px}.main{padding:18px 16px 35px}.page-header{flex-wrap:wrap;gap:16px}.page-title{font-size:20px}.satellite-scene{width:58px;height:64px}.header-tools{padding-left:72px}.header-date{padding:7px 10px}.charts-grid{grid-template-columns:1fr}.chart-body{flex-direction:row;justify-content:center}.chart-ring{width:140px}.chart-legend{max-width:220px}.chart-card{padding:18px}.chart-title{margin-bottom:12px}.chart-detail{margin-top:10px}.dashboard-rail{grid-template-columns:1fr 1fr}.item-row1{align-items:flex-start}.item-title{min-width:100%;}.filter-bar{flex-wrap:wrap}.page-subtitle{font-size:11px}}
+  @media(max-width:480px) {.dashboard-rail{grid-template-columns:1fr}.rail-actions{grid-template-columns:1fr}.stat-card{padding-left:65px}.stat-label{font-size:8px}.stat-meta{font-size:9px}.page-header-left{gap:10px}.header-tools{padding-left:0}.item-row2{gap:8px}.item-row3{gap:8px;flex-wrap:wrap}.filter-divider{display:none}}
+  .chart-card {display:flex;flex-direction:column;}
+  .chart-body {flex:1;}
+  .chart-detail {flex-shrink:0;}
+  .sidebar-item-text {font-size:11px;}
+  @media(max-width:1000px) {
+    .dashboard-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .dashboard-primary {grid-column:1/-1;grid-row:2;}
+    .dashboard-rail {display:contents;}
+    .rail-actions {grid-row:1;grid-column:1/-1;margin:0;}
+  }
+  @media(max-width:768px) {.page-header{top:auto}.satellite-scene{width:64px;flex-shrink:0}.page-header-left{gap:14px}.header-tools{padding-left:0}}
+  @media(max-width:480px) {.dashboard-grid{grid-template-columns:minmax(0,1fr)}.rail-actions{grid-template-columns:1fr}.rail-card{grid-column:1/-1}}
+  @media(prefers-reduced-motion:reduce) {*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+  /* Planning: operations calendar */
+  #planning-view .page-header {min-height:120px;margin-bottom:18px;}
+  .planning-art {width:82px;height:88px;flex-shrink:0;filter:drop-shadow(0 8px 12px #00b9df24);transform:rotate(-5deg);}
+  .planning-art svg {width:100%;height:100%;}
+  .planning-title {font-family:var(--font-display);font-size:32px;font-weight:400;}
+  .planning-title em {color:var(--copper-soft);}
+  #planning-view .page-actions .btn {min-height:42px;font-size:12px;padding:12px 18px;}
+  .planning-toolbar {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:15px;flex-wrap:wrap;}
+  .planning-navigation {display:flex;align-items:center;gap:14px;}
+  .cal-nav-btn {background:#081424;width:36px;height:36px;}
+  .cal-month-label {font-family:var(--font-body);font-size:20px;font-weight:600;min-width:140px;text-align:left;}
+  .planning-tabs {display:flex;border:1px solid var(--line);border-radius:8px;background:#071221;padding:4px;gap:4px;}
+  .planning-tabs button {border:1px solid transparent;border-radius:5px;background:transparent;color:var(--text-soft);padding:9px 15px;cursor:pointer;font-family:var(--font-body);font-size:12px;}
+  .planning-tabs button.active {background:#052a3b;color:var(--teal);border-color:#0b394d;box-shadow:inset 0 1px 8px #00b9df0c;}
+  .calendar-shell {border:1px solid var(--line);border-radius:9px;padding:5px;background:#071221;}
+  .cal-grid {grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+  .cal-dow {color:#a9b9d0;padding:5px 4px;font-size:10px;}
+  .cal-day {min-height:90px;border-radius:5px;background:linear-gradient(125deg,#0c1b30,#0a1627);border-color:#152c44;padding:7px 9px;}
+  .cal-day.other-month {background:#081222;opacity:.45;}
+  .cal-day.today {border-color:#00b9df;box-shadow:inset 0 0 12px #00b9df0c,0 0 5px #00b9df15;}
+  .cal-day.today .cal-day-num {border-radius:50%;background:#007f9b;color:#d7fcff;width:23px;height:23px;display:grid;place-items:center;}
+  .cal-day-num {font-size:13px;font-family:var(--font-body);font-weight:500;color:var(--text-soft);}
+  .cal-day-header {min-height:23px;margin-bottom:5px;}
+  .cal-event {font-family:var(--font-body);font-size:10px;border-radius:4px;padding:4px 5px;gap:5px;line-height:1.3;}
+  .cal-event.planned {color:#75ccff;background:#0c2c49;border-color:#143f63;}
+  .cal-event.late {color:#ffc268;background:#2b2414;border-color:#51401b;}
+  .cal-event.done {color:#6de3aa;background:#0d2a26;border-color:#154c3b;opacity:.85;}
+  .cal-event-check {width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;}
+  .cal-more {font-family:var(--font-body);font-size:10px;color:var(--text-soft);padding:4px 2px;}
+  .week-mode .cal-day {min-height:260px;}
+  .planning-bottom {display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:23px;margin-top:20px;align-items:start;}
+  .planning-summary {background:linear-gradient(135deg,#0e1b2e,#0a1424);border:1px solid var(--line);border-radius:10px;padding:18px;}
+  .planning-summary .rail-heading {letter-spacing:.04em;font-size:10px;margin-bottom:14px;}
+  .planning-metric {display:flex;align-items:center;gap:11px;border:1px solid var(--metric-border);color:var(--metric);background:var(--metric-bg);padding:10px 12px;margin-bottom:5px;border-radius:6px;}
+  .metric-total {--metric:#5bcaff;--metric-bg:#10273f;--metric-border:#174e73;}
+  .metric-done {--metric:#65dfaa;--metric-bg:#0d2723;--metric-border:#174b39;}
+  .metric-late {--metric:#ffa62e;--metric-bg:#282215;--metric-border:#58401b;}
+  .metric-upcoming {--metric:#bb8bff;--metric-bg:#211a37;--metric-border:#403062;}
+  .planning-metric-icon {font-size:25px;width:30px;text-align:center;}
+  .planning-metric strong {font-size:25px;font-weight:500;}
+  .planning-metric>span:last-of-type {font-size:10px;flex:1;}
+  .planning-metric small {display:block;font-size:9px;}
+  .metric-total small {color:var(--text-soft);}
+  .planning-summary>.btn {width:100%;justify-content:center;margin-top:9px;font-size:11px;}
+  .plan-section-label {font-size:10px;margin:3px 0 11px;font-weight:500;letter-spacing:.1em;gap:12px;}
+  .plan-section-label::after {display:none;}
+  .late-label {color:var(--rust);}
+  .plan-count {border-radius:7px;background:#30202a;color:var(--text);padding:2px 7px;font-size:10px;}
+  .plan-row {min-height:74px;background:linear-gradient(115deg,#0b1a2f,#081424);border-radius:7px;padding:13px 17px;border-color:#19324c;gap:18px;margin-bottom:5px;}
+  .plan-row-check {width:24px;height:24px;border-radius:50%;border:2px solid var(--teal);background:#032338;box-shadow:0 0 0 8px #06304a55;flex-shrink:0;margin:0 6px;cursor:pointer;}
+  .plan-row-check.done-check {box-shadow:0 0 0 8px #0c392855;}
+  .plan-row-title {font-size:13px;font-weight:500;margin-bottom:6px;}
+  .plan-row-meta {font-size:10px;gap:14px;}
+  .plan-menu-btn {align-self:flex-start;border:1px solid #14283f;background:#0d1c30;color:#b4c5dc;border-radius:5px;padding:0 7px;font-size:20px;cursor:pointer;}
+  .plan-show-more {text-align:center;margin:17px 0;}
+  .plan-show-more .btn {font-size:11px;padding:10px 23px;}
+  .planning-empty {text-align:center;color:var(--text-soft);padding:35px 20px;font-size:13px;line-height:2;border:1px dashed var(--line);border-radius:8px;}
+  .planning-empty small {font-size:11px;color:var(--text-muted);}
+  .calendar-agenda {padding:15px;background:#081423;border:1px solid var(--line);border-radius:9px;}
+  @media(min-width:1500px) {.cal-day{min-height:76px}}
+  @media(max-width:1000px) {.planning-bottom{grid-template-columns:minmax(0,1fr) 225px;gap:16px}.planning-art{width:68px}.planning-title{font-size:27px}#planning-view .page-header{flex-wrap:wrap}.planning-tabs button{padding:8px 12px}}
+  @media(max-width:768px) {.calendar-scroll{min-width:700px}.calendar-shell{overflow-x:auto}.planning-bottom{grid-template-columns:minmax(0,1fr)}.planning-summary{grid-row:1}.planning-summary{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}.planning-summary .rail-heading,.planning-summary>.btn{grid-column:1/-1}.planning-metric{margin:0;padding:10px 8px;gap:6px}.planning-metric strong{font-size:22px}.planning-navigation{gap:10px}.cal-month-label{font-size:16px;min-width:125px}.planning-tabs{width:100%}.planning-tabs button{flex:1}.planning-art{width:55px;height:68px}.planning-title{font-size:27px}#planning-view .page-actions{width:100%}#planning-view .page-actions .btn{flex:1;justify-content:center;padding:10px}.plan-row{gap:10px;padding:14px 10px}.plan-row-meta{font-size:9px;gap:7px}}
+
+
+  /* Immersive maritime authentication */
+  .login-screen {min-height:100svh;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(420px,1fr);gap:30px;padding:48px 4%;background:#040c18;isolation:isolate;}
+  .login-screen::before {background:radial-gradient(ellipse at 43% 64%,#05275a30,transparent 58%),radial-gradient(ellipse at 82% 10%,#006c9130,transparent 45%);}
+  .login-screen::after {content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle,#3d94b7 1px,transparent 1.5px),radial-gradient(circle,#376485 1px,transparent 1.5px);background-size:173px 193px,277px 263px;background-position:34px 61px,110px 29px;opacity:.25;animation:ocean-stars 8s ease-in-out infinite alternate;}
+  .login-left {padding:0;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:45px;z-index:1;}
+  .login-brand {font-size:22px;font-family:var(--font-display);gap:16px;align-items:center;position:relative;z-index:2;}
+  .login-brand small {display:block;font-family:var(--font-body);font-size:12px;color:#97a7bb;font-weight:400;margin-top:2px;letter-spacing:0;}
+  .login-brand-mark {width:50px;height:50px;box-shadow:0 0 24px #fda8570c;position:relative;}
+  .login-brand-mark::before {width:13px;height:13px;background:radial-gradient(circle,#fff0d5,#ffa548);box-shadow:0 0 14px #ffb36f88;animation:brand-breathe 4s ease-in-out infinite;}
+  .login-hero {max-width:510px;position:relative;z-index:2;padding:0 10px;pointer-events:none;}
+  .login-hero-tag {font-size:10px;letter-spacing:.18em;color:#ffad6c;margin-bottom:19px;}
+  .login-hero-title {font-size:clamp(38px,3.45vw,61px);line-height:1.13;font-weight:400;letter-spacing:-.045em;margin-bottom:23px;}
+  .login-hero-title em {color:#f4af7b;}
+  .login-hero-desc {font-size:14px;line-height:1.85;color:#9daabd;max-width:390px;}
+  .login-features {display:grid;gap:23px;margin-top:30px;max-width:335px;}
+  .login-feature {display:flex;gap:17px;align-items:flex-start;}
+  .feature-icon {width:49px;height:52px;display:grid;place-items:center;flex-shrink:0;border:1px solid #1d668a;border-radius:12px;background:linear-gradient(135deg,#0b263c,#07101f);color:#2bbfff;font-size:29px;box-shadow:inset 0 1px 9px #009bdb0c;}
+  .login-feature:nth-child(2) .feature-icon {color:#f0ac6a;border-color:#765239;}
+  .login-feature:nth-child(3) .feature-icon {color:#1bdbc1;border-color:#0d6469;}
+  .login-feature strong {font-size:12px;font-weight:500;}
+  .login-feature p {font-size:12px;color:#91a0b5;line-height:1.8;margin-top:3px;}
+  .login-meta {position:relative;z-index:2;gap:22px;padding:0 10px;font-family:var(--font-body);text-transform:none;letter-spacing:0;align-items:center;}
+  .login-meta>span {padding-right:22px;border-right:1px solid #233349;}
+  .login-meta>span:last-child {border:0;padding:0;}
+  .login-meta strong {font-size:14px;color:#e8eff8;}
+  .login-meta>span:first-child strong {font-family:var(--font-mono);font-size:9px;color:#28c6b3;letter-spacing:.08em;}
+  .login-meta small {display:block;font-size:11px;color:#8d9cb0;margin-top:4px;}
+  .connection-dot {display:inline-block;width:6px;height:6px;border-radius:50%;background:#20d3a7;box-shadow:0 0 9px #20d3a780;margin-right:7px;}
+  .login-ocean {position:absolute;width:65%;right:-4%;top:18%;bottom:4%;z-index:0;pointer-events:none;animation:login-reveal 1.6s ease both;}
+  .login-ocean>svg {width:100%;height:100%;overflow:visible;}
+  .ocean-route {stroke-dasharray:95 500;animation:ocean-flow 9s linear infinite;filter:drop-shadow(0 0 5px #069fff);}
+  .ocean-ship {animation:ship-bob 6s ease-in-out infinite;transform-origin:center;}
+  .ocean-beacon {animation:beacon-pulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  .ocean-windows {animation:windows-glow 5s ease-in-out infinite alternate;filter:drop-shadow(0 0 3px #efb55a66);}
+  .ocean-label {position:absolute;display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #1b4160;border-radius:12px;background:linear-gradient(120deg,#0b1929ed,#071120eb);box-shadow:0 10px 30px #02081280;min-width:205px;animation:label-float 7s ease-in-out infinite;}
+  .vessel-label {top:7%;right:14%;}
+  .port-label {bottom:21%;right:0;animation-delay:-3s;}
+  .ocean-label small {font-size:8px;color:#e4edf9;letter-spacing:.03em;}
+  .ocean-label strong {display:block;font-size:10px;color:#26d7bb;font-weight:500;margin-top:3px;}
+  .ocean-label div>span {display:block;font-size:9px;color:#95a5bc;margin-top:5px;}
+  .ocean-label-icon {font-size:23px;color:#37b9ff;background:#102337;border-radius:7px;width:34px;height:36px;display:grid;place-items:center;}
+  .ocean-label i {align-self:flex-start;margin:4px 0 0 auto;width:5px;height:5px;border-radius:50%;background:#29d6b5;box-shadow:0 0 6px #29d6b5;}
+  .ocean-caption {position:absolute;bottom:0;right:10%;font-family:var(--font-mono);font-size:8px;letter-spacing:.16em;color:#75849c;}
+  .login-right {width:auto;padding:0;border:0;background:none;display:flex;flex-direction:column;justify-content:center;align-items:stretch;z-index:2;}
+  .login-form-wrap {width:100%;max-width:570px;margin:0 auto;padding:90px 42px 42px;border:1px solid #25394f;border-top-color:#1d7295;border-right-color:#156487;border-radius:21px;background:linear-gradient(135deg,#0c1726d9,#081320e8 60%,#0b1724d9);box-shadow:0 22px 90px #00000035;position:relative;animation:login-reveal .85s ease both;}
+  .login-locale {position:absolute;right:40px;top:28px;border:1px solid #263d54;border-radius:8px;padding:8px 12px;font-size:12px;color:#d7e0ed;}
+  .login-form-eyebrow {color:#2ebff8;font-size:10px;letter-spacing:.18em;margin-bottom:15px;}
+  .login-form-title {font-family:var(--font-display);font-size:clamp(29px,2.45vw,40px);font-weight:400;line-height:1.2;letter-spacing:-.04em;margin-bottom:12px;}
+  .login-form-title em {color:#448eea;font-weight:400;}
+  .login-form-sub {font-size:13px;color:#a4afbe;margin-bottom:37px;line-height:1.7;}
+  .login-input-wrap {position:relative;}
+  .login-input-icon {position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:19px;color:#7c8ba0;pointer-events:none;}
+  .login-right .field {margin-bottom:24px;}
+  .login-right .field-label {font-size:11px;letter-spacing:0;color:#dce1eb;margin-bottom:10px;}
+  .login-right .field-input {min-height:49px;border-radius:8px;background:#ffffff02;border:1px solid #263448;color:#eaf2ff;font-size:14px;}
+  #login-email,#login-password {padding-left:45px;padding-right:43px;}
+  .login-right .field-input::placeholder {color:#718096;}
+  .password-toggle {position:absolute;right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:32px;border:0;border-radius:5px;color:#8392a7;background:transparent;cursor:pointer;}
+  .password-toggle:hover {background:#13263b;color:#4ccaff;}
+  .login-help-row {text-align:right;margin-top:-16px;margin-bottom:28px;}
+  .login-help-row button {background:none;border:0;color:#2fbeff;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:var(--font-body);font-size:11px;}
+  .login-recovery {padding:12px;border:1px solid #1d5268;background:#0a2835;border-radius:6px;font-size:12px;color:#a9d4e5;margin-bottom:16px;}
+  .login-right .btn-submit {min-height:54px;border:1px solid #318add;border-radius:8px;background:linear-gradient(110deg,#2946bc,#276bc3 55%,#0eb3c3);color:white;gap:17px;box-shadow:0 6px 20px #001b6833;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+  .login-right .btn-submit::after {content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff22 50%,transparent 70%);transform:translateX(-150%);animation:login-shimmer 7s ease-in-out infinite;pointer-events:none;}
+  .login-right .btn-submit:hover {transform:translateY(-2px);box-shadow:0 8px 26px #008abd33;}
+  .login-right .btn-submit:disabled {opacity:.6;transform:none;cursor:wait;}
+  .login-divider {display:flex;align-items:center;gap:15px;margin-top:28px;color:#8090a6;font-size:11px;}
+  .login-divider::before,.login-divider::after {content:'';height:1px;flex:1;background:#1a2b40;}
+  .login-right .login-toggle {display:block;width:100%;background:transparent;border:1px solid #24364e;text-decoration:none;border-radius:8px;padding:13px;color:#bac9db;margin-top:20px;font-family:var(--font-body);font-size:12px;}
+  .login-right .login-toggle:hover {background:#102137;border-color:#2e7193;}
+  .login-info {display:flex;align-items:center;gap:12px;border:0;background:#111d2d80;border-radius:10px;color:#92a2b7;font-size:12px;padding:16px;margin-top:30px;}
+  .login-access-icon {font-size:26px;color:#7798b3;}
+  .login-copyright {text-align:center;font-size:11px;color:#65758c;margin:17px 0 0;}
+  @keyframes ocean-flow {to{stroke-dashoffset:-1190}}
+  @keyframes ship-bob {0%,100%{transform:translate(0,0) rotate(-.5deg)}50%{transform:translate(0,-7px) rotate(.5deg)}}
+  @keyframes beacon-pulse {0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+  @keyframes windows-glow {from{opacity:.6}to{opacity:1}}
+  @keyframes label-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes brand-breathe {0%,100%{box-shadow:0 0 12px #ffb36f66}50%{box-shadow:0 0 25px #ffb36faa}}
+  @keyframes ocean-stars {from{opacity:.15}to{opacity:.35}}
+  @keyframes login-reveal {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes login-shimmer {0%,65%{transform:translateX(-150%)}100%{transform:translateX(150%)}}
+  @media(min-width:1500px) {.login-screen{min-height:100svh;padding:48px 4%;gap:42px}.login-form-wrap{padding:100px 45px 42px}.login-left{gap:50px}.login-hero{margin-top:10px}.login-features{gap:25px;margin-top:32px}.login-right .field{margin-bottom:27px}.login-help-row{margin-bottom:32px}.login-ocean{top:17%;width:67%;right:-4%;bottom:0}}
+  @media(max-width:1200px) {.login-screen{grid-template-columns:minmax(0,1.2fr) minmax(360px,1fr);padding:35px 3%;gap:25px}.login-form-wrap{padding:85px 28px 30px}.login-hero-title{font-size:42px}.login-hero-desc{font-size:12px;max-width:320px}.login-ocean{opacity:.55;width:80%;right:-15%;top:30%}.login-features{max-width:290px}.login-meta{gap:12px}.login-meta>span{padding-right:12px}.login-meta small{font-size:9px}.login-meta strong{font-size:12px}.login-brand{font-size:20px}}
+  @media(max-width:900px) {.login-screen{grid-template-columns:minmax(0,1fr);padding:28px 22px;gap:30px}.login-left{display:flex;gap:25px}.login-brand{font-size:21px}.login-brand-mark{width:44px;height:44px}.login-hero{max-width:none;padding:0}.login-hero-title{font-size:40px;max-width:560px}.login-hero-title br:last-child{display:initial}.login-hero-desc{max-width:420px;font-size:13px}.login-features,.login-meta{display:none}.login-ocean{width:340px;right:-35px;top:0;bottom:-60px;opacity:.16;animation:none}.login-ocean .ocean-label,.login-ocean .ocean-caption{display:none}.login-hero-tag{margin-bottom:13px}.login-right{width:100%;padding:0}.login-form-wrap{max-width:600px;padding:75px 30px 30px}.login-form-title{font-size:35px}.login-locale{right:28px;top:22px}.login-form-sub{margin-bottom:27px}.login-copyright{margin-top:20px}}
+  @media(max-width:480px) {.login-screen{padding:23px 18px;gap:25px}.login-hero-title{font-size:34px;line-height:1.15;margin-bottom:15px}.login-hero-desc{font-size:12px}.login-brand{font-size:19px}.login-brand small{font-size:10px}.login-ocean{width:280px;right:-85px;top:18px;opacity:.12}.login-hero-tag{font-size:8px}.login-form-wrap{padding:70px 22px 26px;border-radius:16px}.login-form-title{font-size:30px}.login-form-sub{font-size:12px}.login-info{font-size:11px}.login-divider{font-size:10px}.login-locale{right:22px;top:19px}}
+  @media(prefers-reduced-motion:reduce) {.login-screen *, .login-screen::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login-container" class="login-screen">
+  <div class="login-left">
+    <div class="login-brand"><div class="login-brand-mark"></div><div>MBP Terminal<small>Fleet Operations Platform</small></div></div>
+    <div class="login-hero">
+      <div class="login-hero-tag">Port Captain Operations</div>
+      <h1 class="login-hero-title">Fleet <em>outstanding,</em><br>tracked, transparent,<br>in sync.</h1>
+      <p class="login-hero-desc">Sistem monitoring fleet untuk handover shift yang tidak terlewat. Setiap update tercatat, setiap status terlihat, setiap port captain selaras.</p>
+      <div class="login-features">
+        <div class="login-feature"><span class="feature-icon">⬡</span><div><strong>Real-time Monitoring</strong><p>Pantau status fleet dan tindak lanjut operasional dalam satu tempat.</p></div></div>
+        <div class="login-feature"><span class="feature-icon">↗</span><div><strong>Data Transparan</strong><p>Setiap aktivitas tercatat dan mudah ditelusuri oleh tim.</p></div></div>
+        <div class="login-feature"><span class="feature-icon">◎</span><div><strong>Sinkron &amp; Terintegrasi</strong><p>Informasi selaras di seluruh port captain operations.</p></div></div>
+      </div>
+    </div>
+<div class="login-ocean" aria-hidden="true"><svg viewBox="0 0 560 680" fill="none">
+<defs><linearGradient id="ocean-hull" x1="180" y1="180" x2="360" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#255377"/><stop offset="1" stop-color="#09172d"/></linearGradient><linearGradient id="ocean-dock"><stop stop-color="#112a42"/><stop offset="1" stop-color="#0a1527"/></linearGradient><radialGradient id="ocean-glow"><stop stop-color="#008dff" stop-opacity=".24"/><stop offset="1" stop-color="#008dff" stop-opacity="0"/></radialGradient><pattern id="ocean-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1260a0" opacity=".35"/></pattern><filter id="ocean-light"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<ellipse cx="280" cy="315" rx="270" ry="175" fill="url(#ocean-glow)"/><path d="M10 315L295 171 555 318 280 470Z" fill="url(#ocean-dots)"/>
+<path class="ocean-route-base" d="M557 178C452 233 470 255 383 294S310 353 252 391 125 427 185 472L265 516" stroke="#064c8b" stroke-width="2"/>
+<path class="ocean-route" d="M557 178C452 233 470 255 383 294S310 353 252 391 125 427 185 472L265 516" stroke="#16bcff" stroke-width="2"/>
+<g class="ocean-beacon"><ellipse cx="382" cy="294" rx="25" ry="12" stroke="#2099ff"/><ellipse cx="382" cy="294" rx="10" ry="5" fill="#42caff"/><ellipse cx="382" cy="294" rx="24" ry="12" fill="#009dff" opacity=".35" filter="url(#ocean-light)"/></g>
+<g class="ocean-ship"><ellipse cx="280" cy="244" rx="113" ry="22" transform="rotate(-20 280 244)" fill="#0085d5" opacity=".15" filter="url(#ocean-light)"/><path d="M167 227L341 164 395 182 375 216 218 278 183 263Z" fill="url(#ocean-hull)" stroke="#245172"/><path d="M167 227L218 252 395 182 341 164Z" fill="#19354d" stroke="#2a5675"/><path d="M181 253L218 272 378 211" stroke="#ce8546" opacity=".6"/><g><path d="M248 167l19 -6 10 6 -19 6Z" fill="#17436b"/><path d="M248 167v12l10 6v-12Z" fill="#12283f"/><path d="M258 173l19 -6v12l-19 6Z" fill="#17436b" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M269 161l19 -6 10 6 -19 6Z" fill="#23577b"/><path d="M269 161v12l10 6v-12Z" fill="#12283f"/><path d="M279 167l19 -6v12l-19 6Z" fill="#23577b" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M290 155l19 -6 10 6 -19 6Z" fill="#955e3b"/><path d="M290 155v12l10 6v-12Z" fill="#12283f"/><path d="M300 161l19 -6v12l-19 6Z" fill="#955e3b" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M311 149l19 -6 10 6 -19 6Z" fill="#1a6c7c"/><path d="M311 149v12l10 6v-12Z" fill="#12283f"/><path d="M321 155l19 -6v12l-19 6Z" fill="#1a6c7c" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M332 143l19 -6 10 6 -19 6Z" fill="#324b6a"/><path d="M332 143v12l10 6v-12Z" fill="#12283f"/><path d="M342 149l19 -6v12l-19 6Z" fill="#324b6a" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M237 182l19 -6 10 6 -19 6Z" fill="#23577b"/><path d="M237 182v12l10 6v-12Z" fill="#12283f"/><path d="M247 188l19 -6v12l-19 6Z" fill="#23577b" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M258 176l19 -6 10 6 -19 6Z" fill="#955e3b"/><path d="M258 176v12l10 6v-12Z" fill="#12283f"/><path d="M268 182l19 -6v12l-19 6Z" fill="#955e3b" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M279 170l19 -6 10 6 -19 6Z" fill="#1a6c7c"/><path d="M279 170v12l10 6v-12Z" fill="#12283f"/><path d="M289 176l19 -6v12l-19 6Z" fill="#1a6c7c" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M300 164l19 -6 10 6 -19 6Z" fill="#324b6a"/><path d="M300 164v12l10 6v-12Z" fill="#12283f"/><path d="M310 170l19 -6v12l-19 6Z" fill="#324b6a" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M321 158l19 -6 10 6 -19 6Z" fill="#17436b"/><path d="M321 158v12l10 6v-12Z" fill="#12283f"/><path d="M331 164l19 -6v12l-19 6Z" fill="#17436b" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M226 197l19 -6 10 6 -19 6Z" fill="#955e3b"/><path d="M226 197v12l10 6v-12Z" fill="#12283f"/><path d="M236 203l19 -6v12l-19 6Z" fill="#955e3b" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M247 191l19 -6 10 6 -19 6Z" fill="#1a6c7c"/><path d="M247 191v12l10 6v-12Z" fill="#12283f"/><path d="M257 197l19 -6v12l-19 6Z" fill="#1a6c7c" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M268 185l19 -6 10 6 -19 6Z" fill="#324b6a"/><path d="M268 185v12l10 6v-12Z" fill="#12283f"/><path d="M278 191l19 -6v12l-19 6Z" fill="#324b6a" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M289 179l19 -6 10 6 -19 6Z" fill="#17436b"/><path d="M289 179v12l10 6v-12Z" fill="#12283f"/><path d="M299 185l19 -6v12l-19 6Z" fill="#17436b" stroke="#0a1c30" stroke-width="1"/></g><g><path d="M310 173l19 -6 10 6 -19 6Z" fill="#23577b"/><path d="M310 173v12l10 6v-12Z" fill="#12283f"/><path d="M320 179l19 -6v12l-19 6Z" fill="#23577b" stroke="#0a1c30" stroke-width="1"/></g><path d="M181 215L210 205 235 218 207 230Z" fill="#57758d"/><path d="M181 215v28l26 13v-26Z" fill="#25445e"/><path d="M207 230l28 -12v27l-28 11Z" fill="#19344f"/><path d="M188 206L208 199 225 208 205 215Z" fill="#7592a7"/><path d="M188 206v16l17 9v-16Z" fill="#3b5a73"/><path d="M205 215l20 -7v15l-20 8Z" fill="#294a64"/><path d="M208 199v-30m-7 10h14" stroke="#5c809d" stroke-width="2"/><g fill="#ffcf87" class="ocean-windows"><path d="M185 224l5 2v4l-5 -2ZM195 229l5 2v4l-5 -2ZM211 234l5 -2v4l-5 2ZM222 229l5 -2v4l-5 2ZM192 212l5 2v4l-5 -2ZM208 218l5 -2v4l-5 2Z"/></g><circle cx="209" cy="170" r="2" fill="#ffb45e"/></g>
+<path d="M65 511L299 399 519 516 289 648Z" fill="url(#ocean-dock)" stroke="#78522f" stroke-opacity=".5"/><path d="M65 511v10l224 138 230 -132v-11L289 648Z" fill="#07101e" stroke="#193148"/><path d="M96 512L297 419M151 545L352 451M215 581L416 483" stroke="#b4864b" opacity=".2"/>
+<g stroke="#c58b50" stroke-width="2" fill="none"><path d="M205 488v-90l45 -26v9l-45 26 -25 -15v-9l25 15M188 497l17 -49 17 31M243 377v49"/><path d="M200 413l10 -6v35l-10 6Z" fill="#3c4c5c"/></g><g stroke="#c58b50" stroke-width="2" fill="none"><path d="M270 515v-90l45 -26v9l-45 26 -25 -15v-9l25 15M253 524l17 -49 17 31M308 404v49"/><path d="M265 440l10 -6v35l-10 6Z" fill="#3c4c5c"/></g><g stroke="#c58b50" stroke-width="2" fill="none"><path d="M335 542v-90l45 -26v9l-45 26 -25 -15v-9l25 15M318 551l17 -49 17 31M373 431v49"/><path d="M330 467l10 -6v35l-10 6Z" fill="#3c4c5c"/></g>
+<g fill="#254660" stroke="#34526a"><path d="M367 479l47 -24 56 30 -47 25Z"/><path d="M367 479v37l56 30v-36Z" fill="#14293d"/><path d="M423 510l47 -25v37l-47 24Z" fill="#1c354b"/></g>
+<g fill="#e9b365" class="ocean-windows"><path d="M376 492l5 3v5l-5 -3ZM390 500l5 3v5l-5 -3ZM404 507l5 3v5l-5 -3ZM431 512l5 -3v5l-5 3ZM446 504l5 -3v5l-5 3ZM459 497l5 -3v5l-5 3Z"/></g>
+<g fill="#1b405b" stroke="#2b5572"><path d="M143 528l38 -19 23 12 -38 20Z"/><path d="M143 528v10l23 13 38 -20v-10l-38 20Z"/><path d="M293 573l40 -22 23 12 -40 22Z"/><path d="M293 573v12l23 13 40 -22v-13l-40 22Z"/></g>
+<g class="ocean-beacon"><ellipse cx="184" cy="471" rx="25" ry="12" stroke="#2099ff"/><ellipse cx="184" cy="471" rx="10" ry="5" fill="#42caff"/></g>
+</svg><div class="ocean-label vessel-label"><span class="ocean-label-icon">♧</span><div><small>FLEET OPERATIONS</small><strong>Terpantau. Terkoordinasi.</strong><span>Satu platform, seluruh armada</span></div><i></i></div><div class="ocean-label port-label"><span class="ocean-label-icon">⚓</span><div><small>MBP TERMINAL</small><strong>Connected operations</strong><span>Sinkron di setiap pergantian shift</span></div><i></i></div><span class="ocean-caption">FLEET · PEOPLE · OPERATIONS</span></div>
+    <div class="login-meta"><span><i class="connection-dot"></i><strong>CONNECTED WORKSPACE</strong><small>Fleet operations, in sync.</small></span><span><strong>01</strong><small>Platform terintegrasi</small></span><span><strong>7 hari</strong><small>Sesi akun tersimpan</small></span></div>
+  </div>
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <div class="login-locale" aria-label="Bahasa Indonesia">◎ &nbsp; ID</div>
+      <div id="login-card-login">
+        <div class="login-form-eyebrow">Authenticate</div>
+        <h2 class="login-form-title">Selamat datang <em>kembali!</em></h2>
+        <p class="login-form-sub">Login dengan akun yang diberikan admin.</p>
+
+        <div id="login-error" class="alert alert-error"></div>
+        <div id="login-success" class="alert alert-success"></div>
+
+        <div class="field">
+          <label class="field-label" for="login-email">Username atau Email</label>
+          <div class="login-input-wrap"><span class="login-input-icon" aria-hidden="true">✉</span><input type="text" id="login-email" class="field-input" placeholder="Username atau email terdaftar" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="login-password">Password</label>
+          <div class="login-input-wrap"><span class="login-input-icon" aria-hidden="true">♙</span><input type="password" id="login-password" class="field-input" placeholder="••••••••" autocomplete="current-password" required><button type="button" class="password-toggle" id="password-toggle" onclick="toggleLoginPassword()" aria-label="Tampilkan password" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        </div>
+
+        <div class="login-help-row"><button type="button" onclick="showLoginHelp()">Lupa password?</button></div>
+        <p class="login-recovery" id="login-recovery" role="status" hidden>Hubungi administrator MBP Terminal untuk mereset password akun Anda.</p>
+        <button class="btn-submit" id="login-btn" onclick="doLogin()">
+          <span>Masuk</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+        <div class="login-divider"><span>Akses khusus tim operasional</span></div>
+        <button type="button" class="login-toggle" onclick="showBootstrap()">Setup admin pertama kali →</button>
+
+        <div class="login-info">
+          <span class="login-access-icon" aria-hidden="true">⬡</span><span>Akun hanya dapat diakses oleh administrator dan port captain yang berwenang.</span>
+        </div>
+      </div>
+
+      <div id="login-card-bootstrap" style="display:none;">
+        <div class="login-form-eyebrow">Setup</div>
+        <h2 class="login-form-title">Buat admin</h2>
+        <p class="login-form-sub">Hanya untuk pertama kali, saat sistem masih kosong.</p>
+
+        <div id="bootstrap-error" class="alert alert-error"></div>
+        <div id="bootstrap-success" class="alert alert-success"></div>
+
+        <div class="field">
+          <label class="field-label">Email Admin</label>
+          <input type="email" id="bootstrap-email" class="field-input" placeholder="admin@gmail.com">
+        </div>
+        <div class="field">
+          <label class="field-label">Password (min 6 karakter)</label>
+          <input type="password" id="bootstrap-password" class="field-input" placeholder="••••••••">
+        </div>
+        <div class="field">
+          <label class="field-label">Konfirmasi Password</label>
+          <input type="password" id="bootstrap-password2" class="field-input" placeholder="••••••••">
+        </div>
+
+        <button class="btn-submit" id="bootstrap-btn" onclick="doBootstrap()">
+          <span>Buat Akun Admin</span>
+        </button>
+
+        <div class="login-toggle" onclick="showLogin()">← Kembali ke login</div>
+
+        <div class="login-info">
+          Bootstrap hanya bisa SEKALI saat sistem belum ada user. Email harus terdaftar di Script Property ADMIN_EMAILS.
+        </div>
+      </div>
+    </div>
+    <p class="login-copyright">© 2026 MBP Terminal. All rights reserved.</p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app-container" style="display:none;">
+  <div class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:16px;font-weight:600;">
+      <div class="sidebar-mark" style="width:24px;height:24px;"></div>
+      <span>Fleet Tracker</span>
+    </div>
+    <button class="menu-btn" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <div class="app-layout" id="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-mark"></div>
+          <span class="sidebar-brand-text">Fleet Tracker</span>
+        </div>
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" onclick="toggleSidebarCollapse()" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Menu</div>
+          <div class="sidebar-item active" data-view="outstanding" onclick="showView('outstanding')" title="Outstanding">
+            <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span class="sidebar-item-text">Dashboard</span>
+            <span class="sidebar-item-count" id="count-view-outstanding">0</span>
+          </div>
+          <div class="sidebar-item" data-view="planning" onclick="showView('planning')" title="Planning">
+            <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span class="sidebar-item-text">Planning</span>
+            <span class="sidebar-item-count" id="count-planning">0</span>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Outstanding</div>
+          <div class="sidebar-item active" data-filter="all" onclick="setFilter('all')" title="Semua Outstanding">
+            <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span class="sidebar-item-text">Semua Outstanding</span>
+            <span class="sidebar-item-count" id="count-all">0</span>
+          </div>
+          <div id="sidebar-categories"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Akun</div>
+          <div class="sidebar-item" id="admin-btn" onclick="openUserManagement()" style="display:none;" title="Manage Users">
+            <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span class="sidebar-item-text">Manage Users</span>
+          </div>
+          <div class="sidebar-item" id="admin-cat-btn" onclick="openManageCategories()" style="display:none;" title="Kelola Kategori">
+            <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+            <span class="sidebar-item-text">Kelola Kategori</span>
+          </div>
+          <div class="sidebar-item" onclick="openChangePassword()" title="Ganti Password">
+            <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span class="sidebar-item-text">Ganti Password</span>
+          </div>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+      </div>
+
+      <div class="sidebar-user" onclick="doLogout()" title="Logout">
+        <div class="sidebar-avatar" id="user-avatar">P</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="user-name">User</div>
+          <div class="sidebar-user-role" id="user-role">Operation · Logout</div>
+        </div>
+      </div>
+      <div class="sidebar-footer">© 2026 Fleet Tracker<br>Fleet operations workspace.</div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div id="outstanding-view">
+      <div class="page-header">
+        <div class="page-header-left">
+          <!-- Satellite decoration -->
+          <div class="satellite-scene" aria-hidden="true">
+            <div class="planet"></div>
+            <div class="orbit-ring"></div>
+            <div class="orbit-arm">
+              <div class="sat-satellite">
+                <div class="sat-panel"></div>
+                <div class="sat-body"></div>
+                <div class="sat-panel"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="page-eyebrow">Operations Dashboard</div>
+            <h1 class="page-title" id="dashboard-greeting">Hello, Captain 👋</h1>
+            <p class="page-subtitle">Berikut ringkasan operasional fleet Anda hari ini.</p>
+          </div>
+        </div>
+        <div class="header-tools">
+          <div class="header-date" id="dashboard-date"></div>
+          <div class="header-profile"><div class="header-avatar" id="header-avatar">F</div><div><span id="header-name">Captain</span><small id="header-role">Operation</small></div></div>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+      <section class="dashboard-primary" aria-label="Ringkasan dan daftar outstanding">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card accent-teal">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+              <rect x="9" y="3" width="6" height="4" rx="1"/>
+            </svg>
+          </div>
+          <div class="stat-label">Open</div>
+          <div class="stat-value" id="stat-open">0</div>
+          <div class="stat-meta">awaiting action</div>
+        </div>
+        <div class="stat-card accent-mustard">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value" id="stat-progress">0</div>
+          <div class="stat-meta">being handled</div>
+        </div>
+        <div class="stat-card accent-rust">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div class="stat-label">Overdue</div>
+          <div class="stat-value" id="stat-overdue">0</div>
+          <div class="stat-meta">past deadline</div>
+        </div>
+        <div class="stat-card accent-sage">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="stat-label">Closed (30d)</div>
+          <div class="stat-value" id="stat-closed">0</div>
+          <div class="stat-meta">last 30 days</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-card" id="chart-status-wrap">
+          <div class="chart-title">Status Outstanding</div>
+          <div class="chart-skeleton" role="status" aria-label="Memuat grafik status"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+        </div>
+        <div class="chart-card" id="chart-priority-wrap">
+          <div class="chart-title">Prioritas Outstanding</div>
+          <div class="chart-skeleton" role="status" aria-label="Memuat grafik prioritas"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+        </div>
+        <div class="chart-card" id="chart-category-wrap">
+          <div class="chart-title">Kategori Outstanding</div>
+          <div class="chart-skeleton" role="status" aria-label="Memuat grafik kategori"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" class="search-input" id="search" placeholder="Cari vessel, judul, atau PIC...">
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar" id="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">Status</span>
+          <button class="chip active" data-sfilt="all"            onclick="setStatusFilter('all')">Semua</button>
+          <button class="chip"        data-sfilt="Open"           onclick="setStatusFilter('Open')">Open</button>
+          <button class="chip"        data-sfilt="In Progress"    onclick="setStatusFilter('In Progress')">In Progress</button>
+          <button class="chip"        data-sfilt="Pending Review" onclick="setStatusFilter('Pending Review')">Pending</button>
+          <button class="chip"        data-sfilt="Closed"         onclick="setStatusFilter('Closed')">Closed</button>
+        </div>
+        <div class="filter-divider"></div>
+        <div class="filter-group">
+          <span class="filter-label">Prioritas</span>
+          <button class="chip active"    data-pfilt="all"    onclick="setPriorityFilter('all')">Semua</button>
+          <button class="chip chip-urgent" data-pfilt="Urgent" onclick="setPriorityFilter('Urgent')">Urgent</button>
+          <button class="chip chip-high"   data-pfilt="High"   onclick="setPriorityFilter('High')">High</button>
+          <button class="chip chip-normal" data-pfilt="Normal" onclick="setPriorityFilter('Normal')">Normal</button>
+          <button class="chip"           data-pfilt="Low"    onclick="setPriorityFilter('Low')">Low</button>
+        </div>
+        <div class="filter-divider"></div>
+        <button class="chip chip-overdue" id="chip-overdue" onclick="toggleOverdueFilter()">⚡ Overdue</button>
+        <button class="chip chip-reset"   id="chip-reset"   onclick="resetFilters()" style="display:none;">✕ Reset Filter</button>
+      </div>
+
+      <div id="content">
+        <div class="loading" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="loading-title">Memuat data armada</div>
+          <div class="loading-caption">Menyiapkan ringkasan operasional Anda...</div>
+          <div class="loading-track" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="pagination" class="pagination"></div>
+      </section>
+      <aside class="dashboard-rail" aria-label="Informasi operasional">
+        <div class="rail-actions">
+          <button class="btn btn-primary" onclick="openNewModal()"><span style="font-size:20px;line-height:12px">＋</span> Tambah Outstanding</button>
+          <button class="btn btn-ghost" onclick="exportOutstanding()">↓ &nbsp; Export Report</button>
+        </div>
+        <section class="rail-card" id="overdue-summary" aria-label="Ringkasan overdue"></section>
+        <section class="rail-card"><h2 class="rail-heading">Aktivitas Terbaru</h2><div id="recent-activity"></div></section>
+      </aside>
+      </div>
+      </div><!-- #outstanding-view -->
+
+      <!-- PLANNING VIEW -->
+      <div id="planning-view" style="display:none;">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="planning-art" aria-hidden="true"><svg viewBox="0 0 72 80" fill="none"><path d="M12 18L58 10L62 67L16 75Z" fill="#0b263c" stroke="#08778f" stroke-width="1.5"/><path d="M12 31L59 23M23 10L24 24M48 6L49 20" stroke="#00b9df" stroke-width="3" stroke-linecap="round"/><path d="M24 39L33 37V45L24 47ZM39 36L48 34V42L39 44ZM25 53L34 51V59L25 61ZM40 50L49 48V56L40 58Z" fill="#00b9df"/><circle cx="23" cy="72" r="5" fill="#00cbe7"/></svg></div>
+            <div>
+              <div class="page-eyebrow">Operations Calendar</div>
+              <h1 class="page-title planning-title">Fleet <em>planning</em></h1>
+              <p class="page-subtitle">Kelola dan jadwalkan semua aktivitas operasional fleet dengan mudah.</p>
+            </div>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" onclick="calGoToday()">▣ &nbsp; Hari Ini</button>
+            <button class="btn btn-primary" onclick="openNewPlanModal(todayIso())">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Tambah Rencana</span>
+            </button>
+          </div>
+        </div>
+        <div class="planning-toolbar"><div class="planning-navigation">
+          <button class="cal-nav-btn" aria-label="Periode sebelumnya" onclick="calPrevMonth()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span id="cal-month-label" class="cal-month-label"></span>
+          <button class="cal-nav-btn" aria-label="Periode berikutnya" onclick="calNextMonth()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="planning-tabs" role="group" aria-label="Tampilan kalender">
+          <button class="active" data-cal-mode="month" onclick="setCalendarMode('month')">▦ &nbsp; Bulan</button>
+          <button data-cal-mode="week" onclick="setCalendarMode('week')">▣ &nbsp; Minggu</button>
+          <button data-cal-mode="agenda" onclick="setCalendarMode('agenda')">▤ &nbsp; Agenda</button>
+        </div></div>
+        <div class="calendar-shell" id="calendar-shell"><div class="calendar-scroll">
+        <div class="cal-grid cal-dow-row">
+          <div class="cal-dow">Sen</div>
+          <div class="cal-dow">Sel</div>
+          <div class="cal-dow">Rab</div>
+          <div class="cal-dow">Kam</div>
+          <div class="cal-dow">Jum</div>
+          <div class="cal-dow">Sab</div>
+          <div class="cal-dow">Min</div>
+        </div>
+        <div class="cal-grid" id="cal-content"></div>
+        </div></div>
+        <div id="cal-agenda" class="calendar-agenda" style="display:none"></div>
+        <div class="planning-bottom">
+          <section id="plan-list-below" aria-label="Daftar rencana"></section>
+          <aside class="planning-summary" id="planning-summary" aria-label="Ringkasan planning"></aside>
+        </div>
+      </div><!-- #planning-view -->
+
+    </main>
+
+  </div><!-- .app-layout -->
+</div><!-- #app-container -->
+
+<div id="modal-container"></div>
+<div id="toast" class="toast"></div>
+<div id="chart-tooltip" class="chart-tooltip"></div>
+
+<script>
+let CURRENT_USER = '', USER_NAME = '', USER_TOKEN = '', IS_ADMIN = false, USER_ROLE = 'operation';
+let tempCategories = [];
+
+let CATEGORIES = ['Plan MTC', 'Plan Docking', 'Update Perbaikan', 'Insiden', 'Isu Operasional', 'Plan Bunker', 'Lainnya'];
+const STATUSES   = ['Open', 'In Progress', 'Pending Review', 'Closed'];
+const PRIORITIES = ['Low', 'Normal', 'High', 'Urgent'];
+
+const CAT_CLASS = {
+  'Plan MTC': 'cat-mtc', 'Plan Docking': 'cat-docking', 'Update Perbaikan': 'cat-perbaikan',
+  'Insiden': 'cat-insiden', 'Isu Operasional': 'cat-isu', 'Plan Bunker': 'cat-bunker', 'Lainnya': 'cat-lainnya'
+};
+const STATUS_CLASS = {
+  'Open': 'stat-open-b', 'In Progress': 'stat-progress-b', 'Pending Review': 'stat-pending-b', 'Closed': 'stat-closed-b'
+};
+const STATUS_DOT = {
+  'Open': '#1AA8C0', 'In Progress': '#D4A040', 'Pending Review': '#7A9870', 'Closed': '#8A9AAA'
+};
+const PRIO_CLASS = {
+  'Low': 'prio-low', 'Normal': 'prio-normal', 'High': 'prio-high', 'Urgent': 'prio-urgent'
+};
+
+let allItems = [], activeFilter = 'all', searchTerm = '';
+let filterStatus = 'all', filterPriority = 'all', filterOverdue = false;
+var expandedItems = new Set();
+
+let currentView = 'outstanding';
+let planCalYear = null, planCalMonth = null;
+let allPlans = [];
+var expandedDays = new Set();
+
+const CAT_COLOR_MAP = {
+  'cat-mtc':       '#078cde',
+  'cat-docking':   '#ff922b',
+  'cat-perbaikan': '#7A9870',
+  'cat-insiden':   '#C44A38',
+  'cat-isu':       '#D4A040',
+  'cat-bunker':    '#20b87e',
+  'cat-lainnya':   '#9739d5'
+};
+const EXTRA_COLORS = ['#6A8CAA', '#9A7A60', '#5A8870', '#AA6A5A', '#8A7AAA', '#6A6AAA', '#AA8A6A'];
+
+/* ---- Helpers ---- */
+function escapeHtml(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function fmtDate(d) {
+  if (!d) return '-';
+  return new Date(d).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function fmtDateTime(d) {
+  if (!d) return '-';
+  return new Date(d).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+function isOverdue(item) {
+  if (!item.Deadline || item.Status === 'Closed') return false;
+  return new Date(item.Deadline) < new Date();
+}
+
+/* ---- Login ---- */
+function showLogin() {
+  document.getElementById('login-card-login').style.display = 'block';
+  document.getElementById('login-card-bootstrap').style.display = 'none';
+}
+
+function showBootstrap() {
+  document.getElementById('login-card-login').style.display = 'none';
+  document.getElementById('login-card-bootstrap').style.display = 'block';
+}
+
+function checkExistingSession() {
+  try {
+    var saved = localStorage.getItem('fleet_session');
+    if (saved) {
+      var sess = JSON.parse(saved);
+      if (sess.email && sess.token) { applySession(sess); return true; }
+    }
+  } catch (e) {}
+  return false;
+}
+
+function applySession(sess) {
+  CURRENT_USER = sess.email;
+  USER_NAME    = sess.name;
+  USER_TOKEN   = sess.token;
+  USER_ROLE    = sess.role || (sess.isAdmin ? 'admin' : 'operation');
+  IS_ADMIN     = USER_ROLE === 'admin';
+
+  updateDashboardIdentity();
+  document.getElementById('user-name').textContent  = USER_NAME;
+  document.getElementById('user-role').textContent  = (IS_ADMIN ? 'Admin' : 'Operation') + ' · Logout';
+  document.getElementById('user-avatar').textContent = USER_NAME.charAt(0).toUpperCase();
+  document.getElementById('admin-btn').style.display     = IS_ADMIN ? 'flex' : 'none';
+  document.getElementById('admin-cat-btn').style.display = IS_ADMIN ? 'flex' : 'none';
+
+  document.getElementById('login-container').style.display = 'none';
+  document.getElementById('app-container').style.display   = 'block';
+
+  // Restore sidebar collapse state
+  try {
+    if (localStorage.getItem('sb_collapsed') === 'true') {
+      document.getElementById('sidebar').classList.add('collapsed');
+      document.getElementById('app-layout').classList.add('sb-collapsed');
+    }
+  } catch (e) {}
+
+  var _now = new Date();
+  planCalYear  = _now.getFullYear();
+  planCalMonth = _now.getMonth();
+
+  renderSidebarCategories();
+  loadData();
+  loadPlans();
+  setInterval(function() {
+    loadData();
+    if (currentView === 'planning') loadPlans();
+  }, 30000);
+}
+
+function doLogin() {
+  var email    = document.getElementById('login-email').value.trim();
+  var password = document.getElementById('login-password').value;
+  if (!email || !password) { showAlert('login-error', 'Username atau email dan password wajib diisi'); return; }
+  if (!document.getElementById('login-email').reportValidity()) return;
+
+  var btn = document.getElementById('login-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>Memverifikasi...</span>';
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>Masuk</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      if (result.success) {
+        var session = { email: result.email, name: result.name, token: result.token, role: result.role, isAdmin: result.isAdmin };
+        try { localStorage.setItem('fleet_session', JSON.stringify(session)); } catch (e) {}
+        applySession(session);
+      } else {
+        showAlert('login-error', result.message);
+      }
+    })
+    .withFailureHandler(function(err) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>Masuk</span>';
+      showAlert('login-error', 'Error: ' + err.message);
+    })
+    .login(email, password);
+}
+
+function doBootstrap() {
+  var email = document.getElementById('bootstrap-email').value.trim();
+  var pw1   = document.getElementById('bootstrap-password').value;
+  var pw2   = document.getElementById('bootstrap-password2').value;
+  if (!email || !pw1) { showAlert('bootstrap-error', 'Semua field wajib diisi'); return; }
+  if (pw1.length < 6)  { showAlert('bootstrap-error', 'Password minimal 6 karakter'); return; }
+  if (pw1 !== pw2)     { showAlert('bootstrap-error', 'Password tidak cocok'); return; }
+
+  var btn = document.getElementById('bootstrap-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>Membuat...</span>';
+
+  google.script.run
+    .withSuccessHandler(function() {
+      btn.disabled = false;
+      btn.innerHTML = '<span>Buat Akun Admin</span>';
+      showAlert('bootstrap-success', 'Akun admin berhasil dibuat. Silakan login.');
+      setTimeout(function() {
+        showLogin();
+        document.getElementById('login-email').value = email;
+        document.getElementById('login-password').focus();
+      }, 1500);
+    })
+    .withFailureHandler(function(err) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>Buat Akun Admin</span>';
+      showAlert('bootstrap-error', err.message);
+    })
+    .bootstrapFirstAdmin(email, pw1);
+}
+
+function showAlert(id, msg) {
+  var el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.display = 'block';
+  if (id === 'login-error')      document.getElementById('login-success').style.display = 'none';
+  if (id === 'bootstrap-error')  document.getElementById('bootstrap-success').style.display = 'none';
+  if (id === 'bootstrap-success') document.getElementById('bootstrap-error').style.display = 'none';
+}
+
+function doLogout() {
+  if (!confirm('Logout dari sistem?')) return;
+  google.script.run.logout(CURRENT_USER, USER_TOKEN);
+  try { localStorage.removeItem('fleet_session'); } catch (e) {}
+  location.reload();
+}
+
+/* ---- Sidebar ---- */
+function toggleSidebar() {
+  var sb = document.getElementById('sidebar');
+  var ov = document.getElementById('sidebar-overlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('show');
+}
+
+function toggleSidebarCollapse() {
+  var sb     = document.getElementById('sidebar');
+  var layout = document.getElementById('app-layout');
+  var isCollapsed = sb.classList.toggle('collapsed');
+  layout.classList.toggle('sb-collapsed', isCollapsed);
+  try { localStorage.setItem('sb_collapsed', isCollapsed); } catch (e) {}
+}
+
+function renderSidebarCategories() {
+  var container = document.getElementById('sidebar-categories');
+  if (!container) return;
+  container.innerHTML = CATEGORIES.map(function(cat, i) {
+    var isActive  = activeFilter === cat;
+    var catClass  = CAT_CLASS[cat] || 'cat-lainnya';
+    return '<div class="sidebar-item' + (isActive ? ' active' : '') + '" data-filter="' + escapeHtml(cat) + '" onclick="handleCatFilter(this)" title="' + escapeHtml(cat) + '">' +
+      '<span class="badge ' + catClass + '" style="width:8px;height:8px;padding:0;border-radius:50%;flex-shrink:0;border:none;"></span>' +
+      '<span class="sidebar-item-text">' + escapeHtml(cat) + '</span>' +
+      '<span class="sidebar-item-count" id="count-cat-' + i + '">0</span>' +
+    '</div>';
+  }).join('');
+}
+
+function handleCatFilter(el) { setFilter(el.getAttribute('data-filter')); }
+
+function setFilter(filter) {
+  currentPage = 1;
+  if (currentView !== 'outstanding') showView('outstanding');
+  document.querySelectorAll('[data-filter]').forEach(function(b) { b.classList.remove('active'); });
+  var btn = document.querySelector('[data-filter="' + filter + '"]');
+  if (btn) btn.classList.add('active');
+  activeFilter = filter;
+  if (window.innerWidth <= 768) toggleSidebar();
+  render();
+}
+
+/* ---- Change Password ---- */
+function openChangePassword() {
+  var html =
+    '<div class="modal-bg" onclick="if(event.target===this) closeModal()">' +
+    '<div class="modal" style="max-width:440px;">' +
+      '<div class="modal-header">' +
+        '<div><div class="modal-eyebrow">Account</div><div class="modal-title">Ganti Password</div></div>' +
+        '<button class="close-btn" onclick="closeModal()">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div class="field"><label class="field-label">Password Lama</label><input type="password" id="cp-old" class="field-input" autocomplete="current-password"></div>' +
+        '<div class="field"><label class="field-label">Password Baru (min 6 karakter)</label><input type="password" id="cp-new" class="field-input" autocomplete="new-password"></div>' +
+        '<div class="field"><label class="field-label">Konfirmasi Password Baru</label><input type="password" id="cp-new2" class="field-input" autocomplete="new-password"></div>' +
+      '</div>' +
+      '<div class="modal-footer">' +
+        '<button class="btn btn-ghost" onclick="closeModal()">Batal</button>' +
+        '<button class="btn btn-primary" onclick="submitChangePassword()">Update Password</button>' +
+      '</div>' +
+    '</div></div>';
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+function submitChangePassword() {
+  var oldPw  = document.getElementById('cp-old').value;
+  var newPw  = document.getElementById('cp-new').value;
+  var newPw2 = document.getElementById('cp-new2').value;
+  if (!oldPw || !newPw)  { showToast('Semua field wajib diisi', 'error'); return; }
+  if (newPw.length < 6)  { showToast('Password baru minimal 6 karakter', 'error'); return; }
+  if (newPw !== newPw2)  { showToast('Password tidak cocok', 'error'); return; }
+
+  google.script.run
+    .withSuccessHandler(function() { showToast('Password berhasil diganti', 'success'); closeModal(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .changePassword(CURRENT_USER, USER_TOKEN, oldPw, newPw);
+}
+
+/* ---- User Management ---- */
+function openUserManagement() {
+  var html =
+    '<div class="modal-bg" onclick="if(event.target===this) closeModal()">' +
+    '<div class="modal">' +
+      '<div class="modal-header">' +
+        '<div><div class="modal-eyebrow">Administration</div><div class="modal-title">Manage Users</div></div>' +
+        '<button class="close-btn" onclick="closeModal()">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div style="margin-bottom:16px;">' +
+          '<button class="btn btn-primary" onclick="openAddUser()">' +
+            '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>' +
+            '<span>Tambah User</span>' +
+          '</button>' +
+        '</div>' +
+        '<div id="user-list-container"><div class="loading" role="status"><div class="spinner" aria-hidden="true"></div><div class="loading-title">Memuat pengguna...</div><div class="loading-track" aria-hidden="true"></div></div></div>' +
+      '</div>' +
+    '</div></div>';
+  document.getElementById('modal-container').innerHTML = html;
+
+  google.script.run
+    .withSuccessHandler(renderUserList)
+    .withFailureHandler(function(err) {
+      document.getElementById('user-list-container').innerHTML =
+        '<div class="empty"><div class="empty-title">Error</div><div class="empty-desc">' + escapeHtml(err.message) + '</div></div>';
+    })
+    .listUsers(CURRENT_USER, USER_TOKEN);
+}
+
+function renderUserList(users) {
+  var container = document.getElementById('user-list-container');
+  if (!users || users.length === 0) {
+    container.innerHTML = '<div class="empty"><div class="empty-title">Belum ada user</div></div>';
+    return;
+  }
+  container.innerHTML = '<div class="user-list">' + users.map(function(u) {
+    var rolePill = u.isAdmin
+      ? '<span class="admin-pill">Admin</span>'
+      : '<span class="operation-pill">Operation</span>';
+    var safeEmail       = escapeHtml(u.email);
+    var roleToggleLabel = u.isAdmin ? 'Jadikan Operation' : 'Jadikan Admin';
+    var isSelf          = u.email === CURRENT_USER;
+    return '<div class="user-row">' +
+      '<div class="user-row-info">' +
+        '<div class="user-row-email">' + safeEmail + ' ' + rolePill + '</div>' +
+        '<div class="user-row-meta">Last login: ' + (u.lastLogin ? fmtDateTime(u.lastLogin) : 'belum pernah') + '</div>' +
+      '</div>' +
+      '<div class="user-row-actions">' +
+        '<button class="btn-tiny" onclick="openResetPassword(\'' + safeEmail + '\')">Reset PW</button>' +
+        (!isSelf ? '<button class="btn-tiny" onclick="changeUserRole(\'' + safeEmail + '\', \'' + u.role + '\')">' + roleToggleLabel + '</button>' : '') +
+        (!isSelf ? '<button class="btn-tiny danger" onclick="confirmDeleteUser(\'' + safeEmail + '\')">Hapus</button>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('') + '</div>';
+}
+
+function openAddUser() {
+  var html =
+    '<div class="modal-bg" onclick="if(event.target===this) closeModal()">' +
+    '<div class="modal" style="max-width:440px;">' +
+      '<div class="modal-header">' +
+        '<div><div class="modal-eyebrow">New User</div><div class="modal-title">Tambah User Baru</div></div>' +
+        '<button class="close-btn" onclick="openUserManagement()">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div class="field"><label class="field-label" for="au-email">Username atau Email</label><input type="text" id="au-email" class="field-input" placeholder="Username atau email terdaftar" autocapitalize="none" spellcheck="false"></div>' +
+        '<div class="field"><label class="field-label">Password Awal (min 6 karakter)</label><input type="text" id="au-password" class="field-input" placeholder="User dapat ganti setelah login"></div>' +
+        '<div class="field">' +
+          '<label class="field-label">Role</label>' +
+          '<select id="au-role" class="field-select">' +
+            '<option value="operation">Operation — input &amp; update outstanding</option>' +
+            '<option value="admin">Admin — kelola user &amp; kategori</option>' +
+          '</select>' +
+        '</div>' +
+      '</div>' +
+      '<div class="modal-footer">' +
+        '<button class="btn btn-ghost" onclick="openUserManagement()">Batal</button>' +
+        '<button class="btn btn-primary" onclick="submitAddUser()">Tambah</button>' +
+      '</div>' +
+    '</div></div>';
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+function submitAddUser() {
+  var email = document.getElementById('au-email').value.trim();
+  var pw    = document.getElementById('au-password').value;
+  var role  = document.getElementById('au-role').value;
+  if (!email || !pw) { showToast('Semua field wajib diisi', 'error'); return; }
+  if (pw.length < 6) { showToast('Password minimal 6 karakter', 'error'); return; }
+
+  google.script.run
+    .withSuccessHandler(function() { showToast('User berhasil ditambahkan', 'success'); openUserManagement(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .registerUser(CURRENT_USER, USER_TOKEN, email, pw, role);
+}
+
+function changeUserRole(targetEmail, currentRole) {
+  var newRole   = currentRole === 'admin' ? 'operation' : 'admin';
+  var roleName  = newRole === 'admin' ? 'Admin' : 'Operation';
+  if (!confirm('Ubah role ' + targetEmail + ' menjadi ' + roleName + '?')) return;
+  google.script.run
+    .withSuccessHandler(function() { showToast('Role berhasil diubah', 'success'); openUserManagement(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .setUserRole(CURRENT_USER, USER_TOKEN, targetEmail, newRole);
+}
+
+function openResetPassword(targetEmail) {
+  var newPw = prompt('Masukkan password baru untuk ' + targetEmail + ' (min 6 karakter):');
+  if (!newPw) return;
+  if (newPw.length < 6) { showToast('Password minimal 6 karakter', 'error'); return; }
+  google.script.run
+    .withSuccessHandler(function() { showToast('Password ' + targetEmail + ' berhasil di-reset', 'success'); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .adminResetPassword(CURRENT_USER, USER_TOKEN, targetEmail, newPw);
+}
+
+function confirmDeleteUser(targetEmail) {
+  if (!confirm('Hapus user ' + targetEmail + '? User tidak bisa login lagi.')) return;
+  google.script.run
+    .withSuccessHandler(function() { showToast('User dihapus', 'success'); openUserManagement(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .deleteUser(CURRENT_USER, USER_TOKEN, targetEmail);
+}
+
+/* ---- Kelola Kategori ---- */
+function openManageCategories() {
+  tempCategories = CATEGORIES.slice();
+  renderManageCategoriesModal();
+}
+
+function renderManageCategoriesModal() {
+  var html =
+    '<div class="modal-bg" onclick="if(event.target===this) closeModal()">' +
+    '<div class="modal" style="max-width:480px;">' +
+      '<div class="modal-header">' +
+        '<div><div class="modal-eyebrow">Administration</div><div class="modal-title">Kelola Kategori</div></div>' +
+        '<button class="close-btn" onclick="closeModal()">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div class="field"><label class="field-label">Kategori Aktif</label><div id="cat-list" class="user-list">' + renderTempCatList() + '</div></div>' +
+        '<div class="field">' +
+          '<label class="field-label">Tambah Kategori Baru</label>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<input type="text" id="new-cat-input" class="field-input" placeholder="Nama kategori baru..." onkeypress="if(event.key===\'Enter\')addTempCategory()">' +
+            '<button class="btn btn-primary" onclick="addTempCategory()" style="white-space:nowrap;">+ Tambah</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="font-size:11px;color:var(--text-muted);margin-top:-4px;font-family:var(--font-mono);">Menghapus kategori tidak menghapus outstanding yang sudah ada.</div>' +
+      '</div>' +
+      '<div class="modal-footer">' +
+        '<button class="btn btn-ghost" onclick="closeModal()">Batal</button>' +
+        '<button class="btn btn-primary" onclick="submitSaveCategories()">Simpan Perubahan</button>' +
+      '</div>' +
+    '</div></div>';
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+function renderTempCatList() {
+  if (tempCategories.length === 0) return '<div style="color:var(--text-muted);font-size:13px;padding:8px 0;">Belum ada kategori</div>';
+  return tempCategories.map(function(cat, i) {
+    return '<div class="user-row">' +
+      '<div class="user-row-info"><div style="font-weight:500;font-size:13px;">' + escapeHtml(cat) + '</div></div>' +
+      '<div class="user-row-actions"><button class="btn-tiny danger" onclick="removeTempCategory(' + i + ')">Hapus</button></div>' +
+    '</div>';
+  }).join('');
+}
+
+function removeTempCategory(index) {
+  tempCategories.splice(index, 1);
+  document.getElementById('cat-list').innerHTML = renderTempCatList();
+}
+
+function addTempCategory() {
+  var input = document.getElementById('new-cat-input');
+  var val   = input.value.trim();
+  if (!val) { showToast('Nama kategori tidak boleh kosong', 'error'); return; }
+  if (tempCategories.indexOf(val) !== -1) { showToast('Kategori sudah ada', 'error'); return; }
+  tempCategories.push(val);
+  input.value = '';
+  document.getElementById('cat-list').innerHTML = renderTempCatList();
+}
+
+function submitSaveCategories() {
+  if (tempCategories.length === 0) { showToast('Minimal satu kategori harus ada', 'error'); return; }
+  google.script.run
+    .withSuccessHandler(function(result) {
+      CATEGORIES = result.categories;
+      showToast('Kategori berhasil disimpan', 'success');
+      closeModal();
+      renderSidebarCategories();
+      if (activeFilter !== 'all' && CATEGORIES.indexOf(activeFilter) === -1) setFilter('all');
+      render();
+    })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .saveCategories(CURRENT_USER, USER_TOKEN, tempCategories);
+}
+
+/* ---- Filters ---- */
+function setStatusFilter(val) {
+  currentPage = 1;
+  filterStatus = val;
+  document.querySelectorAll('[data-sfilt]').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-sfilt') === val);
+  });
+  updateResetVisibility();
+  render();
+}
+
+function setPriorityFilter(val) {
+  currentPage = 1;
+  filterPriority = val;
+  document.querySelectorAll('[data-pfilt]').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-pfilt') === val);
+  });
+  updateResetVisibility();
+  render();
+}
+
+function toggleOverdueFilter() {
+  currentPage = 1;
+  filterOverdue = !filterOverdue;
+  document.getElementById('chip-overdue').classList.toggle('active', filterOverdue);
+  updateResetVisibility();
+  render();
+}
+
+function resetFilters() {
+  currentPage = 1;
+  filterStatus = 'all'; filterPriority = 'all'; filterOverdue = false;
+  document.querySelectorAll('[data-sfilt]').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-sfilt') === 'all');
+  });
+  document.querySelectorAll('[data-pfilt]').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-pfilt') === 'all');
+  });
+  document.getElementById('chip-overdue').classList.remove('active');
+  updateResetVisibility();
+  render();
+}
+
+function updateResetVisibility() {
+  var hasFilter = filterStatus !== 'all' || filterPriority !== 'all' || filterOverdue;
+  document.getElementById('chip-reset').style.display = hasFilter ? 'inline-flex' : 'none';
+}
+
+/* ---- Chart Tooltip & Legend ---- */
+function showChartTooltip(e, seg) {
+  var tip = document.getElementById('chart-tooltip');
+  if (!tip) return;
+  var label = seg.getAttribute('data-label');
+  var value = seg.getAttribute('data-value');
+  var pct   = seg.getAttribute('data-pct');
+  var color = seg.getAttribute('data-color');
+  tip.innerHTML =
+    '<span style="width:9px;height:9px;border-radius:50%;background:' + color + ';flex-shrink:0;display:inline-block;"></span>' +
+    '<span><strong>' + escapeHtml(label) + '</strong>&nbsp;&nbsp;' + value + '&nbsp;<span style="color:var(--text-soft);">(' + pct + '%)</span></span>';
+  tip.style.display = 'flex';
+  moveChartTooltip(e);
+}
+
+function moveChartTooltip(e) {
+  var tip = document.getElementById('chart-tooltip');
+  if (!tip || tip.style.display === 'none') return;
+  var x = e.clientX + 14, y = e.clientY - 38;
+  if (x + 220 > window.innerWidth)  x = e.clientX - 230;
+  if (y < 8) y = e.clientY + 14;
+  tip.style.left = x + 'px';
+  tip.style.top  = y + 'px';
+}
+
+function hideChartTooltip() {
+  var tip = document.getElementById('chart-tooltip');
+  if (tip) tip.style.display = 'none';
+}
+
+function toggleChartLegend(uid) {
+  var el  = document.getElementById(uid);
+  var btn = document.getElementById('legbtn-' + uid);
+  if (!el) return;
+  var isOpen = el.style.display === 'flex';
+  el.style.display = isOpen ? 'none' : 'flex';
+  if (btn) btn.classList.toggle('open', !isOpen);
+}
+
+/* ---- Item Expand ---- */
+function toggleItemExpand(itemId, e) {
+  if (expandedItems.has(itemId)) {
+    expandedItems.delete(itemId);
+  } else {
+    expandedItems.add(itemId);
+  }
+  render();
+}
+
+/* ---- Data ---- */
+function loadData() {
+  google.script.run
+    .withSuccessHandler(onDataLoaded)
+    .withFailureHandler(onError)
+    .getAllItems(CURRENT_USER, USER_TOKEN);
+}
+
+function onDataLoaded(data) {
+  allItems = data.items || [];
+
+  // Sinkronisasi role dari server — selalu update
+  if (data.user) {
+    USER_ROLE = data.user.role || 'operation';
+    IS_ADMIN  = data.user.isAdmin || false;
+    document.getElementById('admin-btn').style.display     = IS_ADMIN ? 'flex' : 'none';
+    document.getElementById('admin-cat-btn').style.display = IS_ADMIN ? 'flex' : 'none';
+    document.getElementById('user-role').textContent = (IS_ADMIN ? 'Admin' : 'Operation') + ' · Logout';
+    try {
+      var saved = localStorage.getItem('fleet_session');
+      if (saved) {
+        var s = JSON.parse(saved);
+        s.role    = USER_ROLE;
+        s.isAdmin = IS_ADMIN;
+        localStorage.setItem('fleet_session', JSON.stringify(s));
+      }
+    } catch (e) {}
+  }
+
+  if (data.categories && data.categories.length > 0) {
+    CATEGORIES = data.categories;
+    renderSidebarCategories();
+    if (activeFilter !== 'all' && CATEGORIES.indexOf(activeFilter) === -1) {
+      activeFilter = 'all';
+      document.querySelectorAll('[data-filter]').forEach(function(b) { b.classList.remove('active'); });
+      var allBtn = document.querySelector('[data-filter="all"]');
+      if (allBtn) allBtn.classList.add('active');
+    }
+  }
+
+  render();
+}
+
+function onError(err) {
+  if (err.message && err.message.indexOf('Session') !== -1) {
+    try { localStorage.removeItem('fleet_session'); } catch (e) {}
+    location.reload();
+    return;
+  }
+  showToast('Error: ' + err.message, 'error');
+  document.getElementById('content').innerHTML =
+    '<div class="empty"><div class="empty-title">Gagal memuat data</div><div class="empty-desc">Refresh halaman untuk mencoba lagi.</div></div>';
+}
+
+/* ---- Sidebar counts ---- */
+function updateSidebarCounts() {
+  var nonClosed = allItems.filter(function(i) { return i.Status !== 'Closed'; });
+  document.getElementById('count-all').textContent = nonClosed.length;
+  var viewEl = document.getElementById('count-view-outstanding');
+  if (viewEl) viewEl.textContent = nonClosed.length;
+  CATEGORIES.forEach(function(cat, i) {
+    var el = document.getElementById('count-cat-' + i);
+    if (el) el.textContent = nonClosed.filter(function(item) { return item.Category === cat; }).length;
+  });
+}
+
+/* ---- Charts ---- */
+function buildDonut(containerId, data, title) {
+  var container = document.getElementById(containerId);
+  if (!container) return;
+
+  var cx = 70, cy = 70, r = 56, sw = 13;
+  var circ = 2 * Math.PI * r;
+  var total = data.reduce(function(s, d) { return s + d.value; }, 0);
+  var trackColor = '#182C40';
+  var nonZero = data.filter(function(d) { return d.value > 0; });
+  var gap = nonZero.length > 1 ? 2 : 0;
+
+  var arcs = '';
+  var offset = 0;
+
+  if (total === 0) {
+    arcs = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + trackColor + '" stroke-width="' + sw + '"/>';
+  } else {
+    nonZero.forEach(function(seg) {
+      var pct = Math.round(seg.value / total * 100);
+      var len = (seg.value / total) * (circ - gap * nonZero.length);
+      arcs += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none"' +
+        ' stroke="' + seg.color + '"' +
+        ' stroke-width="' + sw + '"' +
+        ' stroke-dasharray="' + len.toFixed(2) + ' ' + circ.toFixed(2) + '"' +
+        ' stroke-dashoffset="' + (-offset).toFixed(2) + '"' +
+        ' stroke-linecap="butt"' +
+        ' class="donut-seg"' +
+        ' data-label="' + escapeHtml(seg.label) + '"' +
+        ' data-value="' + seg.value + '"' +
+        ' data-pct="' + pct + '"' +
+        ' data-color="' + seg.color + '"' +
+        ' style="transform:rotate(-90deg);transform-origin:' + cx + 'px ' + cy + 'px;cursor:pointer;transition:stroke-width 0.15s;"/>';
+      offset += len + gap;
+    });
+  }
+
+  var legendHtml = data.map(function(seg) {
+    return '<div class="chart-legend-item">' +
+      '<span class="chart-legend-dot" style="background:' + seg.color + '"></span>' +
+      '<span class="chart-legend-label">' + escapeHtml(seg.label) + '</span>' +
+      '<span class="chart-legend-count">' + seg.value + ' (' + (total ? Math.round(seg.value / total * 100) : 0) + '%)</span>' +
+    '</div>';
+  }).join('');
+
+  var uid = 'leg-' + containerId;
+
+  container.innerHTML =
+    '<div class="chart-title">' + escapeHtml(title) + '</div>' +
+    '<div class="chart-body"><svg class="chart-ring" viewBox="0 0 140 140" role="img" aria-label="' + escapeHtml(title + ': ' + total) + '">' +
+      '<circle cx="70" cy="70" r="56" fill="none" stroke="' + trackColor + '" stroke-width="13"/>' + arcs +
+      '<text x="70" y="65" class="chart-center-num">' + total + '</text>' +
+      '<text x="70" y="80" class="chart-center-sub">TOTAL</text></svg>' +
+      '<div class="chart-legend">' + legendHtml + '</div></div>' +
+      '<button class="chart-detail" onclick="focusOutstanding()">Lihat Detail &nbsp; →</button>';
+
+  container.querySelectorAll('.donut-seg').forEach(function(seg) {
+    seg.addEventListener('mouseenter', function(e) {
+      seg.setAttribute('stroke-width', sw + 4);
+      showChartTooltip(e, seg);
+    });
+    seg.addEventListener('mousemove', moveChartTooltip);
+    seg.addEventListener('mouseleave', function() {
+      seg.setAttribute('stroke-width', sw);
+      hideChartTooltip();
+    });
+  });
+}
+
+function renderCharts() {
+  var thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+  var statusData = [
+    { label: 'Open',        value: allItems.filter(function(i) { return i.Status === 'Open' && !isOverdue(i); }).length,        color: '#078cde' },
+    { label: 'In Progress', value: allItems.filter(function(i) { return i.Status === 'In Progress' && !isOverdue(i); }).length, color: '#ff9c22' },
+    { label: 'Pending', value: allItems.filter(function(i) { return i.Status === 'Pending Review' && !isOverdue(i); }).length, color: '#a349d8' },
+    { label: 'Overdue',     value: allItems.filter(isOverdue).length,                                          color: '#ff483f' },
+    { label: 'Closed (30d)',value: allItems.filter(function(i) { return i.Status === 'Closed' && i.ClosedAt && new Date(i.ClosedAt) >= thirtyDaysAgo; }).length, color: '#20b87e' }
+  ];
+
+  var priorityData = [
+    { label: 'Urgent', value: allItems.filter(function(i) { return i.Priority === 'Urgent'  && i.Status !== 'Closed'; }).length, color: '#ff483f' },
+    { label: 'High',   value: allItems.filter(function(i) { return i.Priority === 'High'    && i.Status !== 'Closed'; }).length, color: '#ff9c22' },
+    { label: 'Normal', value: allItems.filter(function(i) { return i.Priority === 'Normal'  && i.Status !== 'Closed'; }).length, color: '#078cde' },
+    { label: 'Low',    value: allItems.filter(function(i) { return i.Priority === 'Low'     && i.Status !== 'Closed'; }).length, color: '#20b87e' }
+  ];
+
+  buildDonut('chart-status-wrap',   statusData,   'Status Outstanding');
+  buildDonut('chart-priority-wrap', priorityData, 'Prioritas Outstanding');
+
+  // Category chart — hitung non-Closed per kategori
+  var extraIdx = 0;
+  var categoryData = CATEGORIES.map(function(cat) {
+    var catClass = CAT_CLASS[cat] || 'cat-lainnya';
+    var color = CAT_COLOR_MAP[catClass] || EXTRA_COLORS[extraIdx++ % EXTRA_COLORS.length];
+    return {
+      label: cat,
+      value: allItems.filter(function(i) { return i.Category === cat && i.Status !== 'Closed'; }).length,
+      color: color
+    };
+  });
+  buildDonut('chart-category-wrap', categoryData, 'Kategori Outstanding');
+}
+
+/* ---- Render ---- */
+function render() {
+  var filtered = allItems.filter(function(i) {
+    if (activeFilter !== 'all' && i.Category !== activeFilter) return false;
+    if (filterStatus   !== 'all' && i.Status   !== filterStatus)   return false;
+    if (filterPriority !== 'all' && i.Priority !== filterPriority) return false;
+    if (filterOverdue  && !isOverdue(i)) return false;
+    if (searchTerm) {
+      var q = searchTerm.toLowerCase();
+      if (!(i.Title  || '').toLowerCase().includes(q) &&
+          !(i.Vessel || '').toLowerCase().includes(q) &&
+          !(i.PIC    || '').toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  filtered.sort(function(a, b) {
+    if (a.Status === 'Closed' && b.Status !== 'Closed') return 1;
+    if (b.Status === 'Closed' && a.Status !== 'Closed') return -1;
+    var overA = isOverdue(a) ? 1 : 0, overB = isOverdue(b) ? 1 : 0;
+    if (overA !== overB) return overB - overA;
+    var pOrder = { 'Urgent': 0, 'High': 1, 'Normal': 2, 'Low': 3 };
+    var pa = pOrder[a.Priority] !== undefined ? pOrder[a.Priority] : 2;
+    var pb = pOrder[b.Priority] !== undefined ? pOrder[b.Priority] : 2;
+    if (pa !== pb) return pa - pb;
+    return new Date(b.LastUpdatedAt || 0) - new Date(a.LastUpdatedAt || 0);
+  });
+
+  document.getElementById('stat-open').textContent     = allItems.filter(function(i) { return i.Status === 'Open'; }).length;
+  document.getElementById('stat-progress').textContent = allItems.filter(function(i) { return i.Status === 'In Progress'; }).length;
+  document.getElementById('stat-overdue').textContent  = allItems.filter(isOverdue).length;
+  var thirtyDaysAgo = new Date(); thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  document.getElementById('stat-closed').textContent   = allItems.filter(function(i) {
+    return i.Status === 'Closed' && i.ClosedAt && new Date(i.ClosedAt) >= thirtyDaysAgo;
+  }).length;
+
+  updateSidebarCounts();
+  renderCharts();
+  renderOperationsRail();
+  renderPagination(filtered.length);
+
+  var content = document.getElementById('content');
+  if (filtered.length === 0) {
+    content.innerHTML =
+      '<div class="empty">' +
+        '<div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/><path d="M12 16V4M8 8l4-4 4 4"/></svg></div>' +
+        '<div class="empty-title">' + (searchTerm ? 'Tidak ada hasil' : 'Belum ada outstanding') + '</div>' +
+        '<div class="empty-desc">' + (searchTerm ? 'Coba kata kunci lain.' : 'Klik tombol Tambah Outstanding untuk mulai.') + '</div>' +
+      '</div>';
+    return;
+  }
+
+  content.innerHTML = '<div class="items-list">' + filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map(function(item) {
+    var overdue      = isOverdue(item);
+    var urgent       = item.Priority === 'Urgent';
+    var lastUserName = (item.LastUpdatedBy || '').split('@')[0];
+    var logLines     = (item.UpdateLog || '').split('\n').filter(function(l) { return l.trim(); });
+    var logCount     = logLines.length;
+    var itemKey      = item.ID || ('row-' + item._rowNumber);
+    var isExpanded   = expandedItems.has(itemKey);
+
+    return '<div class="item ' + (overdue ? 'overdue' : '') + ' ' + (urgent ? 'urgent' : '') + (isExpanded ? ' item-is-expanded' : '') + '" onclick="toggleItemExpand(\'' + itemKey.replace(/'/g, '') + '\', event)">' +
+      '<div class="item-accent"></div>' +
+      '<div class="item-row1">' +
+        '<div class="item-title">' + escapeHtml(item.Title) + '</div>' +
+        '<div class="item-badges">' +
+          '<span class="badge ' + (CAT_CLASS[item.Category] || 'cat-lainnya') + '">' + escapeHtml(item.Category) + '</span>' +
+          '<span class="badge ' + (STATUS_CLASS[item.Status] || 'stat-open-b') + '"><span class="dot" style="background:' + (STATUS_DOT[item.Status] || '#888') + '"></span>' + escapeHtml(item.Status) + '</span>' +
+          (item.Priority && item.Priority !== 'Normal' ? '<span class="prio-tag ' + (PRIO_CLASS[item.Priority] || '') + '">' + escapeHtml(item.Priority) + '</span>' : '') +
+          (overdue ? '<span class="badge" style="background:var(--rust-tint);color:var(--rust);">Overdue</span>' : '') +
+        '</div>' +
+      '</div>' +
+      (!isExpanded && item.Description && item.Description.trim() ? '<div class="item-description">' + escapeHtml(item.Description) + '</div>' : '') +
+      '<div class="item-row2">' +
+        (item.Vessel ? '<div class="item-meta-block"><span class="item-meta-label">Vessel</span><span class="item-meta-value">' + escapeHtml(item.Vessel) + '</span></div>' : '') +
+        '<div class="item-meta-block"><span class="item-meta-label">PIC</span><span class="item-meta-value">' + escapeHtml(item.PIC || '—') + '</span></div>' +
+        (item.Deadline ? '<div class="item-meta-block"><span class="item-meta-label">Deadline</span><span class="item-meta-value">' + fmtDate(item.Deadline) + '</span></div>' : '') +
+      '</div>' +
+      '<div class="item-row3">' +
+        '<span>' + logCount + ' UPDATES · BY ' + escapeHtml(lastUserName).toUpperCase() + '</span>' +
+        '<span style="display:flex;align-items:center;gap:8px;">' +
+          '<span>' + fmtDateTime(item.LastUpdatedAt).toUpperCase() + '</span>' +
+          '<span class="item-expand-hint">' + (isExpanded ? '▲ tutup' : '▼ detail') + '</span>' +
+        '</span>' +
+      '</div>' +
+      (isExpanded ?
+        '<div class="item-expanded" onclick="event.stopPropagation()">' +
+          (item.Description && item.Description.trim() ?
+            '<div style="margin-bottom:12px;">' +
+              '<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Deskripsi</div>' +
+              '<div class="item-desc-full">' + escapeHtml(item.Description) + '</div>' +
+            '</div>' : '') +
+          '<div style="margin-bottom:12px;">' +
+            '<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Riwayat Update (' + logCount + ')</div>' +
+            '<div class="item-update-log">' + (item.UpdateLog && item.UpdateLog.trim() ? escapeHtml(item.UpdateLog) : 'Belum ada riwayat update.') + '</div>' +
+          '</div>' +
+          '<div class="item-action-bar">' +
+            (IS_ADMIN ? '<button class="btn btn-danger" style="padding:7px 14px;font-size:12px;" onclick="confirmDelete(' + item._rowNumber + ')">Hapus</button>' : '<div></div>') +
+            '<button class="btn btn-primary" style="padding:7px 14px;font-size:12px;display:flex;align-items:center;gap:6px;" onclick="openDetail(' + item._rowNumber + ')">' +
+              '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+              'Edit / Update' +
+            '</button>' +
+          '</div>' +
+        '</div>'
+      : '') +
+    '</div>';
+  }).join('') + '</div>';
+}
+
+/* ---- Planning / Calendar ---- */
+function todayIso() {
+  var d = new Date();
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+
+function showView(view) {
+  currentView = view;
+  var outstandingView = document.getElementById('outstanding-view');
+  var planningView    = document.getElementById('planning-view');
+
+  document.querySelectorAll('[data-view]').forEach(function(el) {
+    el.classList.toggle('active', el.getAttribute('data-view') === view);
+  });
+
+  if (view === 'planning') {
+    if (outstandingView) outstandingView.style.display = 'none';
+    if (planningView)    planningView.style.display    = 'block';
+    if (window.innerWidth <= 768) toggleSidebar();
+    loadPlans();
+  } else {
+    if (outstandingView) outstandingView.style.display = 'block';
+    if (planningView)    planningView.style.display    = 'none';
+    document.querySelectorAll('[data-filter]').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === activeFilter);
+    });
+    if (window.innerWidth <= 768) toggleSidebar();
+  }
+}
+
+function loadPlans() {
+  google.script.run
+    .withSuccessHandler(function(result) {
+      allPlans = result.plans || [];
+      updatePlanningCount();
+      if (currentView === 'planning') renderCalendar();
+    })
+    .withFailureHandler(function(err) {
+      showToast('Error memuat planning: ' + err.message, 'error');
+    })
+    .getPlans(CURRENT_USER, USER_TOKEN);
+}
+
+function updatePlanningCount() {
+  var el = document.getElementById('count-planning');
+  if (el) el.textContent = allPlans.filter(function(p) { return p.Status !== 'Done'; }).length;
+}
+
+function renderCalendar() {
+  var container = document.getElementById('cal-content');
+  if (!container) return;
+
+  if (planCalYear === null) {
+    var n = new Date();
+    planCalYear = n.getFullYear();
+    planCalMonth = n.getMonth();
+  }
+  var year = planCalYear, month = planCalMonth;
+  var weekStart = new Date(planWeekAnchor || todayIso() + 'T00:00:00');
+  weekStart.setDate(weekStart.getDate() - (weekStart.getDay() + 6) % 7);
+  var firstDay    = new Date(year, month, 1);
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+  var startDow    = (firstDay.getDay() + 6) % 7; // Mon=0
+
+  var monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('cal-month-label').textContent = monthNames[month] + ' ' + year;
+
+  var planMap = {};
+  allPlans.forEach(function(plan) {
+    if (!plan.Date) return;
+    var d = new Date(plan.Date);
+    var key = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+    if (!planMap[key]) planMap[key] = [];
+    planMap[key].push(plan);
+  });
+
+  var now = new Date();
+  var todayKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
+  var totalCells = calendarMode === 'week' ? 7 : Math.ceil((startDow + daysInMonth) / 7) * 7;
+  if (calendarMode === 'week') document.getElementById('cal-month-label').textContent = fmtDate(weekStart) + ' – ' + fmtDate(new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+6));
+  var html = '';
+
+  for (var cell = 0; cell < totalCells; cell++) {
+    var dayNum = cell - startDow + 1;
+    if (calendarMode === 'week') dayNum = weekStart.getDate() + cell;
+    var isCurrentMonth = dayNum >= 1 && dayNum <= daysInMonth;
+    var cellDate = calendarMode === 'week' ? new Date(weekStart.getFullYear(), weekStart.getMonth(), dayNum) : new Date(year, month, dayNum);
+    if (calendarMode === 'week') { isCurrentMonth = true; dayNum = cellDate.getDate(); }
+    var cellKey  = cellDate.getFullYear() + '-' + cellDate.getMonth() + '-' + cellDate.getDate();
+    var isToday  = cellKey === todayKey;
+    var dateStr  = cellDate.getFullYear() + '-' +
+      String(cellDate.getMonth() + 1).padStart(2, '0') + '-' +
+      String(cellDate.getDate()).padStart(2, '0');
+    var plans   = planMap[cellKey] || [];
+    var maxShow = 3;
+
+    var eventsHtml = '';
+    var isExpDay = expandedDays.has(dateStr);
+    var plansToShow = isExpDay ? plans : plans.slice(0, maxShow);
+    plansToShow.forEach(function(plan) {
+      var isDone = plan.Status === 'Done';
+      var title  = escapeHtml(plan.Title || '');
+      eventsHtml +=
+        '<div class="cal-event ' + (isDone ? 'done' : (String(plan.Date).slice(0,10) < todayIso() ? 'late' : 'planned')) + '" ' +
+          'draggable="true" ' +
+          'ondragstart="planDragStart(event,' + plan._rowNumber + ')" ' +
+          'ondragend="planDragEnd(event)" ' +
+          'onclick="event.stopPropagation();openPlanDetail(' + plan._rowNumber + ')" ' +
+          'title="' + title + '">' +
+          '<span class="cal-event-check' + (isDone ? ' checked' : '') + '" ' +
+            'title="' + (isDone ? 'Buka kembali' : 'Tandai selesai') + '" ' +
+            'onclick="event.stopPropagation();quickTogglePlan(' + plan._rowNumber + ',' + isDone + ')"></span>' +
+          '<span style="overflow:hidden;text-overflow:ellipsis;min-width:0;">' + title + '</span>' +
+        '</div>';
+    });
+    if (!isExpDay && plans.length > maxShow) {
+      eventsHtml += '<div class="cal-more" style="cursor:pointer;" onclick="event.stopPropagation();toggleDayExpand(\'' + dateStr + '\')">+' + (plans.length - maxShow) + ' lagi ▼</div>';
+    } else if (isExpDay && plans.length > maxShow) {
+      eventsHtml += '<div class="cal-more" style="cursor:pointer;" onclick="event.stopPropagation();toggleDayExpand(\'' + dateStr + '\')">▲ tutup</div>';
+    }
+
+    html +=
+      '<div class="cal-day' + (isToday ? ' today' : '') + (!isCurrentMonth ? ' other-month' : '') + '"' +
+        (isCurrentMonth ?
+          ' onclick="openNewPlanModal(\'' + dateStr + '\')"' +
+          ' ondragover="planDragOver(event)"' +
+          ' ondrop="planDrop(event,\'' + dateStr + '\')"' +
+          ' ondragleave="planDragLeave(event)"' : '') + '>' +
+        '<div class="cal-day-header">' +
+          '<span class="cal-day-num">' + (isCurrentMonth ? dayNum : '') + '</span>' +
+          (isCurrentMonth ?
+            '<button class="cal-add-btn" onclick="event.stopPropagation();openNewPlanModal(\'' + dateStr + '\')">+</button>' : '') +
+        '</div>' +
+        '<div class="cal-events">' + eventsHtml + '</div>' +
+      '</div>';
+  }
+  container.innerHTML = html;
+  document.getElementById('calendar-shell').style.display = calendarMode === 'agenda' ? 'none' : 'block';
+  document.getElementById('cal-agenda').style.display = calendarMode === 'agenda' ? 'block' : 'none';
+  document.getElementById('calendar-shell').classList.toggle('week-mode', calendarMode === 'week');
+  renderPlanningAgenda();
+  renderPlanList();
+  renderPlanningSummary();
+}
+
+function planDragStart(event, rowNumber) {
+  event.dataTransfer.setData('text/plain', String(rowNumber));
+  event.dataTransfer.effectAllowed = 'move';
+  setTimeout(function() { event.target.classList.add('dragging'); }, 0);
+}
+
+function planDragEnd(event) {
+  event.target.classList.remove('dragging');
+  document.querySelectorAll('.cal-day.drag-over').forEach(function(d) {
+    d.classList.remove('drag-over');
+  });
+}
+
+function planDragOver(event) {
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  event.currentTarget.classList.add('drag-over');
+}
+
+function planDragLeave(event) {
+  if (!event.currentTarget.contains(event.relatedTarget)) {
+    event.currentTarget.classList.remove('drag-over');
+  }
+}
+
+function planDrop(event, dateStr) {
+  event.preventDefault();
+  event.currentTarget.classList.remove('drag-over');
+
+  var rowNumber = parseInt(event.dataTransfer.getData('text/plain'), 10);
+  if (!rowNumber) return;
+
+  var plan = allPlans.find(function(p) { return p._rowNumber === rowNumber; });
+  if (!plan) return;
+
+  var planDate = plan.Date ? new Date(plan.Date) : null;
+  if (planDate) {
+    var existing = planDate.getFullYear() + '-' +
+      String(planDate.getMonth() + 1).padStart(2, '0') + '-' +
+      String(planDate.getDate()).padStart(2, '0');
+    if (existing === dateStr) return;
+  }
+
+  var data = {
+    Title: plan.Title || '',
+    Date: dateStr,
+    Vessel: plan.Vessel || '',
+    PIC: plan.PIC || '',
+    Description: plan.Description || ''
+  };
+
+  showToast('Memindahkan rencana...', '');
+  google.script.run
+    .withSuccessHandler(function() {
+      showToast('Dipindahkan ke ' + dateStr, 'success');
+      loadPlans();
+    })
+    .withFailureHandler(function(err) {
+      showToast('Gagal: ' + err.message, 'error');
+      loadPlans();
+    })
+    .updatePlan(CURRENT_USER, USER_TOKEN, rowNumber, data);
+}
+
+function calPrevMonth() {
+  if (calendarMode === 'week') { shiftPlanWeek(-7); return; }
+  planWeekAnchor = null;
+  planCalMonth--;
+  if (planCalMonth < 0) { planCalMonth = 11; planCalYear--; }
+  renderCalendar();
+}
+
+function calNextMonth() {
+  if (calendarMode === 'week') { shiftPlanWeek(7); return; }
+  planWeekAnchor = null;
+  planCalMonth++;
+  if (planCalMonth > 11) { planCalMonth = 0; planCalYear++; }
+  renderCalendar();
+}
+
+function calGoToday() {
+  planWeekAnchor = todayIso() + 'T00:00:00';
+  var n = new Date();
+  planCalYear = n.getFullYear();
+  planCalMonth = n.getMonth();
+  renderCalendar();
+}
+
+function openNewPlanModal(dateStr) {
+  showPlanModal({ Title: '', Description: '', Date: dateStr, Vessel: '', PIC: '', _isNew: true });
+}
+
+function openPlanDetail(rowNumber) {
+  var plan = allPlans.find(function(p) { return p._rowNumber === rowNumber; });
+  if (!plan) return;
+  showPlanModal(Object.assign({}, plan, { _isNew: false }));
+}
+
+function showPlanModal(plan) {
+  var isNew  = plan._isNew;
+  var isDone = plan.Status === 'Done';
+  var dateVal = '';
+  if (plan.Date) {
+    try {
+      var d = new Date(plan.Date);
+      dateVal = d.getFullYear() + '-' +
+        String(d.getMonth() + 1).padStart(2, '0') + '-' +
+        String(d.getDate()).padStart(2, '0');
+    } catch(e) { dateVal = plan.Date || ''; }
+  }
+
+  var html =
+    '<div class="modal-bg" onclick="if(event.target===this) closeModal()">' +
+    '<div class="modal" style="max-width:520px;">' +
+      '<div class="modal-header">' +
+        '<div><div class="modal-eyebrow">Planning</div>' +
+        '<div class="modal-title">' + (isNew ? 'Tambah Rencana' : escapeHtml(plan.Title || '')) + '</div></div>' +
+        '<button class="close-btn" onclick="closeModal()">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div class="field"><label class="field-label">Judul *</label>' +
+          '<input type="text" id="pl-title" class="field-input" value="' + escapeHtml(plan.Title || '') + '" placeholder="Contoh: Docking TB Cendrawasih">' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div class="field"><label class="field-label">Tanggal *</label>' +
+            '<input type="date" id="pl-date" class="field-input" value="' + dateVal + '">' +
+          '</div>' +
+          '<div class="field"><label class="field-label">Vessel / Barge</label>' +
+            '<input type="text" id="pl-vessel" class="field-input" value="' + escapeHtml(plan.Vessel || '') + '" placeholder="Nama kapal">' +
+          '</div>' +
+        '</div>' +
+        '<div class="field"><label class="field-label">PIC</label>' +
+          '<input type="text" id="pl-pic" class="field-input" value="' + escapeHtml(plan.PIC || '') + '" placeholder="Penanggung jawab">' +
+        '</div>' +
+        '<div class="field"><label class="field-label">Deskripsi / Detail</label>' +
+          '<textarea id="pl-desc" class="field-textarea" rows="3" placeholder="Detail rencana...">' + escapeHtml(plan.Description || '') + '</textarea>' +
+        '</div>' +
+        (!isNew ? '<div style="margin-top:2px;font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">' +
+          'Oleh: ' + escapeHtml((plan.CreatedBy || '').split('@')[0]) +
+          (isDone ? ' · Selesai: ' + fmtDateTime(plan.CompletedAt) : '') +
+        '</div>' : '') +
+      '</div>' +
+      '<div class="modal-footer">' +
+        (!isNew ?
+          '<div style="display:flex;gap:6px;">' +
+            '<button class="btn" style="' + (isDone
+              ? 'border-color:var(--sage);color:var(--sage);background:var(--sage-tint);'
+              : 'background:var(--sage);color:#fff;border-color:var(--sage);') +
+              '" onclick="togglePlanComplete(' + plan._rowNumber + ', ' + !isDone + ')">' +
+              (isDone ? '↩ Buka Kembali' : '✓ Selesai') +
+            '</button>' +
+            '<button class="btn btn-danger" onclick="confirmDeletePlan(' + plan._rowNumber + ')">Hapus</button>' +
+          '</div>' :
+          '<div></div>'
+        ) +
+        '<div style="display:flex;gap:8px;">' +
+          '<button class="btn btn-ghost" onclick="closeModal()">Batal</button>' +
+          '<button class="btn btn-primary" onclick="submitPlanForm(' + (isNew ? 'null' : plan._rowNumber) + ', ' + isNew + ')">' +
+            (isNew ? 'Simpan' : 'Update') +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div></div>';
+
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+function submitPlanForm(rowNumber, isNew) {
+  var title  = document.getElementById('pl-title').value.trim();
+  var date   = document.getElementById('pl-date').value;
+  var vessel = document.getElementById('pl-vessel').value.trim();
+  var pic    = document.getElementById('pl-pic').value.trim();
+  var desc   = document.getElementById('pl-desc').value.trim();
+
+  if (!title) { showToast('Judul wajib diisi', 'error'); return; }
+  if (!date)  { showToast('Tanggal wajib diisi', 'error'); return; }
+
+  showToast('Menyimpan...', '');
+  var data = { Title: title, Date: date, Vessel: vessel, PIC: pic, Description: desc };
+
+  if (isNew) {
+    google.script.run
+      .withSuccessHandler(function() { showToast('Rencana berhasil ditambahkan', 'success'); closeModal(); loadPlans(); })
+      .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+      .createPlan(CURRENT_USER, USER_TOKEN, data);
+  } else {
+    google.script.run
+      .withSuccessHandler(function() { showToast('Rencana berhasil diupdate', 'success'); closeModal(); loadPlans(); })
+      .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+      .updatePlan(CURRENT_USER, USER_TOKEN, rowNumber, data);
+  }
+}
+
+function togglePlanComplete(rowNumber, isDone) {
+  google.script.run
+    .withSuccessHandler(function() {
+      showToast(isDone ? 'Ditandai selesai ✓' : 'Dibuka kembali', 'success');
+      closeModal();
+      loadPlans();
+    })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .completePlan(CURRENT_USER, USER_TOKEN, rowNumber, isDone);
+}
+
+function confirmDeletePlan(rowNumber) {
+  if (!confirm('Hapus rencana ini?')) return;
+  google.script.run
+    .withSuccessHandler(function() { showToast('Rencana dihapus', 'success'); closeModal(); loadPlans(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .deletePlan(CURRENT_USER, USER_TOKEN, rowNumber);
+}
+
+function toggleDayExpand(dateStr) {
+  if (expandedDays.has(dateStr)) { expandedDays.delete(dateStr); }
+  else { expandedDays.add(dateStr); }
+  renderCalendar();
+}
+
+function quickTogglePlan(rowNumber, isDone) {
+  google.script.run
+    .withSuccessHandler(function() {
+      showToast(isDone ? 'Dibuka kembali' : 'Selesai ✓', 'success');
+      loadPlans();
+    })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .completePlan(CURRENT_USER, USER_TOKEN, rowNumber, !isDone);
+}
+
+function renderPlanList() {
+  var items = plansForVisibleMonth();
+  var overdue = items.filter(function(p){return p.Status !== 'Done' && planDateKey(p) < todayIso();});
+  var upcoming = items.filter(function(p){return p.Status !== 'Done' && planDateKey(p) >= todayIso();});
+  var html = '';
+  if (overdue.length) html += '<h2 class="plan-section-label late-label">Terlewat <span class="plan-count">' + overdue.length + '</span></h2>' + (showAllPlanRows ? overdue : overdue.slice(0,2)).map(function(p){return buildPlanRow(p,true);}).join('');
+  if (upcoming.length) html += '<h2 class="plan-section-label">Jadwal Mendatang <span class="plan-count">' + upcoming.length + '</span></h2>' + (showAllPlanRows ? upcoming : upcoming.slice(0,2)).map(function(p){return buildPlanRow(p,true);}).join('');
+  if (!overdue.length && !upcoming.length) html = '<div class="planning-empty">Tidak ada rencana aktif pada bulan ini.<br><small>Klik tanggal di kalender untuk menambah rencana.</small></div>';
+  if (overdue.length > 2 || upcoming.length > 2) html += '<div class="plan-show-more"><button class="btn btn-ghost" onclick="showAllPlanRows=!showAllPlanRows;renderPlanList()">' + (showAllPlanRows ? 'Tampilkan Lebih Sedikit' : 'Lihat Semua (' + (overdue.length + upcoming.length) + ')') + ' &nbsp;⌄</button></div>';
+  document.getElementById('plan-list-below').innerHTML = html;
+}
+
+function buildPlanRow(plan, showDate) {
+  var isDone = plan.Status === 'Done';
+  return '<div class="plan-row' + (isDone ? ' done' : '') + '">' +
+    '<div class="plan-row-check' + (isDone ? ' done-check' : '') + '" ' +
+      'title="' + (isDone ? 'Buka kembali' : 'Tandai selesai') + '" ' +
+      'onclick="quickTogglePlan(' + plan._rowNumber + ',' + isDone + ')">' +
+      (isDone ? '<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg>' : '') +
+    '</div>' +
+    '<div class="plan-row-body" onclick="openPlanDetail(' + plan._rowNumber + ')">' +
+      '<div class="plan-row-title">' + escapeHtml(plan.Title || '') + '</div>' +
+      '<div class="plan-row-meta">' +
+        (plan.Vessel ? '<span>' + escapeHtml(plan.Vessel) + '</span>' : '') +
+        (plan.PIC    ? '<span>PIC: ' + escapeHtml(plan.PIC) + '</span>' : '') +
+        (showDate && plan.Date ? '<span>' + fmtDate(plan.Date) + '</span>' : '') +
+        (isDone && plan.CompletedAt ? '<span>Selesai: ' + fmtDateTime(plan.CompletedAt) + '</span>' : '') +
+      '</div>' +
+    '</div>' +
+    '<button class="plan-menu-btn" aria-label="Edit rencana" onclick="openPlanDetail(' + plan._rowNumber + ')">⋯</button>' +
+  '</div>';
+}
+
+/* ---- Modal: Item Form ---- */
+function openNewModal() {
+  showModal({ Title: '', Vessel: '', Category: CATEGORIES[0] || 'Lainnya', Status: 'Open', Priority: 'Normal', PIC: '', Deadline: '', Description: '', UpdateLog: '', _isNew: true });
+}
+
+function openDetail(rowNumber) {
+  var item = allItems.find(function(i) { return i._rowNumber === rowNumber; });
+  if (!item) return;
+  showModal(Object.assign({}, item, { _isNew: false }));
+}
+
+function showModal(item) {
+  var isNew = item._isNew;
+  var dl    = item.Deadline ? new Date(item.Deadline).toISOString().slice(0, 10) : '';
+
+  var html =
+    '<div class="modal-bg" onclick="if(event.target===this) closeModal()">' +
+    '<div class="modal">' +
+      '<div class="modal-header">' +
+        '<div>' +
+          '<div class="modal-eyebrow">' + (isNew ? 'New entry' : 'Edit · ' + escapeHtml(item.Vessel || 'Outstanding')) + '</div>' +
+          '<div class="modal-title">' + (isNew ? 'Tambah Outstanding' : escapeHtml(item.Title)) + '</div>' +
+        '</div>' +
+        '<button class="close-btn" onclick="closeModal()">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div class="field">' +
+          '<label class="field-label">Judul *</label>' +
+          '<input type="text" id="f-title" class="field-input" value="' + escapeHtml(item.Title) + '" placeholder="Contoh: Ganti oli main engine TB Cendrawasih">' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div class="field"><label class="field-label">Vessel / Barge</label><input type="text" id="f-vessel" class="field-input" value="' + escapeHtml(item.Vessel || '') + '" placeholder="Nama kapal"></div>' +
+          '<div class="field"><label class="field-label">PIC</label><input type="text" id="f-pic" class="field-input" value="' + escapeHtml(item.PIC || '') + '" placeholder="Penanggung jawab"></div>' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div class="field"><label class="field-label">Kategori</label><select id="f-category" class="field-select">' + CATEGORIES.map(function(c) { return '<option value="' + c + '"' + (c === item.Category ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
+          '<div class="field"><label class="field-label">Prioritas</label><select id="f-priority" class="field-select">' + PRIORITIES.map(function(p) { return '<option value="' + p + '"' + (p === item.Priority ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></div>' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div class="field"><label class="field-label">Status</label><select id="f-status" class="field-select">' + STATUSES.map(function(s) { return '<option value="' + s + '"' + (s === item.Status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
+          '<div class="field"><label class="field-label">Deadline</label><input type="date" id="f-deadline" class="field-input" value="' + dl + '"></div>' +
+        '</div>' +
+        '<div class="field"><label class="field-label">Deskripsi / Detail</label><textarea id="f-description" class="field-textarea" rows="3" placeholder="Detail tambahan...">' + escapeHtml(item.Description || '') + '</textarea></div>' +
+        (!isNew ? (
+          '<div class="field"><label class="field-label">Riwayat Update</label><div class="log-history">' + (item.UpdateLog ? escapeHtml(item.UpdateLog) : 'Belum ada update.') + '</div></div>' +
+          '<div class="field"><label class="field-label">Tambah Update / Komentar</label><textarea id="f-newlog" class="field-textarea" rows="2" placeholder="Contoh: Sparepart sudah datang, scheduled hari Sabtu"></textarea></div>'
+        ) : '') +
+      '</div>' +
+      '<div class="modal-footer">' +
+        (!isNew && IS_ADMIN ?
+          '<button class="btn btn-danger" onclick="confirmDelete(' + item._rowNumber + ')">Hapus</button>' :
+          '<div></div>'
+        ) +
+        '<div style="display:flex;gap:8px;">' +
+          '<button class="btn btn-ghost" onclick="closeModal()">Batal</button>' +
+          '<button class="btn btn-primary" onclick="submitForm(' + (isNew ? 'null' : item._rowNumber) + ', ' + isNew + ')">' + (isNew ? 'Simpan' : 'Update') + '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div></div>';
+
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+function closeModal() { document.getElementById('modal-container').innerHTML = ''; }
+
+function submitForm(rowNumber, isNew) {
+  var data = {
+    Title:       document.getElementById('f-title').value.trim(),
+    Vessel:      document.getElementById('f-vessel').value.trim(),
+    PIC:         document.getElementById('f-pic').value.trim(),
+    Category:    document.getElementById('f-category').value,
+    Priority:    document.getElementById('f-priority').value,
+    Status:      document.getElementById('f-status').value,
+    Deadline:    document.getElementById('f-deadline').value,
+    Description: document.getElementById('f-description').value.trim()
+  };
+  if (!data.Title) { showToast('Judul wajib diisi', 'error'); return; }
+  showToast('Menyimpan...', '');
+
+  if (isNew) {
+    google.script.run
+      .withSuccessHandler(function() { showToast('Berhasil disimpan', 'success'); closeModal(); loadData(); })
+      .withFailureHandler(function(err) { showToast('Error: ' + err.message, 'error'); })
+      .createItem(CURRENT_USER, USER_TOKEN, data);
+  } else {
+    var newLog = document.getElementById('f-newlog').value.trim();
+    google.script.run
+      .withSuccessHandler(function() { showToast('Berhasil di-update', 'success'); closeModal(); loadData(); })
+      .withFailureHandler(function(err) { showToast('Error: ' + err.message, 'error'); })
+      .updateItem(CURRENT_USER, USER_TOKEN, rowNumber, data, newLog);
+  }
+}
+
+function confirmDelete(rowNumber) {
+  if (!confirm('Hapus outstanding ini? Tindakan ini tidak dapat dibatalkan.')) return;
+  google.script.run
+    .withSuccessHandler(function() { showToast('Berhasil dihapus', 'success'); closeModal(); loadData(); })
+    .withFailureHandler(function(err) { showToast('Error: ' + err.message, 'error'); })
+    .deleteItem(CURRENT_USER, USER_TOKEN, rowNumber);
+}
+
+function showToast(msg, type) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  setTimeout(function() { t.className = 'toast'; }, 3000);
+}
+
+document.getElementById('search').oninput = function(e) {
+  currentPage = 1;
+  searchTerm = e.target.value;
+  render();
+};
+
+document.getElementById('login-password').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') doLogin();
+});
+
+
+
+function toggleLoginPassword() {
+  var input=document.getElementById('login-password'),button=document.getElementById('password-toggle');
+  var visible=input.type==='password';input.type=visible?'text':'password';button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',visible?'Sembunyikan password':'Tampilkan password');input.focus();
+}
+function showLoginHelp() {document.getElementById('login-recovery').hidden=!document.getElementById('login-recovery').hidden;}
+document.getElementById('login-email').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('login-password').focus();}});
+var calendarMode = 'month';
+var planWeekAnchor = null;
+var showAllPlanRows = false;
+function planDateKey(plan) {
+  var d = new Date(plan.Date);
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function plansForVisibleMonth() {
+  return allPlans.filter(function(p){var d=new Date(p.Date);return d.getFullYear()===planCalYear && d.getMonth()===planCalMonth;}).sort(function(a,b){return new Date(a.Date)-new Date(b.Date);});
+}
+function setCalendarMode(mode) {
+  calendarMode=mode;
+  if (mode === 'week' && !planWeekAnchor) {
+    var n = new Date();
+    planWeekAnchor = new Date(planCalYear,planCalMonth,n.getFullYear()===planCalYear && n.getMonth()===planCalMonth?n.getDate():1).toISOString();
+  }
+  document.querySelectorAll('[data-cal-mode]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-cal-mode')===mode);b.setAttribute('aria-pressed',b.getAttribute('data-cal-mode')===mode);});
+  renderCalendar();
+}
+function shiftPlanWeek(days) {
+  var d=new Date(planWeekAnchor || todayIso()+'T00:00:00');d.setDate(d.getDate()+days);
+  planWeekAnchor=d.toISOString();planCalYear=d.getFullYear();planCalMonth=d.getMonth();renderCalendar();
+}
+function renderPlanningAgenda() {
+  var items=plansForVisibleMonth();
+  var html='',key='';
+  items.forEach(function(p){var date=planDateKey(p);if(date!==key){html+='<h3 class="plan-date-header">'+escapeHtml(fmtDate(p.Date))+'</h3>';key=date;}html+=buildPlanRow(p,true);});
+  document.getElementById('cal-agenda').innerHTML=html || '<div class="planning-empty">Belum ada rencana pada bulan ini.</div>';
+}
+function renderPlanningSummary() {
+  var items=plansForVisibleMonth();
+  var done=items.filter(function(p){return p.Status==='Done';}).length;
+  var late=items.filter(function(p){return p.Status!=='Done' && planDateKey(p)<todayIso();}).length;
+  var upcoming=items.length-done-late;
+  var month=new Date(planCalYear,planCalMonth,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  function row(icon,count,label,cls,percent){return '<div class="planning-metric '+cls+'"><span class="planning-metric-icon">'+icon+'</span><strong>'+count+'</strong><span>'+label+(percent?'':'<small>dijadwalkan</small>')+'</span>'+(percent?'<small>'+(items.length?Math.round(count/items.length*100):0)+'%</small>':'')+'</div>';}
+  document.getElementById('planning-summary').innerHTML='<h2 class="rail-heading">Ringkasan '+escapeHtml(month)+'</h2>'+row('▣',items.length,'Total Aktivitas','metric-total',false)+row('✓',done,'Selesai','metric-done',true)+row('◷',late,'Terlambat','metric-late',true)+row('⌛',upcoming,'Akan Datang','metric-upcoming',true)+'<button class="btn btn-ghost" onclick="exportPlanningCalendar()">↓ &nbsp; Export Calendar</button>';
+}
+function exportPlanningCalendar() {
+  function esc(v){return String(v||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');}
+  function date(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fleet Tracker//Operations Calendar//ID','CALSCALE:GREGORIAN'];
+  plansForVisibleMonth().forEach(function(p){var d=new Date(p.Date);var end=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);lines.push('BEGIN:VEVENT','UID:'+esc(p.ID || 'plan-'+p._rowNumber)+'@fleet-tracker','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;VALUE=DATE:'+date(d),'DTEND;VALUE=DATE:'+date(end),'SUMMARY:'+esc(p.Title),'DESCRIPTION:'+esc((p.Description||'')+'\nPIC: '+(p.PIC||'')+'\nStatus: '+p.Status),'LOCATION:'+esc(p.Vessel),'END:VEVENT');});
+  lines.push('END:VCALENDAR');
+  // Fold at 75 UTF-8 octets, as required by the iCalendar format.
+  var encoder=new TextEncoder();
+  var folded=lines.map(function(line){var out='',part='',size=0;for(var ch of line){var bytes=encoder.encode(ch).length;if(size+bytes>75){out+=part+'\r\n';part=' ';size=1;}part+=ch;size+=bytes;}return out+part;}).join('\r\n')+'\r\n';
+  var url=URL.createObjectURL(new Blob([folded],{type:'text/calendar;charset=utf-8'}));
+  var a=document.createElement('a');a.href=url;a.download='fleet-calendar-'+planCalYear+'-'+String(planCalMonth+1).padStart(2,'0')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+
+var currentPage = 1;
+var PAGE_SIZE = 10;
+function updateDashboardIdentity() {
+  var name = USER_NAME || (CURRENT_USER || '').split('@')[0] || 'Captain';
+  document.getElementById('dashboard-greeting').textContent = 'Hello, ' + name + ' 👋';
+  document.getElementById('header-name').textContent = name;
+  document.getElementById('header-avatar').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('header-role').textContent = IS_ADMIN ? 'Administrator' : 'Operation';
+  document.getElementById('dashboard-date').textContent = '◷  ' + new Date().toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric'});
+}
+function focusOutstanding() {
+  document.getElementById('search').focus();
+  document.getElementById('content').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showAllOverdue() {
+  resetFilters();
+  activeFilter = 'all';
+  searchTerm = '';
+  document.getElementById('search').value = '';
+  filterOverdue = true;
+  updateResetVisibility();
+  document.querySelectorAll('[data-filter]').forEach(function(b){b.classList.toggle('active', b.getAttribute('data-filter') === 'all');});
+  document.getElementById('chip-overdue').classList.add('active');
+  currentPage = 1;
+  render();
+  focusOutstanding();
+}
+function renderOperationsRail() {
+  updateDashboardIdentity();
+  var overdue = allItems.filter(isOverdue);
+  var active = allItems.filter(function(i) {return i.Status !== 'Closed';});
+  var vessels = new Map();
+  overdue.forEach(function(i) {var v=i.Vessel || 'Tanpa vessel';vessels.set(v,(vessels.get(v)||0)+1);});
+  var top = Array.from(vessels.entries()).sort(function(a,b){return b[1]-a[1];}).slice(0,5);
+  document.getElementById('overdue-summary').innerHTML = '<h2 class="rail-heading">Monitor Overdue</h2>' +
+    '<div class="rail-count">' + overdue.length + '</div><p class="rail-caption">Outstanding melewati deadline<br>Dari ' + active.length + ' outstanding aktif</p>' +
+    '<div class="overdue-meter"><span style="width:' + (active.length ? overdue.length/active.length*100 : 0) + '%"></span></div>' +
+    '<h3 class="rail-heading">Top Vessel Overdue</h3>' +
+    (top.length ? top.map(function(v){return '<div class="rail-vessel"><span>'+escapeHtml(v[0])+'</span><small>'+v[1]+' item</small></div>';}).join('') : '<p class="rail-caption">Tidak ada vessel overdue.</p>') +
+    '<button class="btn btn-ghost rail-button" onclick="showAllOverdue()">Lihat Semua →</button>';
+  var recent = allItems.slice().filter(function(i){return i.LastUpdatedAt || i.Timestamp;}).sort(function(a,b){return new Date(b.LastUpdatedAt || b.Timestamp)-new Date(a.LastUpdatedAt || a.Timestamp);}).slice(0,4);
+  document.getElementById('recent-activity').innerHTML = recent.length ? recent.map(function(i){
+    return '<div class="activity-entry">' + escapeHtml((i.LastUpdatedBy || i.CreatedBy || 'Tim').split('@')[0]) + ' memperbarui <span style="color:var(--text)">' + escapeHtml(i.Title) + '</span><br>' + escapeHtml(i.Status) + '<time>' + escapeHtml(fmtDateTime(i.LastUpdatedAt || i.Timestamp)) + '</time></div>';
+  }).join('') : '<p class="rail-caption">Belum ada aktivitas outstanding.</p>';
+}
+function renderPagination(total) {
+  var pages = Math.max(1,Math.ceil(total/PAGE_SIZE));
+  currentPage = Math.max(1,Math.min(currentPage,pages));
+  document.getElementById('pagination').innerHTML = total ? '<span>Menampilkan '+((currentPage-1)*PAGE_SIZE+1)+' – '+Math.min(currentPage*PAGE_SIZE,total)+' dari '+total+' data</span>' +
+    '<button aria-label="Halaman sebelumnya" onclick="changePage(-1)" '+(currentPage===1?'disabled':'')+'>‹</button>' +
+    '<strong>'+currentPage+' / '+pages+'</strong>' +
+    '<button aria-label="Halaman berikutnya" onclick="changePage(1)" '+(currentPage===pages?'disabled':'')+'>›</button>' : '';
+}
+function changePage(delta) {currentPage += delta;render();document.getElementById('content').scrollIntoView({behavior:'smooth',block:'start'});}
+function exportOutstanding() {
+  var fields = ['Title','Vessel','Category','Status','Priority','PIC','Deadline','Description','LastUpdatedAt'];
+  function cell(v) {var t=String(v==null?'':v);if (/^[=+@\-\t\r]/.test(t)) t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
+  var rows=[fields.map(cell).join(',')].concat(allItems.map(function(i){return fields.map(function(f){return cell(i[f]);}).join(',');}));
+  var url=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8;'}));
+  var a=document.createElement('a');a.href=url;a.download='fleet-outstanding-'+todayIso()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  showToast('Report berhasil diekspor');
+}
+
+checkExistingSession();
+</script>
+
+</body>
+</html>
