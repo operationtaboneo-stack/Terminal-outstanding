@@ -2499,6 +2499,11 @@
   .sidebar-item[data-view]::before {content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--g500);transform:scaleY(0);transition:transform .25s cubic-bezier(.2,.8,.2,1);}
   .sidebar-item[data-view].active::before {transform:scaleY(1);}
   .sidebar.collapsed .sidebar-item[data-view]::before {display:none;}
+  @media(min-width:769px) {
+    .sidebar.collapsed .sidebar-item {gap:0;}
+    .sidebar.collapsed .sidebar-item-text,.sidebar.collapsed .sidebar-item-count {display:none;}
+    .sidebar.collapsed .sidebar-item:has(.count-alert)::after {content:'';position:absolute;top:7px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 2px var(--bg-card);}
+  }
   .task-due.late {animation:late-pulse 2.4s ease-in-out infinite;}
   @keyframes late-pulse {50%{opacity:.72}}
   .empty-note {display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 8px;color:var(--text-muted);font-size:12.5px;text-align:center;}
