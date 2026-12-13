@@ -52,6 +52,7 @@ function doGet(e) {
   const template = HtmlService.createTemplateFromFile('Index');
   return template.evaluate()
     .setTitle('Fleet Outstanding Tracker')
+    .setFaviconUrl('https://operationtaboneo-stack.github.io/Terminal-outstanding/favicon.png')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
