@@ -2482,6 +2482,29 @@
   .task-type.batal {background:var(--bg-raised);color:var(--slate);}
   .task-due {margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text-soft);white-space:nowrap;}
   .task-due.late {color:#fff;background:var(--rust);border-radius:999px;padding:2px 8px;}
+  /* ---------- Dekorasi & animasi ringan (transform/opacity saja) ---------- */
+  .main {position:relative;isolation:isolate;}
+  .main::before {content:'';position:absolute;top:0;right:0;width:min(560px,72%);height:260px;z-index:-1;pointer-events:none;opacity:.32;border-top-right-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 260' fill='none' stroke='%232f9a66'%3E%3Cg stroke-width='1.2' opacity='.55'%3E%3Cpath d='M560 18c-60 8-96 40-150 42s-92-30-150-18-96 52-160 50'/%3E%3Cpath d='M560 50c-56 10-90 42-140 46s-96-26-150-12-92 56-150 58'/%3E%3Cpath d='M560 84c-50 12-84 44-130 50s-98-20-148-4-88 58-136 64'/%3E%3Cpath d='M560 120c-44 12-78 44-120 52s-96-14-142 4-84 58-122 68'/%3E%3C/g%3E%3Cpath d='M520 206c-70-6-110-60-190-58s-120 64-210 50' stroke-width='1.6' stroke-dasharray='2 7' stroke-linecap='round'/%3E%3Ccircle cx='520' cy='206' r='4' fill='%232f9a66'/%3E%3Ccircle cx='120' cy='198' r='3.5' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right top/contain;}
+  .stat-card.accent-teal::before,.sidebar-user::before {content:'';position:absolute;left:0;right:-200px;bottom:0;height:40px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40'%3E%3Cpath d='M0 22c25 0 25-10 50-10s25 10 50 10 25-10 50-10 25 10 50 10v18H0z' fill='%23fff' fill-opacity='.07'/%3E%3Cpath d='M0 30c25 0 25-8 50-8s25 8 50 8 25-8 50-8 25 8 50 8v10H0z' fill='%23fff' fill-opacity='.06'/%3E%3C/svg%3E") repeat-x 0 0/200px 40px;animation:wave-drift 18s linear infinite;}
+  @keyframes wave-drift {to{transform:translateX(-200px)}}
+  .wave-hand {display:inline-block;transform-origin:70% 75%;animation:wave-hand 1.4s ease-in-out .5s 1 both;}
+  @keyframes wave-hand {0%,100%{transform:rotate(0)}15%,45%{transform:rotate(16deg)}30%,60%{transform:rotate(-8deg)}}
+  .view-enter .enter-item {animation:rise-in .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms);}
+  @keyframes rise-in {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .chart-card,.task-card,.dash-task,.plan-row,.item:not(.item-is-expanded) {transition:transform .2s ease,box-shadow .2s ease,border-color .15s ease;}
+  .chart-card:hover {transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .task-card:hover,.dash-task:hover,.plan-row:hover,.item:not(.item-is-expanded):hover {transform:translateY(-2px);}
+  .btn:active:not(:disabled),.chip:active {transform:scale(.97);}
+  .chip {transition:background .2s,color .2s,border-color .2s;}
+  .sidebar-item[data-view]::before {content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--g500);transform:scaleY(0);transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+  .sidebar-item[data-view].active::before {transform:scaleY(1);}
+  .sidebar.collapsed .sidebar-item[data-view]::before {display:none;}
+  .task-due.late {animation:late-pulse 2.4s ease-in-out infinite;}
+  @keyframes late-pulse {50%{opacity:.72}}
+  .empty-note {display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 8px;color:var(--text-muted);font-size:12.5px;text-align:center;}
+  .empty-note svg {color:var(--g500);opacity:.55;}
+  .is-hidden *,.is-hidden *::before,.is-hidden *::after {animation-play-state:paused!important;}
+  @media(max-width:768px) {.main::before{height:170px;opacity:.25}}
   .agenda-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-bottom:18px;}
   .agenda-head {display:flex;align-items:center;gap:8px;margin-bottom:12px;}
   .agenda-head .rail-heading {margin:0;}
@@ -3130,6 +3153,7 @@ function applySession(sess) {
     loadTasks();
     loadPlans();
   }, 30000);
+  playViewEnter(currentView);
 }
 
 function doLogin() {
@@ -3898,13 +3922,13 @@ function render() {
     return new Date(b.LastUpdatedAt || 0) - new Date(a.LastUpdatedAt || 0);
   });
 
-  document.getElementById('stat-open').textContent     = allItems.filter(function(i) { return i.Status === 'Open'; }).length;
-  document.getElementById('stat-progress').textContent = allItems.filter(function(i) { return i.Status === 'In Progress'; }).length;
-  document.getElementById('stat-overdue').textContent  = allItems.filter(isOverdue).length;
   var thirtyDaysAgo = new Date(); thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-  document.getElementById('stat-closed').textContent   = allItems.filter(function(i) {
+  animateCount(document.getElementById('stat-open'), allItems.filter(function(i) { return i.Status === 'Open'; }).length);
+  animateCount(document.getElementById('stat-progress'), allItems.filter(function(i) { return i.Status === 'In Progress'; }).length);
+  animateCount(document.getElementById('stat-overdue'), allItems.filter(isOverdue).length);
+  animateCount(document.getElementById('stat-closed'), allItems.filter(function(i) {
     return i.Status === 'Closed' && i.ClosedAt && new Date(i.ClosedAt) >= thirtyDaysAgo;
-  }).length;
+  }).length);
 
   updateSidebarCounts();
   renderCharts();
@@ -3988,6 +4012,7 @@ function todayIso() {
 }
 
 function showView(view) {
+  var changed = currentView !== view;
   currentView = view;
   ['outstanding', 'planning', 'tasks'].forEach(function(v) {
     var el = document.getElementById(v + '-view');
@@ -4003,6 +4028,7 @@ function showView(view) {
 
   if (view === 'planning') loadPlans();
   if (view === 'tasks') { renderTasks(); loadTasks(); }
+  if (changed) playViewEnter(view);
   if (window.innerWidth <= 768 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
   window.scrollTo(0, 0);
 }
@@ -4565,7 +4591,7 @@ var currentPage = 1;
 var PAGE_SIZE = 10;
 function updateDashboardIdentity() {
   var name = USER_NAME || (CURRENT_USER || '').split('@')[0] || 'Captain';
-  document.getElementById('dashboard-greeting').textContent = 'Hello, ' + name + ' 👋';
+  document.getElementById('dashboard-greeting').innerHTML = 'Hello, ' + escapeHtml(name) + ' <span class="wave-hand" aria-hidden="true">👋</span>';
   document.getElementById('header-name').textContent = name;
   document.getElementById('header-avatar').textContent = name.charAt(0).toUpperCase();
   document.getElementById('header-role').textContent = IS_ADMIN ? 'Administrator' : roleLabel(USER_ROLE);
@@ -4595,12 +4621,15 @@ function renderOperationsRail() {
   var vessels = new Map();
   overdue.forEach(function(i) {var v=i.Vessel || 'Tanpa vessel';vessels.set(v,(vessels.get(v)||0)+1);});
   var top = Array.from(vessels.entries()).sort(function(a,b){return b[1]-a[1];}).slice(0,5);
+  var prevRail = document.querySelector('#overdue-summary .rail-count');
+  prevRail = prevRail ? prevRail.textContent : '0';
   document.getElementById('overdue-summary').innerHTML = '<h2 class="rail-heading">Monitor Overdue</h2>' +
-    '<div class="rail-count">' + overdue.length + '</div><p class="rail-caption">Outstanding melewati deadline<br>Dari ' + active.length + ' outstanding aktif</p>' +
+    '<div class="rail-count">' + prevRail + '</div><p class="rail-caption">Outstanding melewati deadline<br>Dari ' + active.length + ' outstanding aktif</p>' +
     '<div class="overdue-meter"><span style="width:' + (active.length ? overdue.length/active.length*100 : 0) + '%"></span></div>' +
     '<h3 class="rail-heading">Top Vessel Overdue</h3>' +
     (top.length ? top.map(function(v){return '<div class="rail-vessel"><span>'+escapeHtml(v[0])+'</span><small>'+v[1]+' item</small></div>';}).join('') : '<p class="rail-caption">Tidak ada vessel overdue.</p>') +
     '<button class="btn btn-ghost rail-button" onclick="showAllOverdue()">Lihat Semua →</button>';
+  animateCount(document.querySelector('#overdue-summary .rail-count'), overdue.length);
   var recent = allItems.slice().filter(function(i){return i.LastUpdatedAt || i.Timestamp;}).sort(function(a,b){return new Date(b.LastUpdatedAt || b.Timestamp)-new Date(a.LastUpdatedAt || a.Timestamp);}).slice(0,4);
   document.getElementById('recent-activity').innerHTML = recent.length ? recent.map(function(i){
     return '<div class="activity-entry">' + escapeHtml((i.LastUpdatedBy || i.CreatedBy || 'Tim').split('@')[0]) + ' memperbarui <span style="color:var(--text)">' + escapeHtml(i.Title) + '</span><br>' + escapeHtml(i.Status) + '<time>' + escapeHtml(fmtDateTime(i.LastUpdatedAt || i.Timestamp)) + '</time></div>';
@@ -4703,6 +4732,50 @@ function sortOpenTasks(a, b) {
   return new Date(a.CreatedAt) - new Date(b.CreatedAt);
 }
 
+/* ---- Animasi ringan ---- */
+var REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+function motionOff() { return REDUCED_MOTION && REDUCED_MOTION.matches; }
+
+document.addEventListener('visibilitychange', function() {
+  document.documentElement.classList.toggle('is-hidden', document.hidden);
+});
+
+/* Wadah statis yang muncul bertahap saat view dibuka; isinya yang dirender ulang tidak ikut. */
+var ENTER_SELECTOR = '.page-header, #dash-handover-banner, .stats-grid > *, .charts-grid > *, .agenda-grid > *, .toolbar, .filter-bar, #content, .dashboard-rail > *, .calendar-shell, .planning-bottom > *, #handover-banner, .task-toolbar, .task-board, .task-history';
+var enterTimer = null;
+function playViewEnter(view) {
+  var root = document.getElementById(view + '-view');
+  if (!root || motionOff()) return;
+  var els = root.querySelectorAll(ENTER_SELECTOR);
+  els.forEach(function(el, i) { el.classList.add('enter-item'); el.style.setProperty('--i', Math.min(i, 10)); });
+  root.classList.remove('view-enter');
+  void root.offsetWidth;
+  root.classList.add('view-enter');
+  clearTimeout(enterTimer);
+  enterTimer = setTimeout(function() { root.classList.remove('view-enter'); }, 1000);
+}
+
+function animateCount(el, to) {
+  if (!el) return;
+  var from = parseInt(el.textContent, 10) || 0;
+  cancelAnimationFrame(el._countRaf);
+  if (from === to || motionOff() || document.hidden) { el.textContent = to; return; }
+  var start = null;
+  function step(t) {
+    if (start === null) start = t;
+    var k = Math.min((t - start) / 600, 1);
+    el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) el._countRaf = requestAnimationFrame(step);
+  }
+  el._countRaf = requestAnimationFrame(step);
+}
+
+var ICON_ANCHOR = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M5 14a7 7 0 0 0 14 0"/></svg>';
+var ICON_CALM_SEA = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="7" r="3"/><path d="M3 15c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 2-1.5M3 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/></svg>';
+function emptyNote(icon, text) {
+  return '<div class="empty-note">' + icon + '<span>' + escapeHtml(text) + '</span></div>';
+}
+
 function agendaHead(title, count, view) {
   return '<div class="agenda-head"><h2 class="rail-heading">' + title + '</h2><span class="plan-count">' + count + '</span>' +
     '<button class="agenda-link" onclick="showView(\'' + view + '\')">Lihat semua →</button></div>';
@@ -4729,7 +4802,7 @@ function renderDashboardTasks() {
   if (!el || !tasksLoaded) return;
   var open = allTasks.filter(isTaskOpen).sort(sortOpenTasks);
   el.innerHTML = agendaHead('Tugas Shift belum selesai', open.length, 'tasks') +
-    (open.length ? open.slice(0, 5).map(buildDashTask).join('') : '<p class="rail-caption">Tidak ada tugas yang tertunda.</p>');
+    (open.length ? open.slice(0, 5).map(buildDashTask).join('') : emptyNote(ICON_ANCHOR, 'Tidak ada tugas yang tertunda.'));
 }
 
 function renderDashboardAgenda() {
@@ -4747,7 +4820,7 @@ function renderDashboardAgenda() {
   if (nowShown.length) html += '<h3 class="plan-section-label">Hari ini</h3>' + nowShown.map(function(p) { return buildPlanRow(p, false); }).join('');
   if (lateShown.length) html += '<h3 class="plan-section-label late-label">Terlewat (' + late.length + ')</h3>' + lateShown.map(function(p) { return buildPlanRow(p, true); }).join('');
   el.innerHTML = agendaHead('Planning hari ini &amp; terlewat', pending, 'planning') +
-    (html || '<p class="rail-caption">Tidak ada kegiatan tertunda hari ini.</p>');
+    (html || emptyNote(ICON_CALM_SEA, 'Tidak ada kegiatan tertunda hari ini.'));
 }
 
 function renderTasks() {
