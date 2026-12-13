@@ -2482,6 +2482,20 @@
   .task-type.batal {background:var(--bg-raised);color:var(--slate);}
   .task-due {margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text-soft);white-space:nowrap;}
   .task-due.late {color:#fff;background:var(--rust);border-radius:999px;padding:2px 8px;}
+  .agenda-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px;}
+  .agenda-head {display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .agenda-head .rail-heading {margin:0;}
+  .agenda-head .plan-count {margin-right:auto;}
+  .agenda-link {border:0;background:none;color:var(--g700);font:600 12px var(--font-body);cursor:pointer;white-space:nowrap;}
+  .dash-task {border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;}
+  .dash-task:hover {border-color:rgba(47,154,102,.45);}
+  .dash-task.late {border-left:4px solid var(--rust);}
+  .dash-task-top {display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .dash-task-title {font-size:14px;font-weight:600;color:var(--text);}
+  .dash-task-foot {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--text-muted);flex-wrap:wrap;}
+  .dash-task-foot .btn {padding:5px 12px;font-size:12px;}
+  .agenda-card .plan-row {min-height:0;padding:12px 14px;gap:10px;}
+  @media(max-width:1000px) {.agenda-grid{grid-template-columns:minmax(0,1fr)}}
   .task-title {font-size:14px;font-weight:600;line-height:1.35;color:var(--text);margin:0 0 5px;word-break:break-word;}
   .task-meta {font-size:12px;color:var(--text-soft);line-height:1.5;}
   .task-meta b {color:var(--text);font-weight:600;}
@@ -2815,6 +2829,12 @@
         </div>
       </div>
 
+      <!-- Perlu perhatian: tugas shift & planning -->
+      <div class="agenda-grid">
+        <section class="rail-card agenda-card" aria-label="Tugas shift belum selesai"><div id="dash-tasks"><h2 class="rail-heading">Tugas Shift belum selesai</h2><p class="rail-caption">Memuat...</p></div></section>
+        <section class="rail-card agenda-card" aria-label="Planning hari ini dan terlewat"><div id="dash-agenda"><h2 class="rail-heading">Planning hari ini &amp; terlewat</h2><p class="rail-caption">Memuat...</p></div></section>
+      </div>
+
       <!-- Charts -->
       <div class="charts-grid">
         <div class="chart-card" id="chart-status-wrap">
@@ -3100,7 +3120,7 @@ function applySession(sess) {
   setInterval(function() {
     loadData();
     loadTasks();
-    if (currentView === 'planning') loadPlans();
+    loadPlans();
   }, 30000);
 }
 
@@ -3887,6 +3907,7 @@ function loadPlans() {
     .withSuccessHandler(function(result) {
       allPlans = result.plans || [];
       updatePlanningCount();
+      renderDashboardAgenda();
       if (currentView === 'planning') renderCalendar();
     })
     .withFailureHandler(function(err) {
@@ -4544,6 +4565,7 @@ function onTasksLoaded(data) {
   updateTaskBadge();
   renderHandoverBanners();
   renderTasks();
+  renderDashboardTasks();
 }
 
 function updateTaskBadge() {
@@ -4574,6 +4596,53 @@ function sortOpenTasks(a, b) {
   if (a.DueAt && b.DueAt) return new Date(a.DueAt) - new Date(b.DueAt);
   if (a.DueAt !== b.DueAt) return a.DueAt ? -1 : 1;
   return new Date(a.CreatedAt) - new Date(b.CreatedAt);
+}
+
+function agendaHead(title, count, view) {
+  return '<div class="agenda-head"><h2 class="rail-heading">' + title + '</h2><span class="plan-count">' + count + '</span>' +
+    '<button class="agenda-link" onclick="showView(\'' + view + '\')">Lihat semua →</button></div>';
+}
+
+function buildDashTask(t) {
+  var late = isTaskLate(t), id = escapeHtml(t.ID);
+  var holder = t.Status === 'Baru' ? 'Belum diambil'
+    : t.Status === 'Serah Terima' ? 'Menunggu diterima (dari ' + shortName(t.Assignee) + ')'
+    : 'Dipegang ' + shortName(t.Assignee);
+  var from = t.Type === 'Order' ? 'Dari ' + shortName(t.CreatedBy) + ' · ' : '';
+  var btn = '';
+  if (t.Status === 'Baru') btn = '<button class="btn btn-primary" onclick="event.stopPropagation();acceptTaskUi(\'' + id + '\')">Ambil</button>';
+  else if (t.Status === 'Dikerjakan' && t.Assignee === CURRENT_USER) btn = '<button class="btn btn-ghost" onclick="event.stopPropagation();completeTaskUi(\'' + id + '\')">✓ Selesai</button>';
+  return '<div class="dash-task' + (late ? ' late' : '') + '" onclick="openTaskDetail(\'' + id + '\')">' +
+    '<div class="dash-task-top"><span class="task-type ' + (t.Type === 'Order' ? 'order' : 'rutin') + '">' + escapeHtml(t.Type) + '</span>' +
+    (t.DueAt ? '<span class="task-due' + (late ? ' late' : '') + '">' + escapeHtml(fmtDue(t.DueAt)) + '</span>' : '') + '</div>' +
+    '<div class="dash-task-title">' + escapeHtml(t.Title) + '</div>' +
+    '<div class="dash-task-foot"><span>' + escapeHtml(from + holder) + '</span>' + btn + '</div></div>';
+}
+
+function renderDashboardTasks() {
+  var el = document.getElementById('dash-tasks');
+  if (!el || !tasksLoaded) return;
+  var open = allTasks.filter(isTaskOpen).sort(sortOpenTasks);
+  el.innerHTML = agendaHead('Tugas Shift belum selesai', open.length, 'tasks') +
+    (open.length ? open.slice(0, 5).map(buildDashTask).join('') : '<p class="rail-caption">Tidak ada tugas yang tertunda.</p>');
+}
+
+function renderDashboardAgenda() {
+  var el = document.getElementById('dash-agenda');
+  if (!el) return;
+  var today = todayIso();
+  var byDate = function(a, b) { return new Date(a.Date) - new Date(b.Date); };
+  var late = allPlans.filter(function(p) { return p.Status !== 'Done' && planDateKey(p) < today; }).sort(byDate);
+  var now = allPlans.filter(function(p) { return planDateKey(p) === today; })
+    .sort(function(a, b) { return (a.Status === 'Done') - (b.Status === 'Done'); });
+  var lateShown = late.slice(0, Math.max(5 - now.length, 3));
+  var nowShown = now.slice(0, 5 - Math.min(lateShown.length, 3));
+  var pending = late.length + now.filter(function(p) { return p.Status !== 'Done'; }).length;
+  var html = '';
+  if (nowShown.length) html += '<h3 class="plan-section-label">Hari ini</h3>' + nowShown.map(function(p) { return buildPlanRow(p, false); }).join('');
+  if (lateShown.length) html += '<h3 class="plan-section-label late-label">Terlewat (' + late.length + ')</h3>' + lateShown.map(function(p) { return buildPlanRow(p, true); }).join('');
+  el.innerHTML = agendaHead('Planning hari ini &amp; terlewat', pending, 'planning') +
+    (html || '<p class="rail-caption">Tidak ada kegiatan tertunda hari ini.</p>');
 }
 
 function renderTasks() {

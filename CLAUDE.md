@@ -66,6 +66,7 @@ Frontend modules:
 - **Data Management**: `loadData()`, `onDataLoaded()`, `onError()`
 - **Item Operations**: `openNewModal()`, `openDetail()`, `submitForm()`, `confirmDelete()`
 - **Rendering**: `render()`, `updateSidebarCounts()` — filter, sort, and display item cards
+- **Dashboard agenda cards**: `renderDashboardTasks()` (open shift tasks) and `renderDashboardAgenda()` (today's and overdue plans), refreshed by `onTasksLoaded()` / `loadPlans()`; `loadPlans()` runs on every 30s poll
 - **Charts**: `renderCharts()` — inline SVG donut charts for status, priority, category breakdowns
 - **Planning**: `loadPlans()`, `openNewPlanModal()`, `submitPlan()`, `togglePlanDone()`, `confirmDeletePlan()`, `renderCalendar()`, `renderPlanList()`
 - **Shift Tasks**: `loadTasks()`, `renderTasks()`, `buildTaskCard()`, `renderHandoverBanners()` (dashboard banner for staff), `openTaskDetail()`, `openOrderModal()`, `openTemplates()`, `openHandoverModal()`; actions go through `taskCall()`
