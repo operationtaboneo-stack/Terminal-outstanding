@@ -42,6 +42,7 @@ Backend modules:
 - **Auth/Session**: `login()`, `logout()`, `verifyToken()`, `cleanupExpiredSessions()`
 - **User Management**: `registerUser()`, `listUsers()`, `deleteUser()`, `changePassword()`, `adminResetPassword()`, `bootstrapFirstAdmin()`, `setUserRole()`
 - **Category Config**: `getCategories()`, `saveCategories()` — reads/writes to the hidden `Config` sheet
+- **Vessel list**: `getVessels()`, `saveVessels()` (admin and `operation` only) — newline-joined `Vessels` row in the `Config` sheet, returned by `getAllItems()`; the frontend feeds it into `<datalist id="vessel-list">` (vessel inputs stay free text), managed via `openManageVessels()`
 - **Outstanding Items CRUD**: `createItem()`, `getAllItems()`, `updateItem()`, `deleteItem()`
 - **Planning CRUD**: `getPlans()`, `createPlan()`, `updatePlan()`, `completePlan()`, `deletePlan()`
 - **Shift Tasks**: `getTasks()` (also lazily generates today's routine-task instances), `createOrder()`, `updateOrder()`, `cancelTask()`, `acceptTask()`, `releaseTask()`, `completeTask()`, `reopenTask()`, `addTaskNote()`, `saveTemplate()`, `toggleTemplate()`, `createHandover()`, `acceptHandover()`, `cancelHandover()`. Unlike items/plans, these mutate **by ID** inside `withLock_()` (`LockService`), because several people act on the same task at once
@@ -80,7 +81,7 @@ Frontend modules:
 | `Dashboard` | Audit activity log |
 | `Users` | Email + SHA-256 hashed passwords + role |
 | `Sessions` | Active session tokens with expiry |
-| `Config` | App settings — currently stores `Categories` as a comma-joined string (hidden sheet) |
+| `Config` | App settings — stores `Categories` (comma-joined) and `Vessels` (newline-joined) (hidden sheet) |
 | `Planning` | Calendar plan entries |
 | `Tasks` | Shift tasks: port-captain orders and routine-task instances |
 | `TaskTemplates` | Routine (recurring) task definitions |

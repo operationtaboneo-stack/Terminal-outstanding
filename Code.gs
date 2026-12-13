@@ -127,6 +127,45 @@ function saveCategories(adminEmail, adminToken, categories) {
   return { success: true, categories: cleanCats };
 }
 
+// === DAFTAR VESSEL (dikelola admin & operation; satu nama per baris di Config) ===
+
+function getVessels() {
+  const data = initConfigSheet().getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][0] === 'Vessels') {
+      return String(data[i][1] || '').split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+    }
+  }
+  return [];
+}
+
+function saveVessels(userEmail, userToken, vessels) {
+  const userRow = requireSession_(userEmail, userToken);
+  if (!canManageTasks_(userRow)) throw new Error('Hanya admin dan operation yang bisa mengubah daftar vessel');
+  if (!Array.isArray(vessels)) throw new Error('Daftar vessel tidak valid');
+
+  const seen = {};
+  const clean = vessels.map(function(v) { return String(v).replace(/\s+/g, ' ').trim(); }).filter(function(v) {
+    const key = v.toLowerCase();
+    if (!v || seen[key]) return false;
+    seen[key] = true;
+    return true;
+  }).sort(function(a, b) { return a.localeCompare(b); });
+
+  return withLock_(function() {
+    const sheet = initConfigSheet();
+    const data = sheet.getDataRange().getValues();
+    for (let i = 1; i < data.length; i++) {
+      if (data[i][0] === 'Vessels') {
+        sheet.getRange(i + 1, 2).setValue(clean.join('\n'));
+        return { success: true, vessels: clean };
+      }
+    }
+    sheet.appendRow(['Vessels', clean.join('\n')]);
+    return { success: true, vessels: clean };
+  });
+}
+
 // === USERS SHEET MANAGEMENT ===
 
 function initUsersSheet() {
@@ -493,13 +532,15 @@ function getAllItems(userEmail, userToken) {
   const sheet = getSheet();
   const data = sheet.getDataRange().getValues();
   const categories = getCategories();
+  const vessels = getVessels();
   const userRow = getUserRow(userEmail);
   const role = userRow ? userRow.role : 'operation';
 
   if (data.length < 2) return {
     items: [],
     user: { email: userEmail, name: userEmail.split('@')[0], role: role, isAdmin: role === 'admin' },
-    categories: categories
+    categories: categories,
+    vessels: vessels
   };
 
   const headers = data[0];
@@ -518,7 +559,8 @@ function getAllItems(userEmail, userToken) {
   return {
     items: items,
     user: { email: userEmail, name: userEmail.split('@')[0], role: role, isAdmin: role === 'admin' },
-    categories: categories
+    categories: categories,
+    vessels: vessels
   };
 }
 

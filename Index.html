@@ -2482,7 +2482,7 @@
   .task-type.batal {background:var(--bg-raised);color:var(--slate);}
   .task-due {margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text-soft);white-space:nowrap;}
   .task-due.late {color:#fff;background:var(--rust);border-radius:999px;padding:2px 8px;}
-  .agenda-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px;}
+  .agenda-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-bottom:18px;}
   .agenda-head {display:flex;align-items:center;gap:8px;margin-bottom:12px;}
   .agenda-head .rail-heading {margin:0;}
   .agenda-head .plan-count {margin-right:auto;}
@@ -2495,7 +2495,6 @@
   .dash-task-foot {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--text-muted);flex-wrap:wrap;}
   .dash-task-foot .btn {padding:5px 12px;font-size:12px;}
   .agenda-card .plan-row {min-height:0;padding:12px 14px;gap:10px;}
-  @media(max-width:1000px) {.agenda-grid{grid-template-columns:minmax(0,1fr)}}
   .task-title {font-size:14px;font-weight:600;line-height:1.35;color:var(--text);margin:0 0 5px;word-break:break-word;}
   .task-meta {font-size:12px;color:var(--text-soft);line-height:1.5;}
   .task-meta b {color:var(--text);font-weight:600;}
@@ -2728,6 +2727,12 @@
               <line x1="7" y1="7" x2="7.01" y2="7"/>
             </svg>
             <span class="sidebar-item-text">Kelola Kategori</span>
+          </div>
+          <div class="sidebar-item" id="vessel-btn" onclick="openManageVessels()" style="display:none;" title="Kelola Vessel">
+            <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 15l2-6h14l2 6-3 5H6z"/><path d="M12 9V3M8 6h8"/>
+            </svg>
+            <span class="sidebar-item-text">Kelola Vessel</span>
           </div>
           <div class="sidebar-item" onclick="openChangePassword()" title="Ganti Password">
             <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2994,12 +2999,14 @@
 
 <div id="modal-container"></div>
 <div id="toast" class="toast"></div>
+<datalist id="vessel-list"></datalist>
 <div id="chart-tooltip" class="chart-tooltip"></div>
 
 <script>
 let CURRENT_USER = '', USER_NAME = '', USER_TOKEN = '', IS_ADMIN = false, USER_ROLE = 'operation';
 let tempCategories = [];
 
+let VESSELS = [];
 let CATEGORIES = ['Plan MTC', 'Plan Docking', 'Update Perbaikan', 'Insiden', 'Isu Operasional', 'Plan Bunker', 'Lainnya'];
 const STATUSES   = ['Open', 'In Progress', 'Pending Review', 'Closed'];
 const PRIORITIES = ['Low', 'Normal', 'High', 'Urgent'];
@@ -3097,6 +3104,7 @@ function applySession(sess) {
   document.getElementById('user-avatar').textContent = USER_NAME.charAt(0).toUpperCase();
   document.getElementById('admin-btn').style.display     = IS_ADMIN ? 'flex' : 'none';
   document.getElementById('admin-cat-btn').style.display = IS_ADMIN ? 'flex' : 'none';
+  updateVesselMenu();
 
   document.getElementById('login-container').style.display = 'none';
   document.getElementById('app-container').style.display   = 'block';
@@ -3477,6 +3485,97 @@ function submitSaveCategories() {
     .saveCategories(CURRENT_USER, USER_TOKEN, tempCategories);
 }
 
+/* ---- Daftar Vessel ---- */
+var tempVessels = [];
+
+function updateVesselMenu() {
+  document.getElementById('vessel-btn').style.display = (IS_ADMIN || USER_ROLE === 'operation') ? 'flex' : 'none';
+}
+
+function updateVesselList() {
+  document.getElementById('vessel-list').innerHTML = VESSELS.map(function(v) {
+    return '<option value="' + escapeHtml(v) + '"></option>';
+  }).join('');
+}
+
+function openManageVessels() {
+  tempVessels = VESSELS.slice();
+  document.getElementById('modal-container').innerHTML =
+    '<div class="modal-bg" onclick="if(event.target===this) closeModal()">' +
+    '<div class="modal" style="max-width:480px;">' +
+      '<div class="modal-header">' +
+        '<div><div class="modal-eyebrow">Data master</div><div class="modal-title">Kelola Vessel</div></div>' +
+        '<button class="close-btn" onclick="closeModal()">×</button>' +
+      '</div>' +
+      '<div class="modal-body">' +
+        '<div class="field">' +
+          '<label class="field-label" for="new-vessel-input">Tambah vessel / barge</label>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<input type="text" id="new-vessel-input" class="field-input" placeholder="Nama kapal..." onkeydown="if(event.key===\'Enter\')addTempVessel()">' +
+            '<button class="btn btn-primary" onclick="addTempVessel()" style="white-space:nowrap;">+ Tambah</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="field"><label class="field-label">Daftar (<span id="vessel-count"></span>)</label><div id="vessel-rows" class="user-list"></div></div>' +
+        '<button class="btn btn-ghost" onclick="importVesselsFromData()">Ambil dari data yang ada</button>' +
+      '</div>' +
+      '<div class="modal-footer">' +
+        '<button class="btn btn-ghost" onclick="closeModal()">Batal</button>' +
+        '<button class="btn btn-primary" onclick="submitSaveVessels()">Simpan</button>' +
+      '</div>' +
+    '</div></div>';
+  renderTempVesselList();
+}
+
+function hasTempVessel(name) {
+  return tempVessels.some(function(v) { return v.toLowerCase() === name.toLowerCase(); });
+}
+
+function renderTempVesselList() {
+  tempVessels.sort(function(a, b) { return a.localeCompare(b); });
+  document.getElementById('vessel-count').textContent = tempVessels.length;
+  document.getElementById('vessel-rows').innerHTML = tempVessels.length ? tempVessels.map(function(v, i) {
+    return '<div class="user-row"><div class="user-row-info"><div style="font-weight:500;font-size:13px;">' + escapeHtml(v) + '</div></div>' +
+      '<div class="user-row-actions"><button class="btn-tiny danger" onclick="removeTempVessel(' + i + ')">Hapus</button></div></div>';
+  }).join('') : '<div style="color:var(--text-muted);font-size:13px;padding:8px 0;">Belum ada vessel</div>';
+}
+
+function addTempVessel() {
+  var input = document.getElementById('new-vessel-input');
+  var val = input.value.replace(/\s+/g, ' ').trim();
+  if (!val) { showToast('Nama vessel tidak boleh kosong', 'error'); return; }
+  if (hasTempVessel(val)) { showToast('Vessel sudah ada', 'error'); return; }
+  tempVessels.push(val);
+  input.value = '';
+  renderTempVesselList();
+}
+
+function removeTempVessel(index) {
+  tempVessels.splice(index, 1);
+  renderTempVesselList();
+}
+
+function importVesselsFromData() {
+  var added = 0;
+  allItems.concat(allPlans, allTasks).forEach(function(row) {
+    var val = String(row.Vessel || '').replace(/\s+/g, ' ').trim();
+    if (val && !hasTempVessel(val)) { tempVessels.push(val); added++; }
+  });
+  renderTempVesselList();
+  showToast(added ? added + ' nama ditambahkan. Periksa lalu Simpan.' : 'Tidak ada nama baru', added ? 'success' : '');
+}
+
+function submitSaveVessels() {
+  google.script.run
+    .withSuccessHandler(function(result) {
+      VESSELS = result.vessels;
+      updateVesselList();
+      showToast('Daftar vessel disimpan', 'success');
+      closeModal();
+    })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .saveVessels(CURRENT_USER, USER_TOKEN, tempVessels);
+}
+
 /* ---- Filters ---- */
 function setStatusFilter(val) {
   currentPage = 1;
@@ -3591,6 +3690,7 @@ function onDataLoaded(data) {
     IS_ADMIN  = data.user.isAdmin || false;
     document.getElementById('admin-btn').style.display     = IS_ADMIN ? 'flex' : 'none';
     document.getElementById('admin-cat-btn').style.display = IS_ADMIN ? 'flex' : 'none';
+    updateVesselMenu();
     document.getElementById('user-role').textContent = roleLabel(USER_ROLE) + ' · Logout';
     document.getElementById('header-role').textContent = IS_ADMIN ? 'Administrator' : roleLabel(USER_ROLE);
     try {
@@ -3602,6 +3702,11 @@ function onDataLoaded(data) {
         localStorage.setItem('fleet_session', JSON.stringify(s));
       }
     } catch (e) {}
+  }
+
+  if (data.vessels) {
+    VESSELS = data.vessels;
+    updateVesselList();
   }
 
   if (data.categories && data.categories.length > 0) {
@@ -4146,7 +4251,7 @@ function showPlanModal(plan) {
             '<input type="date" id="pl-date" class="field-input" value="' + dateVal + '">' +
           '</div>' +
           '<div class="field"><label class="field-label">Vessel / Barge</label>' +
-            '<input type="text" id="pl-vessel" class="field-input" value="' + escapeHtml(plan.Vessel || '') + '" placeholder="Nama kapal">' +
+            '<input type="text" id="pl-vessel" list="vessel-list" class="field-input" value="' + escapeHtml(plan.Vessel || '') + '" placeholder="Nama kapal">' +
           '</div>' +
         '</div>' +
         '<div class="field"><label class="field-label">PIC</label>' +
@@ -4310,7 +4415,7 @@ function showModal(item) {
           '<input type="text" id="f-title" class="field-input" value="' + escapeHtml(item.Title) + '" placeholder="Contoh: Ganti oli main engine TB Cendrawasih">' +
         '</div>' +
         '<div class="form-row">' +
-          '<div class="field"><label class="field-label">Vessel / Barge</label><input type="text" id="f-vessel" class="field-input" value="' + escapeHtml(item.Vessel || '') + '" placeholder="Nama kapal"></div>' +
+          '<div class="field"><label class="field-label">Vessel / Barge</label><input type="text" id="f-vessel" list="vessel-list" class="field-input" value="' + escapeHtml(item.Vessel || '') + '" placeholder="Nama kapal"></div>' +
           '<div class="field"><label class="field-label">PIC</label><input type="text" id="f-pic" class="field-input" value="' + escapeHtml(item.PIC || '') + '" placeholder="Penanggung jawab"></div>' +
         '</div>' +
         '<div class="form-row">' +
@@ -4830,7 +4935,7 @@ function openOrderModal(id) {
   var body =
     '<div class="field"><label class="field-label" for="or-title">Order / pekerjaan *</label><input id="or-title" class="field-input" value="' + escapeHtml(t.Title) + '" placeholder="Contoh: Data loading rate semua fleet 4 bulan terakhir"></div>' +
     '<div class="form-row">' +
-      '<div class="field"><label class="field-label" for="or-vessel">Vessel / Barge</label><input id="or-vessel" class="field-input" value="' + escapeHtml(t.Vessel) + '" placeholder="Opsional"></div>' +
+      '<div class="field"><label class="field-label" for="or-vessel">Vessel / Barge</label><input id="or-vessel" list="vessel-list" class="field-input" value="' + escapeHtml(t.Vessel) + '" placeholder="Opsional"></div>' +
       '<div class="field"><label class="field-label" for="or-due">Batas waktu</label><input id="or-due" type="datetime-local" class="field-input" value="' + toLocalInput(t.DueAt) + '"></div>' +
     '</div>' +
     '<div class="field"><label class="field-label" for="or-desc">Detail</label><textarea id="or-desc" class="field-textarea" rows="4" placeholder="Rincian, format hasil, kirim ke siapa...">' + escapeHtml(t.Description) + '</textarea></div>' +
