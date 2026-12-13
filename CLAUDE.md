@@ -44,7 +44,8 @@ Backend modules:
 - **Category Config**: `getCategories()`, `saveCategories()` — reads/writes to the hidden `Config` sheet
 - **Outstanding Items CRUD**: `createItem()`, `getAllItems()`, `updateItem()`, `deleteItem()`
 - **Planning CRUD**: `getPlans()`, `createPlan()`, `updatePlan()`, `completePlan()`, `deletePlan()`
-- **Sheets Infrastructure**: `getSheet()`, `initSheetHeaders()`, `getLogSheet()`, `initUsersSheet()`, `initConfigSheet()`, `initPlanningSheet()`
+- **Shift Tasks**: `getTasks()` (also lazily generates today's routine-task instances), `createOrder()`, `updateOrder()`, `cancelTask()`, `acceptTask()`, `releaseTask()`, `completeTask()`, `reopenTask()`, `addTaskNote()`, `saveTemplate()`, `toggleTemplate()`, `createHandover()`, `acceptHandover()`, `cancelHandover()`. Unlike items/plans, these mutate **by ID** inside `withLock_()` (`LockService`), because several people act on the same task at once
+- **Sheets Infrastructure**: `getSheet()`, `initSheetHeaders()`, `getLogSheet()`, `initUsersSheet()`, `initConfigSheet()`, `initPlanningSheet()`, `initTasksSheet()`, `initTemplatesSheet()`, `initHandoversSheet()`
 - **Web Entry**: `doGet()` — returns the HTML template as the web app response
 
 Every backend call that touches data first calls `verifyToken()` to validate the session.
@@ -58,6 +59,7 @@ Single-file HTML/CSS/JS. Vanilla JavaScript only — no frameworks. Uses `google
 The app has two main views, toggled by `showView()`:
 - **Outstanding** — item list with stats cards and donut charts
 - **Planning** — monthly calendar with plan rows below
+- **Tasks** (Tugas Shift) — 3-column board (Menunggu diambil · Dikerjakan · Selesai 24 jam), handover banner, handover history
 
 Frontend modules:
 - **Auth UI**: `doLogin()`, `doBootstrap()`, `doLogout()`, `checkExistingSession()`, `applySession()`
@@ -66,9 +68,10 @@ Frontend modules:
 - **Rendering**: `render()`, `updateSidebarCounts()` — filter, sort, and display item cards
 - **Charts**: `renderCharts()` — inline SVG donut charts for status, priority, category breakdowns
 - **Planning**: `loadPlans()`, `openNewPlanModal()`, `submitPlan()`, `togglePlanDone()`, `confirmDeletePlan()`, `renderCalendar()`, `renderPlanList()`
+- **Shift Tasks**: `loadTasks()`, `renderTasks()`, `buildTaskCard()`, `renderHandoverBanners()` (dashboard banner for staff), `openTaskDetail()`, `openOrderModal()`, `openTemplates()`, `openHandoverModal()`; actions go through `taskCall()`
 - **Admin UI**: `openUserManagement()`, `openAddUser()`, `openResetPassword()`, `confirmDeleteUser()`, `openManageCategories()`, `openChangePassword()` (available to all users, not admin-only)
 
-### Storage — Google Sheets (6 sheets)
+### Storage — Google Sheets (9 sheets)
 
 | Sheet | Purpose |
 |---|---|
@@ -78,12 +81,21 @@ Frontend modules:
 | `Sessions` | Active session tokens with expiry |
 | `Config` | App settings — currently stores `Categories` as a comma-joined string (hidden sheet) |
 | `Planning` | Calendar plan entries |
+| `Tasks` | Shift tasks: port-captain orders and routine-task instances |
+| `TaskTemplates` | Routine (recurring) task definitions |
+| `Handovers` | Shift handover records |
 
 **DashboardTerminal columns**: ID, Timestamp, CreatedBy, Title, Vessel, Category, Status, Priority, PIC, Deadline, Description, UpdateLog, LastUpdatedBy, LastUpdatedAt, ClosedAt
 
 **Users columns**: Email, PasswordHash, CreatedAt, LastLogin, Role (`admin` | `operation`)
 
 **Planning columns**: ID, Timestamp, CreatedBy, Title, Description, Date, Vessel, PIC, Status (`Planned`|`Done`), CompletedAt, CompletedBy
+
+**Tasks columns**: ID, Type (`Order`|`Rutin`), TemplateID, OccurrenceKey (`yyyy-MM-dd` daily / `yyyy-MM` monthly), Title, Description, Vessel, CreatedBy, CreatedAt, DueAt, Status (`Baru`|`Dikerjakan`|`Serah Terima`|`Selesai`|`Batal`), Assignee, AcceptedAt, CompletedBy, CompletedAt, Log
+
+**TaskTemplates columns**: ID, Title, Description, Frequency (`Harian`|`Bulanan`), DayOfMonth, DueTime (`HH:mm`, text-formatted), Active, CreatedBy, CreatedAt
+
+**Handovers columns**: ID, FromUser, CreatedAt, Note, TaskIDs (comma-joined), Status (`Menunggu`|`Diterima`|`Batal`), ToUser, ReceivedAt
 
 **Sessions**: Token (40 random chars + timestamp), Email, ExpiresAt (7 days from login)
 
@@ -111,7 +123,7 @@ All calls are async. `onSuccess` receives the return value; `onFailure` receives
 
 ## Key Business Logic
 
-- **Roles**: Stored in column 5 of the `Users` sheet (`admin` | `operation`). `isAdmin()` reads this column — `ADMIN_EMAILS` is only used during `bootstrapFirstAdmin()` to gate who can be the first admin.
+- **Roles**: Stored in column 5 of the `Users` sheet (`admin` | `operation` | `staff`, see `VALID_ROLES`). `operation` = port captain, `staff` = shift staff; both have the same Outstanding/Planning access. Only `admin`/`operation` can create orders and manage routine tasks (`canManageTasks_`). `isAdmin()` reads this column — `ADMIN_EMAILS` is only used during `bootstrapFirstAdmin()` to gate who can be the first admin.
 - **Valid Status values**: `Open`, `In Progress`, `Pending Review`, `Closed`
 - **Valid Priority values**: `Urgent`, `High`, `Normal`, `Low`
 - **Overdue**: Item is overdue when `Deadline < now` AND `Status !== 'Closed'` — computed client-side in `render()`
@@ -123,6 +135,8 @@ All calls are async. `onSuccess` receives the return value; `onFailure` receives
 - **Default categories**: `['Plan MTC', 'Plan Docking', 'Update Perbaikan', 'Insiden', 'Isu Operasional', 'Plan Bunker', 'Lainnya']` — admins can edit via `saveCategories()`
 - **Plan delete permission**: Admin or the plan's `CreatedBy` email can delete
 - **Sidebar collapse**: The sidebar collapses to a 64px icon-only rail; state is persisted in `localStorage`.
+- **Shift task flow**: an order goes to all staff as `Baru` → whoever is on shift takes it (`acceptTask`, rejected if someone already did) → `Dikerjakan` → `Selesai`. `createHandover` moves the sender's `Dikerjakan` tasks to `Serah Terima`; another user's `acceptHandover` makes them `Dikerjakan` under the receiver. Only the order's creator or an admin can edit/cancel it.
+- **Routine tasks**: one instance per template per day (or per month on `DayOfMonth`, clamped to the month's last day), due at `DueTime` in the script timezone (`Asia/Singapore`, = WITA). A period whose due time is before the template's creation is skipped. Done/cancelled tasks drop off the board after 24h.
 
 ## Changing Admin Emails or Sheet ID
 

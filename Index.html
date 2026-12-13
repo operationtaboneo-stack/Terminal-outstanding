@@ -2439,6 +2439,91 @@
   @media(max-width:480px) {.login-left{padding:24px;border-radius:22px}.login-right{border-radius:22px}.login-hero-title{font-size:30px}.login-features{display:none}.login-form-title{font-size:27px}}
   @media(prefers-reduced-motion:reduce) {.login-screen *{animation:none!important;transition:none!important}}
 
+
+  /* ---------- Tugas Shift ---------- */
+  .sidebar-item .sidebar-item-count.count-alert {background:var(--rust);color:#fff;}
+  .staff-pill {background:var(--blue-tint);color:var(--blue);font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:3px;}
+  .role-select {font-family:var(--font-body);font-size:12px;padding:5px 26px 5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg-card);color:var(--text);cursor:pointer;}
+  #tasks-view .page-header {margin-bottom:18px;}
+  #tasks-view .page-actions .btn {min-height:44px;}
+  .handover-banner {display:flex;align-items:flex-start;gap:14px;padding:16px 18px;margin-bottom:12px;border-radius:18px;background:#fff7e6;border:1px solid #f3d9a4;color:#5c4210;}
+  .handover-banner.mine {background:var(--bg-card);border-color:var(--line);color:var(--text-soft);}
+  .handover-banner-icon {flex-shrink:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fbe3b4;color:#8a5a00;font-size:18px;}
+  .handover-banner.mine .handover-banner-icon {background:var(--bg-raised);color:var(--text-soft);}
+  .handover-banner-body {flex:1;min-width:0;font-size:13px;line-height:1.55;}
+  .handover-banner-body strong {display:block;font-size:14.5px;color:var(--text);margin-bottom:2px;}
+  .handover-banner-note {margin-top:6px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.7);white-space:pre-wrap;color:var(--text);}
+  .handover-banner-tasks {margin:6px 0 0;padding-left:18px;}
+  .handover-banner .btn {flex-shrink:0;align-self:center;}
+  .task-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+  .task-toolbar .filter-bar {margin:0;}
+  .task-summary {font-size:12.5px;color:var(--text-soft);}
+  .task-summary b {color:var(--text);}
+  .task-summary .late {color:var(--rust);}
+  .task-board {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;}
+  .task-col {background:var(--bg-card);border-radius:22px;padding:14px;box-shadow:var(--shadow-card);min-width:0;}
+  .task-col-head {display:flex;align-items:center;gap:8px;padding:2px 4px 12px;font-size:14px;font-weight:700;color:var(--text);}
+  .task-col-head i {width:9px;height:9px;border-radius:50%;}
+  .task-col-head span {margin-left:auto;font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--text-soft);background:var(--bg-raised);border-radius:999px;padding:2px 9px;}
+  .task-col-list {display:flex;flex-direction:column;gap:10px;}
+  .task-empty {padding:22px 10px;text-align:center;font-size:12.5px;color:var(--text-muted);border:1px dashed var(--line);border-radius:14px;}
+  .task-card {position:relative;padding:13px 14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg-card);cursor:pointer;transition:border-color .15s,box-shadow .15s;overflow:hidden;}
+  .task-card::before {content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g300);}
+  .task-card.type-order::before {background:var(--blue);}
+  .task-card.late::before {background:var(--rust);}
+  .task-card:hover {border-color:rgba(47,154,102,.45);box-shadow:0 10px 24px -16px rgba(16,40,28,.35);}
+  .task-card.late {border-color:rgba(229,72,77,.35);background:#fffafa;}
+  .task-card.done {background:repeating-linear-gradient(135deg,rgba(159,179,167,.14) 0 2px,transparent 2px 9px),rgba(255,255,255,.5);border-style:dashed;}
+  .task-card.done .task-title {color:var(--text-soft);text-decoration:line-through;text-decoration-color:rgba(93,107,99,.45);}
+  .task-card-top {display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap;}
+  .task-type {font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;}
+  .task-type.order {background:var(--blue-tint);color:var(--blue);}
+  .task-type.rutin {background:var(--g100);color:var(--g700);}
+  .task-type.batal {background:var(--bg-raised);color:var(--slate);}
+  .task-due {margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text-soft);white-space:nowrap;}
+  .task-due.late {color:#fff;background:var(--rust);border-radius:999px;padding:2px 8px;}
+  .task-title {font-size:14px;font-weight:600;line-height:1.35;color:var(--text);margin:0 0 5px;word-break:break-word;}
+  .task-meta {font-size:12px;color:var(--text-soft);line-height:1.5;}
+  .task-meta b {color:var(--text);font-weight:600;}
+  .task-holder {display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px;color:var(--text-soft);}
+  .task-avatar {width:22px;height:22px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:var(--g100);color:var(--g900);font-size:11px;font-weight:700;}
+  .task-holder.handover {color:#8a5a00;}
+  .task-holder.handover .task-avatar {background:#fbe3b4;color:#8a5a00;}
+  .task-actions {display:flex;gap:6px;margin-top:11px;flex-wrap:wrap;}
+  .task-actions .btn {padding:7px 14px;font-size:12.5px;min-height:0;}
+  .btn-done {background:var(--g700);border-color:var(--g700);color:#fff;}
+  .btn-done:hover {background:var(--g900);border-color:var(--g900);color:#fff;}
+  .task-history {margin-top:16px;padding:18px 20px;border-radius:22px;background:var(--bg-card);box-shadow:var(--shadow-card);}
+  .handover-row {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:11px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-soft);}
+  .handover-row:first-of-type {border-top:0;}
+  .handover-row b {color:var(--text);}
+  .handover-row time {font-family:var(--font-mono);font-size:11px;color:var(--text-muted);white-space:nowrap;}
+  .handover-row p {grid-column:2/-1;margin:0;white-space:pre-wrap;color:var(--text-soft);}
+  .handover-status {font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;}
+  .handover-status.Menunggu {background:#fbe3b4;color:#8a5a00;}
+  .handover-status.Diterima {background:var(--g100);color:var(--g700);}
+  .handover-status.Batal {background:var(--bg-raised);color:var(--slate);}
+  .task-detail-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-bottom:16px;font-size:13px;}
+  .task-detail-grid small {display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--text-muted);margin-bottom:2px;}
+  .task-detail-desc {white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:var(--text);background:var(--bg-raised);border-radius:14px;padding:12px 14px;margin-bottom:14px;}
+  .task-log {white-space:pre-wrap;font-family:var(--font-mono);font-size:11.5px;line-height:1.7;color:var(--text-soft);background:var(--bg-raised);border-radius:14px;padding:12px 14px;max-height:220px;overflow:auto;margin-bottom:12px;}
+  .modal-footer:has(.task-footer-left) {flex-wrap:wrap;gap:10px;}
+  .modal-footer .task-footer-left {display:flex;gap:6px;flex-wrap:nowrap;}
+  .modal-footer .task-footer-left:last-child {margin-left:auto;}
+  .tpl-row {display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);}
+  .tpl-row:first-child {border-top:0;}
+  .tpl-row.off {opacity:.55;}
+  .tpl-info {flex:1;min-width:0;}
+  .tpl-info b {display:block;font-size:13.5px;}
+  .tpl-info span {font-size:12px;color:var(--text-soft);}
+  .tpl-form {margin-top:16px;padding:16px;border-radius:16px;background:var(--bg-raised);}
+  .tpl-form .field-input,.tpl-form .field-select,.tpl-form .field-textarea {background:var(--bg-card);}
+  .handover-list {margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .handover-list li {padding:9px 12px;border-radius:12px;background:var(--bg-raised);font-size:13px;}
+  .handover-list li small {display:block;color:var(--text-muted);font-size:11.5px;}
+  .handover-list.warn li {background:var(--rust-tint);}
+  @media(max-width:1000px) {.task-board{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:768px) {#tasks-view .page-actions{width:100%}#tasks-view .page-actions .btn{flex:1;justify-content:center;padding:10px}.handover-banner{flex-wrap:wrap}.handover-banner .btn{width:100%;justify-content:center}.task-detail-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2592,6 +2677,13 @@
             <span class="sidebar-item-text">Planning</span>
             <span class="sidebar-item-count" id="count-planning">0</span>
           </div>
+          <div class="sidebar-item" data-view="tasks" onclick="showView('tasks')" title="Tugas Shift">
+            <svg class="sidebar-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>
+            </svg>
+            <span class="sidebar-item-text">Tugas Shift</span>
+            <span class="sidebar-item-count" id="count-tasks">0</span>
+          </div>
         </div>
         <div class="sidebar-section">
           <div class="sidebar-label">Outstanding</div>
@@ -2673,6 +2765,7 @@
           <div class="header-profile"><div class="header-avatar" id="header-avatar">F</div><div><span id="header-name">Captain</span><small id="header-role">Operation</small></div></div>
         </div>
       </div>
+      <div id="dash-handover-banner"></div>
       <div class="dashboard-grid">
       <section class="dashboard-primary" aria-label="Ringkasan dan daftar outstanding">
       <!-- Stats -->
@@ -2843,6 +2936,37 @@
         </div>
       </div><!-- #planning-view -->
 
+      <div id="tasks-view" style="display:none;">
+        <div class="page-header">
+          <div class="page-header-left"><div>
+            <div class="page-eyebrow">Koordinasi Jaga</div>
+            <h1 class="page-title">Tugas <em>shift</em></h1>
+            <p class="page-subtitle">Order port captain dan pekerjaan rutin staf, diteruskan antar jaga sampai selesai.</p>
+          </div></div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" id="btn-templates" onclick="openTemplates()" style="display:none">⟳ &nbsp; Tugas Rutin</button>
+            <button class="btn btn-ghost" onclick="openHandoverModal()">⇄ &nbsp; Serah Terima Jaga</button>
+            <button class="btn btn-primary" id="btn-new-order" onclick="openOrderModal()" style="display:none">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Order Baru</span>
+            </button>
+          </div>
+        </div>
+        <div id="handover-banner"></div>
+        <div class="task-toolbar">
+          <div class="filter-bar" role="group" aria-label="Filter tugas">
+            <button class="chip active" data-task-filter="all" onclick="setTaskFilter('all')">Semua</button>
+            <button class="chip" data-task-filter="order" onclick="setTaskFilter('order')">Order</button>
+            <button class="chip" data-task-filter="rutin" onclick="setTaskFilter('rutin')">Rutin</button>
+            <button class="chip" data-task-filter="mine" onclick="setTaskFilter('mine')">Milik saya</button>
+            <button class="chip chip-overdue" data-task-filter="late" onclick="setTaskFilter('late')">Lewat batas</button>
+          </div>
+          <div class="task-summary" id="task-summary"></div>
+        </div>
+        <div class="task-board" id="task-board"><div class="task-empty">Memuat tugas...</div></div>
+        <section class="task-history" id="handover-history" aria-label="Riwayat serah terima"></section>
+      </div><!-- #tasks-view -->
+
     </main>
 
   </div><!-- .app-layout -->
@@ -2949,7 +3073,7 @@ function applySession(sess) {
 
   updateDashboardIdentity();
   document.getElementById('user-name').textContent  = USER_NAME;
-  document.getElementById('user-role').textContent  = (IS_ADMIN ? 'Admin' : 'Operation') + ' · Logout';
+  document.getElementById('user-role').textContent  = roleLabel(USER_ROLE) + ' · Logout';
   document.getElementById('user-avatar').textContent = USER_NAME.charAt(0).toUpperCase();
   document.getElementById('admin-btn').style.display     = IS_ADMIN ? 'flex' : 'none';
   document.getElementById('admin-cat-btn').style.display = IS_ADMIN ? 'flex' : 'none';
@@ -2972,8 +3096,10 @@ function applySession(sess) {
   renderSidebarCategories();
   loadData();
   loadPlans();
+  loadTasks();
   setInterval(function() {
     loadData();
+    loadTasks();
     if (currentView === 'planning') loadPlans();
   }, 30000);
 }
@@ -3094,7 +3220,7 @@ function setFilter(filter) {
   var btn = document.querySelector('[data-filter="' + filter + '"]');
   if (btn) btn.classList.add('active');
   activeFilter = filter;
-  if (window.innerWidth <= 768) toggleSidebar();
+  if (window.innerWidth <= 768 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
   render();
 }
 
@@ -3171,12 +3297,12 @@ function renderUserList(users) {
     return;
   }
   container.innerHTML = '<div class="user-list">' + users.map(function(u) {
-    var rolePill = u.isAdmin
-      ? '<span class="admin-pill">Admin</span>'
-      : '<span class="operation-pill">Operation</span>';
-    var safeEmail       = escapeHtml(u.email);
-    var roleToggleLabel = u.isAdmin ? 'Jadikan Operation' : 'Jadikan Admin';
-    var isSelf          = u.email === CURRENT_USER;
+    var role      = u.role || (u.isAdmin ? 'admin' : 'operation');
+    var rolePill  = '<span class="' + role + '-pill">' + roleLabel(role) + '</span>';
+    var safeEmail = escapeHtml(u.email);
+    var isSelf    = u.email === CURRENT_USER;
+    var roleSelect = '<select class="role-select" aria-label="Role ' + safeEmail + '" onchange="changeUserRole(\'' + safeEmail + '\', this.value)">' +
+      ['operation', 'staff', 'admin'].map(function(r) { return '<option value="' + r + '"' + (r === role ? ' selected' : '') + '>' + roleLabel(r) + '</option>'; }).join('') + '</select>';
     return '<div class="user-row">' +
       '<div class="user-row-info">' +
         '<div class="user-row-email">' + safeEmail + ' ' + rolePill + '</div>' +
@@ -3184,7 +3310,7 @@ function renderUserList(users) {
       '</div>' +
       '<div class="user-row-actions">' +
         '<button class="btn-tiny" onclick="openResetPassword(\'' + safeEmail + '\')">Reset PW</button>' +
-        (!isSelf ? '<button class="btn-tiny" onclick="changeUserRole(\'' + safeEmail + '\', \'' + u.role + '\')">' + roleToggleLabel + '</button>' : '') +
+        (!isSelf ? roleSelect : '') +
         (!isSelf ? '<button class="btn-tiny danger" onclick="confirmDeleteUser(\'' + safeEmail + '\')">Hapus</button>' : '') +
       '</div>' +
     '</div>';
@@ -3205,7 +3331,8 @@ function openAddUser() {
         '<div class="field">' +
           '<label class="field-label">Role</label>' +
           '<select id="au-role" class="field-select">' +
-            '<option value="operation">Operation — input &amp; update outstanding</option>' +
+            '<option value="operation">Operation (port captain) — input outstanding, beri order</option>' +
+            '<option value="staff">Staff — input outstanding, kerjakan tugas shift</option>' +
             '<option value="admin">Admin — kelola user &amp; kategori</option>' +
           '</select>' +
         '</div>' +
@@ -3231,10 +3358,8 @@ function submitAddUser() {
     .registerUser(CURRENT_USER, USER_TOKEN, email, pw, role);
 }
 
-function changeUserRole(targetEmail, currentRole) {
-  var newRole   = currentRole === 'admin' ? 'operation' : 'admin';
-  var roleName  = newRole === 'admin' ? 'Admin' : 'Operation';
-  if (!confirm('Ubah role ' + targetEmail + ' menjadi ' + roleName + '?')) return;
+function changeUserRole(targetEmail, newRole) {
+  if (!confirm('Ubah role ' + targetEmail + ' menjadi ' + roleLabel(newRole) + '?')) { openUserManagement(); return; }
   google.script.run
     .withSuccessHandler(function() { showToast('Role berhasil diubah', 'success'); openUserManagement(); })
     .withFailureHandler(function(err) { showToast(err.message, 'error'); })
@@ -3446,7 +3571,8 @@ function onDataLoaded(data) {
     IS_ADMIN  = data.user.isAdmin || false;
     document.getElementById('admin-btn').style.display     = IS_ADMIN ? 'flex' : 'none';
     document.getElementById('admin-cat-btn').style.display = IS_ADMIN ? 'flex' : 'none';
-    document.getElementById('user-role').textContent = (IS_ADMIN ? 'Admin' : 'Operation') + ' · Logout';
+    document.getElementById('user-role').textContent = roleLabel(USER_ROLE) + ' · Logout';
+    document.getElementById('header-role').textContent = IS_ADMIN ? 'Administrator' : roleLabel(USER_ROLE);
     try {
       var saved = localStorage.getItem('fleet_session');
       if (saved) {
@@ -3738,26 +3864,22 @@ function todayIso() {
 
 function showView(view) {
   currentView = view;
-  var outstandingView = document.getElementById('outstanding-view');
-  var planningView    = document.getElementById('planning-view');
+  ['outstanding', 'planning', 'tasks'].forEach(function(v) {
+    var el = document.getElementById(v + '-view');
+    if (el) el.style.display = v === view ? 'block' : 'none';
+  });
 
   document.querySelectorAll('[data-view]').forEach(function(el) {
     el.classList.toggle('active', el.getAttribute('data-view') === view);
   });
+  document.querySelectorAll('[data-filter]').forEach(function(b) {
+    b.classList.toggle('active', view === 'outstanding' && b.getAttribute('data-filter') === activeFilter);
+  });
 
-  if (view === 'planning') {
-    if (outstandingView) outstandingView.style.display = 'none';
-    if (planningView)    planningView.style.display    = 'block';
-    if (window.innerWidth <= 768) toggleSidebar();
-    loadPlans();
-  } else {
-    if (outstandingView) outstandingView.style.display = 'block';
-    if (planningView)    planningView.style.display    = 'none';
-    document.querySelectorAll('[data-filter]').forEach(function(b) {
-      b.classList.toggle('active', b.getAttribute('data-filter') === activeFilter);
-    });
-    if (window.innerWidth <= 768) toggleSidebar();
-  }
+  if (view === 'planning') loadPlans();
+  if (view === 'tasks') { renderTasks(); loadTasks(); }
+  if (window.innerWidth <= 768 && document.getElementById('sidebar').classList.contains('open')) toggleSidebar();
+  window.scrollTo(0, 0);
 }
 
 function loadPlans() {
@@ -4320,7 +4442,7 @@ function updateDashboardIdentity() {
   document.getElementById('dashboard-greeting').textContent = 'Hello, ' + name + ' 👋';
   document.getElementById('header-name').textContent = name;
   document.getElementById('header-avatar').textContent = name.charAt(0).toUpperCase();
-  document.getElementById('header-role').textContent = IS_ADMIN ? 'Administrator' : 'Operation';
+  document.getElementById('header-role').textContent = IS_ADMIN ? 'Administrator' : roleLabel(USER_ROLE);
   document.getElementById('dashboard-date').textContent = '◷  ' + new Date().toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric'});
 }
 function focusOutstanding() {
@@ -4374,6 +4496,384 @@ function exportOutstanding() {
   var url=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8;'}));
   var a=document.createElement('a');a.href=url;a.download='fleet-outstanding-'+todayIso()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
   showToast('Report berhasil diekspor');
+}
+
+/* ---- Tugas Shift ---- */
+var allTasks = [], taskTemplates = [], taskHandovers = [], TASK_CAN_MANAGE = false, taskFilter = 'all', tasksLoaded = false;
+
+function roleLabel(role) { return role === 'admin' ? 'Admin' : role === 'staff' ? 'Staff' : 'Operation'; }
+function shortName(email) { return String(email || '').split('@')[0]; }
+function isTaskOpen(t) { return t.Status !== 'Selesai' && t.Status !== 'Batal'; }
+function isTaskLate(t) { return isTaskOpen(t) && t.DueAt && new Date(t.DueAt) < new Date(); }
+function taskById(id) { return allTasks.find(function(t) { return t.ID === id; }); }
+function pendingHandovers() { return taskHandovers.filter(function(h) { return h.Status === 'Menunggu'; }); }
+
+function fmtDue(iso) {
+  var d = new Date(iso), now = new Date();
+  var time = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  if (d.toDateString() === now.toDateString()) return 'Hari ini ' + time;
+  var tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
+  if (d.toDateString() === tomorrow.toDateString()) return 'Besok ' + time;
+  return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' + time;
+}
+
+function taskCall(fnName, args, okMsg) {
+  var runner = google.script.run
+    .withSuccessHandler(function() { if (okMsg) showToast(okMsg, 'success'); closeModal(); loadTasks(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); loadTasks(); });
+  runner[fnName].apply(runner, [CURRENT_USER, USER_TOKEN].concat(args));
+}
+
+function loadTasks() {
+  google.script.run
+    .withSuccessHandler(onTasksLoaded)
+    .withFailureHandler(function(err) {
+      if (!tasksLoaded && currentView === 'tasks') document.getElementById('task-board').innerHTML = '<div class="task-empty">Gagal memuat tugas: ' + escapeHtml(err.message) + '</div>';
+    })
+    .getTasks(CURRENT_USER, USER_TOKEN);
+}
+
+function onTasksLoaded(data) {
+  tasksLoaded = true;
+  allTasks = data.tasks || [];
+  taskTemplates = data.templates || [];
+  taskHandovers = data.handovers || [];
+  TASK_CAN_MANAGE = !!data.canManage;
+  document.getElementById('btn-new-order').style.display = TASK_CAN_MANAGE ? '' : 'none';
+  document.getElementById('btn-templates').style.display = TASK_CAN_MANAGE ? '' : 'none';
+  updateTaskBadge();
+  renderHandoverBanners();
+  renderTasks();
+}
+
+function updateTaskBadge() {
+  var open = allTasks.filter(isTaskOpen);
+  var alert = open.some(isTaskLate) || pendingHandovers().some(function(h) { return h.FromUser !== CURRENT_USER; });
+  var badge = document.getElementById('count-tasks');
+  badge.textContent = open.length;
+  badge.classList.toggle('count-alert', alert);
+}
+
+function setTaskFilter(f) {
+  taskFilter = f;
+  document.querySelectorAll('[data-task-filter]').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-task-filter') === f); });
+  renderTasks();
+}
+
+function taskMatchesFilter(t) {
+  if (taskFilter === 'order') return t.Type === 'Order';
+  if (taskFilter === 'rutin') return t.Type === 'Rutin';
+  if (taskFilter === 'mine') return t.Assignee === CURRENT_USER || t.CreatedBy === CURRENT_USER;
+  if (taskFilter === 'late') return isTaskLate(t);
+  return true;
+}
+
+function sortOpenTasks(a, b) {
+  var la = isTaskLate(a), lb = isTaskLate(b);
+  if (la !== lb) return la ? -1 : 1;
+  if (a.DueAt && b.DueAt) return new Date(a.DueAt) - new Date(b.DueAt);
+  if (a.DueAt !== b.DueAt) return a.DueAt ? -1 : 1;
+  return new Date(a.CreatedAt) - new Date(b.CreatedAt);
+}
+
+function renderTasks() {
+  if (!document.getElementById('task-board')) return;
+  if (!tasksLoaded) return;
+  var list = allTasks.filter(taskMatchesFilter);
+  var cols = [
+    { key: 'Baru', title: 'Menunggu diambil', color: 'var(--amber)', items: list.filter(function(t) { return t.Status === 'Baru'; }).sort(sortOpenTasks) },
+    { key: 'Dikerjakan', title: 'Dikerjakan', color: 'var(--blue)', items: list.filter(function(t) { return t.Status === 'Dikerjakan' || t.Status === 'Serah Terima'; }).sort(sortOpenTasks) },
+    { key: 'Selesai', title: 'Selesai (24 jam)', color: 'var(--g500)', items: list.filter(function(t) { return !isTaskOpen(t); }).sort(function(a, b) { return new Date(b.CompletedAt) - new Date(a.CompletedAt); }) }
+  ];
+  var empty = { 'Baru': 'Tidak ada tugas yang menunggu.', 'Dikerjakan': 'Belum ada yang sedang dikerjakan.', 'Selesai': 'Belum ada yang selesai.' };
+  document.getElementById('task-board').innerHTML = cols.map(function(c) {
+    return '<section class="task-col" aria-label="' + c.title + '">' +
+      '<div class="task-col-head"><i style="background:' + c.color + '"></i>' + c.title + '<span>' + c.items.length + '</span></div>' +
+      '<div class="task-col-list">' + (c.items.length ? c.items.map(buildTaskCard).join('') : '<div class="task-empty">' + empty[c.key] + '</div>') + '</div>' +
+    '</section>';
+  }).join('');
+
+  var open = allTasks.filter(isTaskOpen);
+  var late = open.filter(isTaskLate).length;
+  document.getElementById('task-summary').innerHTML =
+    '<b>' + open.filter(function(t) { return t.Status === 'Baru'; }).length + '</b> menunggu · <b>' +
+    open.filter(function(t) { return t.Status !== 'Baru'; }).length + '</b> dikerjakan' +
+    (late ? ' · <b class="late">' + late + ' lewat batas</b>' : '');
+  renderHandoverHistory();
+}
+
+function buildTaskCard(t) {
+  var late = isTaskLate(t), done = !isTaskOpen(t);
+  var id = escapeHtml(t.ID);
+  var type = t.Status === 'Batal' ? '<span class="task-type batal">Batal</span>' : t.Type === 'Order' ? '<span class="task-type order">Order</span>' : '<span class="task-type rutin">Rutin</span>';
+  var due = '';
+  if (done) due = '<span class="task-due">✓ ' + escapeHtml(fmtDue(t.CompletedAt)) + '</span>';
+  else if (t.DueAt) due = '<span class="task-due' + (late ? ' late' : '') + '">' + (late ? 'Lewat · ' : '◷ ') + escapeHtml(fmtDue(t.DueAt)) + '</span>';
+
+  var meta = [];
+  if (t.Type === 'Order') meta.push('Dari <b>' + escapeHtml(shortName(t.CreatedBy)) + '</b>');
+  if (t.Vessel) meta.push(escapeHtml(t.Vessel));
+
+  var holder = '';
+  if (t.Status === 'Serah Terima') {
+    holder = '<div class="task-holder handover"><span class="task-avatar">⇄</span>Menunggu diterima dari ' + escapeHtml(shortName(t.Assignee)) + '</div>';
+  } else if (t.Status === 'Dikerjakan' || done) {
+    var who = done ? t.CompletedBy : t.Assignee;
+    if (who) holder = '<div class="task-holder"><span class="task-avatar">' + escapeHtml(shortName(who).charAt(0).toUpperCase()) + '</span>' + (done ? 'Diselesaikan ' : 'Dipegang ') + escapeHtml(shortName(who)) + '</div>';
+  }
+
+  var actions = '';
+  if (t.Status === 'Baru') {
+    actions = '<button class="btn btn-primary" onclick="event.stopPropagation();acceptTaskUi(\'' + id + '\')">Ambil</button>' +
+      (t.Type === 'Rutin' ? '<button class="btn btn-ghost" onclick="event.stopPropagation();completeTaskUi(\'' + id + '\')">✓ Selesai</button>' : '');
+  } else if (t.Status === 'Dikerjakan' && t.Assignee === CURRENT_USER) {
+    actions = '<button class="btn btn-done" onclick="event.stopPropagation();completeTaskUi(\'' + id + '\')">✓ Selesai</button>';
+  }
+
+  return '<article class="task-card type-' + (t.Type === 'Order' ? 'order' : 'rutin') + (late ? ' late' : '') + (done ? ' done' : '') + '" onclick="openTaskDetail(\'' + id + '\')" tabindex="0" onkeydown="if(event.key===\'Enter\')openTaskDetail(\'' + id + '\')">' +
+    '<div class="task-card-top">' + type + due + '</div>' +
+    '<h3 class="task-title">' + escapeHtml(t.Title) + '</h3>' +
+    (meta.length ? '<div class="task-meta">' + meta.join(' · ') + '</div>' : '') +
+    holder +
+    (actions ? '<div class="task-actions">' + actions + '</div>' : '') +
+  '</article>';
+}
+
+function handoverTaskTitles(h) {
+  return String(h.TaskIDs || '').split(',').filter(Boolean).map(function(id) {
+    var t = taskById(id);
+    return t ? t.Title : null;
+  }).filter(Boolean);
+}
+
+function buildHandoverBanner(h, withLink) {
+  var titles = handoverTaskTitles(h);
+  var mine = h.FromUser === CURRENT_USER;
+  var hid = escapeHtml(h.ID);
+  var list = titles.length ? '<ul class="handover-banner-tasks">' + titles.map(function(x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
+  var note = h.Note ? '<div class="handover-banner-note">' + escapeHtml(h.Note) + '</div>' : '';
+  if (mine) {
+    return '<div class="handover-banner mine"><div class="handover-banner-icon">⇄</div><div class="handover-banner-body">' +
+      '<strong>Serah terima Anda menunggu diterima</strong>' + titles.length + ' tugas · dikirim ' + escapeHtml(fmtDateTime(h.CreatedAt)) + list + note + '</div>' +
+      '<button class="btn btn-ghost" onclick="cancelHandoverUi(\'' + hid + '\')">Batalkan</button></div>';
+  }
+  return '<div class="handover-banner"><div class="handover-banner-icon">⇄</div><div class="handover-banner-body">' +
+    '<strong>Serah terima dari ' + escapeHtml(shortName(h.FromUser)) + '</strong>' + titles.length + ' tugas dilanjutkan · ' + escapeHtml(fmtDateTime(h.CreatedAt)) + list + note +
+    (withLink ? '<div style="margin-top:8px"><a href="javascript:void(0)" onclick="showView(\'tasks\')" style="color:var(--g700);font-weight:600">Buka Tugas Shift →</a></div>' : '') + '</div>' +
+    '<button class="btn btn-primary" onclick="acceptHandoverUi(\'' + hid + '\')">Terima &amp; lanjutkan</button></div>';
+}
+
+function renderHandoverBanners() {
+  var pend = pendingHandovers();
+  var html = pend.map(function(h) { return buildHandoverBanner(h, false); }).join('');
+  document.getElementById('handover-banner').innerHTML = html;
+  var others = pend.filter(function(h) { return h.FromUser !== CURRENT_USER; });
+  var dash = document.getElementById('dash-handover-banner');
+  dash.innerHTML = (USER_ROLE === 'staff' && others.length)
+    ? others.map(function(h) { return buildHandoverBanner(h, true); }).join('')
+    : '';
+}
+
+function renderHandoverHistory() {
+  var rows = taskHandovers.filter(function(h) { return h.Status !== 'Menunggu'; }).slice(0, 10);
+  document.getElementById('handover-history').innerHTML = '<h2 class="rail-heading">Riwayat serah terima</h2>' +
+    (rows.length ? rows.map(function(h) {
+      var n = String(h.TaskIDs || '').split(',').filter(Boolean).length;
+      return '<div class="handover-row"><span class="handover-status ' + escapeHtml(h.Status) + '">' + escapeHtml(h.Status) + '</span>' +
+        '<span><b>' + escapeHtml(shortName(h.FromUser)) + '</b>' + (h.ToUser ? ' → <b>' + escapeHtml(shortName(h.ToUser)) + '</b>' : '') + ' · ' + n + ' tugas</span>' +
+        '<time>' + escapeHtml(fmtDateTime(h.ReceivedAt || h.CreatedAt)) + '</time>' +
+        (h.Note ? '<p>' + escapeHtml(h.Note) + '</p>' : '') + '</div>';
+    }).join('') : '<p class="rail-caption">Belum ada serah terima.</p>');
+}
+
+/* aksi kartu */
+function acceptTaskUi(id) { showToast('Mengambil tugas...', ''); taskCall('acceptTask', [id], 'Tugas diambil'); }
+function releaseTaskUi(id) { if (!confirm('Lepas tugas ini dan kembalikan ke antrean?')) return; taskCall('releaseTask', [id], 'Tugas dikembalikan ke antrean'); }
+function completeTaskUi(id) {
+  var el = document.getElementById('td-note');
+  taskCall('completeTask', [id, el ? el.value.trim() : ''], 'Tugas selesai ✓');
+}
+function reopenTaskUi(id) { taskCall('reopenTask', [id], 'Tugas dibuka lagi'); }
+function cancelTaskUi(id) { if (!confirm('Batalkan tugas ini? Tugas akan hilang dari papan.')) return; taskCall('cancelTask', [id], 'Tugas dibatalkan'); }
+function addTaskNoteUi(id) {
+  var note = document.getElementById('td-note').value.trim();
+  if (!note) { showToast('Tulis catatan dulu', 'error'); return; }
+  taskCall('addTaskNote', [id, note], 'Catatan ditambahkan');
+}
+function acceptHandoverUi(id) { showToast('Menerima serah terima...', ''); taskCall('acceptHandover', [id], 'Serah terima diterima. Tugas kini milik Anda.'); }
+function cancelHandoverUi(id) { if (!confirm('Batalkan serah terima? Tugas kembali ke Anda.')) return; taskCall('cancelHandover', [id], 'Serah terima dibatalkan'); }
+
+function modalShell(eyebrow, title, body, footer, maxWidth) {
+  return '<div class="modal-bg" onclick="if(event.target===this) closeModal()">' +
+    '<div class="modal" style="max-width:' + (maxWidth || 560) + 'px;">' +
+      '<div class="modal-header"><div><div class="modal-eyebrow">' + eyebrow + '</div><div class="modal-title">' + title + '</div></div>' +
+      '<button class="close-btn" onclick="closeModal()">×</button></div>' +
+      '<div class="modal-body">' + body + '</div>' +
+      (footer ? '<div class="modal-footer">' + footer + '</div>' : '') +
+    '</div></div>';
+}
+
+function openTaskDetail(id) {
+  var t = taskById(id);
+  if (!t) return;
+  var sid = escapeHtml(t.ID);
+  var canEdit = IS_ADMIN || t.CreatedBy === CURRENT_USER;
+  var statusText = t.Status === 'Serah Terima' ? 'Menunggu serah terima' : t.Status;
+  function cell(label, value) { return '<div><small>' + label + '</small>' + value + '</div>'; }
+  var body =
+    '<div class="task-detail-grid">' +
+      cell('STATUS', escapeHtml(statusText) + (isTaskLate(t) ? ' · <span style="color:var(--rust);font-weight:700">lewat batas</span>' : '')) +
+      cell('BATAS WAKTU', t.DueAt ? escapeHtml(fmtDue(t.DueAt)) : '—') +
+      cell(t.Type === 'Order' ? 'ORDER DARI' : 'TUGAS RUTIN', t.Type === 'Order' ? escapeHtml(shortName(t.CreatedBy)) + ' · ' + escapeHtml(fmtDateTime(t.CreatedAt)) : 'Otomatis') +
+      cell('DIPEGANG', t.Assignee ? escapeHtml(shortName(t.Assignee)) : '—') +
+      (t.Vessel ? cell('VESSEL', escapeHtml(t.Vessel)) : '') +
+      (t.CompletedBy ? cell(t.Status === 'Batal' ? 'DIBATALKAN' : 'DISELESAIKAN', escapeHtml(shortName(t.CompletedBy)) + ' · ' + escapeHtml(fmtDateTime(t.CompletedAt))) : '') +
+    '</div>' +
+    (t.Description ? '<div class="task-detail-desc">' + escapeHtml(t.Description) + '</div>' : '') +
+    '<div class="field-label" style="margin-bottom:6px">Riwayat</div>' +
+    '<div class="task-log">' + escapeHtml(t.Log || '—') + '</div>' +
+    (t.Status !== 'Batal' ? '<div class="field"><label class="field-label" for="td-note">Catatan / progres</label><textarea id="td-note" class="field-textarea" rows="2" placeholder="Contoh: data Jan–Feb sudah, sisa Mar–Apr"></textarea></div>' : '');
+
+  var left = [], right = [];
+  if (t.Status !== 'Batal') right.push('<button class="btn btn-ghost" onclick="addTaskNoteUi(\'' + sid + '\')">Simpan catatan</button>');
+  if (t.Status === 'Baru') right.push('<button class="btn btn-primary" onclick="acceptTaskUi(\'' + sid + '\')">Ambil tugas</button>');
+  if (t.Status === 'Baru' || t.Status === 'Dikerjakan') right.push('<button class="btn btn-done" onclick="completeTaskUi(\'' + sid + '\')">✓ Selesai</button>');
+  if (t.Status === 'Selesai') right.push('<button class="btn btn-ghost" onclick="reopenTaskUi(\'' + sid + '\')">↩ Buka lagi</button>');
+  if (t.Status === 'Dikerjakan' && (t.Assignee === CURRENT_USER || IS_ADMIN)) left.push('<button class="btn btn-ghost" onclick="releaseTaskUi(\'' + sid + '\')">Lepas</button>');
+  if (t.Type === 'Order' && canEdit && isTaskOpen(t)) left.push('<button class="btn btn-ghost" onclick="openOrderModal(\'' + sid + '\')">Edit</button>');
+  if (canEdit && isTaskOpen(t)) left.push('<button class="btn btn-danger" onclick="cancelTaskUi(\'' + sid + '\')">Batalkan</button>');
+
+  document.getElementById('modal-container').innerHTML = modalShell(
+    t.Type === 'Order' ? 'Order port captain' : 'Tugas rutin', escapeHtml(t.Title), body,
+    '<div class="task-footer-left">' + left.join('') + '</div><div class="task-footer-left">' + right.join('') + '</div>');
+}
+
+function toLocalInput(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + 'T' +
+    String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
+function openOrderModal(id) {
+  var t = id ? taskById(id) : { Title: '', Description: '', Vessel: '', DueAt: '' };
+  if (!t) return;
+  var body =
+    '<div class="field"><label class="field-label" for="or-title">Order / pekerjaan *</label><input id="or-title" class="field-input" value="' + escapeHtml(t.Title) + '" placeholder="Contoh: Data loading rate semua fleet 4 bulan terakhir"></div>' +
+    '<div class="form-row">' +
+      '<div class="field"><label class="field-label" for="or-vessel">Vessel / Barge</label><input id="or-vessel" class="field-input" value="' + escapeHtml(t.Vessel) + '" placeholder="Opsional"></div>' +
+      '<div class="field"><label class="field-label" for="or-due">Batas waktu</label><input id="or-due" type="datetime-local" class="field-input" value="' + toLocalInput(t.DueAt) + '"></div>' +
+    '</div>' +
+    '<div class="field"><label class="field-label" for="or-desc">Detail</label><textarea id="or-desc" class="field-textarea" rows="4" placeholder="Rincian, format hasil, kirim ke siapa...">' + escapeHtml(t.Description) + '</textarea></div>' +
+    '<p class="rail-caption" style="margin:0">Order akan tampil ke semua staf dan port captain. Staf yang sedang jaga menekan <b>Ambil</b>.</p>';
+  document.getElementById('modal-container').innerHTML = modalShell('Order port captain', id ? 'Edit order' : 'Order baru', body,
+    '<div></div><div class="task-footer-left"><button class="btn btn-ghost" onclick="closeModal()">Batal</button>' +
+    '<button class="btn btn-primary" onclick="submitOrder(' + (id ? '\'' + escapeHtml(id) + '\'' : 'null') + ')">' + (id ? 'Simpan' : 'Kirim order') + '</button></div>');
+  document.getElementById('or-title').focus();
+}
+
+function submitOrder(id) {
+  var due = document.getElementById('or-due').value;
+  var data = {
+    Title: document.getElementById('or-title').value.trim(),
+    Vessel: document.getElementById('or-vessel').value.trim(),
+    Description: document.getElementById('or-desc').value.trim(),
+    DueAt: due ? new Date(due).toISOString() : ''
+  };
+  if (!data.Title) { showToast('Judul order wajib diisi', 'error'); return; }
+  showToast('Menyimpan...', '');
+  if (id) taskCall('updateOrder', [id, data], 'Order diperbarui');
+  else taskCall('createOrder', [data], 'Order terkirim ke staf');
+}
+
+function templateScheduleText(tp) {
+  return (tp.Frequency === 'Bulanan' ? 'Bulanan, tgl ' + tp.DayOfMonth : 'Harian') + ' · batas ' + tp.DueTime;
+}
+
+function openTemplates(editId) {
+  var edit = editId ? taskTemplates.find(function(x) { return x.ID === editId; }) : null;
+  var f = edit || { Title: '', Description: '', Frequency: 'Harian', DayOfMonth: 1, DueTime: '08:00' };
+  var rows = taskTemplates.length ? taskTemplates.map(function(tp) {
+    var tid = escapeHtml(tp.ID);
+    return '<div class="tpl-row' + (tp.Active ? '' : ' off') + '"><div class="tpl-info"><b>' + escapeHtml(tp.Title) + '</b><span>' + escapeHtml(templateScheduleText(tp)) + (tp.Active ? '' : ' · nonaktif') + '</span></div>' +
+      '<button class="btn-tiny" onclick="openTemplates(\'' + tid + '\')">Edit</button>' +
+      '<button class="btn-tiny" onclick="toggleTemplateUi(\'' + tid + '\',' + !tp.Active + ')">' + (tp.Active ? 'Nonaktifkan' : 'Aktifkan') + '</button></div>';
+  }).join('') : '<p class="rail-caption">Belum ada tugas rutin.</p>';
+  var days = '';
+  for (var d = 1; d <= 31; d++) days += '<option value="' + d + '"' + (Number(f.DayOfMonth) === d ? ' selected' : '') + '>' + d + '</option>';
+  var body = rows +
+    '<div class="tpl-form"><div class="field-label" style="margin-bottom:10px;font-size:13.5px">' + (edit ? 'Edit: ' + escapeHtml(edit.Title) : 'Tambah tugas rutin') + '</div>' +
+      '<div class="field"><label class="field-label" for="tp-title">Nama tugas *</label><input id="tp-title" class="field-input" value="' + escapeHtml(f.Title) + '" placeholder="Contoh: Laporan pagi"></div>' +
+      '<div class="form-row">' +
+        '<div class="field"><label class="field-label" for="tp-freq">Pengulangan</label><select id="tp-freq" class="field-select" onchange="document.getElementById(\'tp-day-wrap\').style.display=this.value===\'Bulanan\'?\'\':\'none\'">' +
+          '<option value="Harian"' + (f.Frequency !== 'Bulanan' ? ' selected' : '') + '>Setiap hari</option><option value="Bulanan"' + (f.Frequency === 'Bulanan' ? ' selected' : '') + '>Setiap bulan</option></select></div>' +
+        '<div class="field" id="tp-day-wrap" style="' + (f.Frequency === 'Bulanan' ? '' : 'display:none') + '"><label class="field-label" for="tp-day">Tanggal</label><select id="tp-day" class="field-select">' + days + '</select></div>' +
+        '<div class="field"><label class="field-label" for="tp-time">Selesai paling lambat</label><input id="tp-time" type="time" class="field-input" value="' + escapeHtml(f.DueTime) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label class="field-label" for="tp-desc">Keterangan</label><textarea id="tp-desc" class="field-textarea" rows="2" placeholder="Opsional: format laporan, dikirim ke grup mana...">' + escapeHtml(f.Description) + '</textarea></div>' +
+      '<p class="rail-caption" style="margin:0">Tugas muncul otomatis di papan setiap hari (atau di tanggal tersebut) dan tetap di papan sampai dicentang selesai. Tanggal 29–31 memakai hari terakhir bulan bila tidak ada.</p>' +
+    '</div>';
+  document.getElementById('modal-container').innerHTML = modalShell('Pekerjaan tetap staf', 'Tugas rutin', body,
+    '<div>' + (edit ? '<button class="btn btn-ghost" onclick="openTemplates()">Batal edit</button>' : '') + '</div><div class="task-footer-left"><button class="btn btn-ghost" onclick="closeModal()">Tutup</button>' +
+    '<button class="btn btn-primary" onclick="submitTemplate(' + (edit ? '\'' + escapeHtml(edit.ID) + '\'' : 'null') + ')">' + (edit ? 'Simpan' : 'Tambah') + '</button></div>', 620);
+}
+
+function submitTemplate(id) {
+  var data = {
+    ID: id || '',
+    Title: document.getElementById('tp-title').value.trim(),
+    Frequency: document.getElementById('tp-freq').value,
+    DayOfMonth: document.getElementById('tp-day').value,
+    DueTime: document.getElementById('tp-time').value,
+    Description: document.getElementById('tp-desc').value.trim()
+  };
+  if (!data.Title) { showToast('Nama tugas wajib diisi', 'error'); return; }
+  if (!data.DueTime) { showToast('Jam batas wajib diisi', 'error'); return; }
+  google.script.run
+    .withSuccessHandler(function() { showToast(id ? 'Tugas rutin diperbarui' : 'Tugas rutin ditambahkan', 'success'); refreshTemplatesModal(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .saveTemplate(CURRENT_USER, USER_TOKEN, data);
+}
+
+function toggleTemplateUi(id, active) {
+  google.script.run
+    .withSuccessHandler(function() { showToast(active ? 'Diaktifkan' : 'Dinonaktifkan', 'success'); refreshTemplatesModal(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .toggleTemplate(CURRENT_USER, USER_TOKEN, id, active);
+}
+
+function refreshTemplatesModal() {
+  google.script.run
+    .withSuccessHandler(function(data) { onTasksLoaded(data); openTemplates(); })
+    .withFailureHandler(function(err) { showToast(err.message, 'error'); })
+    .getTasks(CURRENT_USER, USER_TOKEN);
+}
+
+function openHandoverModal() {
+  var minePending = pendingHandovers().find(function(h) { return h.FromUser === CURRENT_USER; });
+  if (minePending) {
+    document.getElementById('modal-container').innerHTML = modalShell('Serah terima jaga', 'Masih menunggu diterima',
+      buildHandoverBanner(minePending) + '<p class="rail-caption" style="margin:0">Satu serah terima per petugas. Batalkan dulu jika ingin membuat ulang.</p>',
+      '<div></div><button class="btn btn-ghost" onclick="closeModal()">Tutup</button>');
+    return;
+  }
+  var mine = allTasks.filter(function(t) { return t.Status === 'Dikerjakan' && t.Assignee === CURRENT_USER; }).sort(sortOpenTasks);
+  var waiting = allTasks.filter(function(t) { return t.Status === 'Baru' && isTaskLate(t); });
+  function li(t) { return '<li>' + escapeHtml(t.Title) + '<small>' + (t.Type === 'Order' ? 'Order dari ' + escapeHtml(shortName(t.CreatedBy)) : 'Rutin') + (t.DueAt ? ' · batas ' + escapeHtml(fmtDue(t.DueAt)) : '') + '</small></li>'; }
+  var body =
+    '<div class="field-label" style="margin-bottom:8px">Tugas yang Anda serahkan (' + mine.length + ')</div>' +
+    (mine.length ? '<ul class="handover-list">' + mine.map(li).join('') + '</ul>' : '<p class="rail-caption">Tidak ada tugas yang sedang Anda pegang.</p>') +
+    (waiting.length ? '<div class="field-label" style="margin-bottom:8px;color:var(--rust)">Belum diambil dan sudah lewat batas (' + waiting.length + ')</div><ul class="handover-list warn">' + waiting.map(li).join('') + '</ul>' : '') +
+    '<div class="field"><label class="field-label" for="ho-note">Catatan untuk jaga berikutnya</label><textarea id="ho-note" class="field-textarea" rows="4" placeholder="Kondisi terakhir, yang perlu dilanjutkan, kontak yang ditunggu..."></textarea></div>' +
+    '<p class="rail-caption" style="margin:0">Tugas di atas akan menunggu sampai petugas jaga berikutnya menekan <b>Terima</b>. Setelah diterima, tugas berpindah ke penerima.</p>';
+  document.getElementById('modal-container').innerHTML = modalShell('Serah terima jaga', 'Serahkan ke jaga berikutnya', body,
+    '<div></div><div class="task-footer-left"><button class="btn btn-ghost" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="submitHandover()">Serahkan</button></div>');
+}
+
+function submitHandover() {
+  var note = document.getElementById('ho-note').value.trim();
+  showToast('Mengirim serah terima...', '');
+  taskCall('createHandover', [note], 'Serah terima terkirim');
 }
 
 checkExistingSession();
