@@ -2164,6 +2164,14 @@
   .item-accent {width:4px;}
   .item.urgent .item-accent {background:var(--amber);}
   .item.overdue .item-accent {background:var(--rust);}
+  /* Closed: pudar + arsir, teks tetap kontras */
+  .item.closed {background:repeating-linear-gradient(135deg,rgba(159,179,167,.16) 0 2px,transparent 2px 9px),rgba(255,255,255,.45);border:1px dashed #cfd9d3;}
+  .item.closed:hover {border-color:var(--hatch);box-shadow:none;}
+  .item.closed .item-accent,.item.closed.urgent .item-accent {background:var(--hatch);}
+  .item.closed .item-title,.item.closed .item-meta-value {color:var(--text-soft);}
+  .item.closed .item-badges {filter:grayscale(.7);opacity:.7;transition:filter .2s,opacity .2s;}
+  .item.closed:hover .item-badges,.item.closed.item-is-expanded .item-badges {filter:none;opacity:1;}
+  .item.closed.item-is-expanded {border-color:var(--hatch);}
   .item-row1 {margin-bottom:8px;align-items:center;}
   .item-title {font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text);letter-spacing:-.01em;}
   .badge {font-family:var(--font-body);font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;border:0;border-radius:999px;padding:4px 10px;}
@@ -3672,7 +3680,7 @@ function render() {
     var itemKey      = item.ID || ('row-' + item._rowNumber);
     var isExpanded   = expandedItems.has(itemKey);
 
-    return '<div class="item ' + (overdue ? 'overdue' : '') + ' ' + (urgent ? 'urgent' : '') + (isExpanded ? ' item-is-expanded' : '') + '" onclick="toggleItemExpand(\'' + itemKey.replace(/'/g, '') + '\', event)">' +
+    return '<div class="item ' + (overdue ? 'overdue' : '') + ' ' + (urgent ? 'urgent' : '') + (item.Status === 'Closed' ? ' closed' : '') + (isExpanded ? ' item-is-expanded' : '') + '" onclick="toggleItemExpand(\'' + itemKey.replace(/'/g, '') + '\', event)">' +
       '<div class="item-accent"></div>' +
       '<div class="item-row1">' +
         '<div class="item-title">' + escapeHtml(item.Title) + '</div>' +
